@@ -25,6 +25,7 @@ import "./text-warps.ts";
 import "./twisted-path.ts";
 import "./vertex-pairings.ts";
 import "./warped-path.ts";
+import "./text-list-morph.ts";
 
 // MARK: Fourier sources
 
