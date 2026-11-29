@@ -3,21 +3,17 @@
  * The idea is to make interesting animations by feeding an arbitrary path through various functions.
  *
  * One frame:
- * 1. **Path → samples.**  The library's `samplesFromPath()`, the one the Fourier components use.
- *    Every point the path names is a sample, the long edges get more, and the gaps between pieces are filled with straight lines.
- *    Done once, then cached.
- * 2. **A function moves each sample.**  Here, one function:  `polarWarp()`.  Override `makeWarp()` for another.
- * 3. **New samples → PathShape.**  `samplesToPathShape()`:  straight lines, closed.
- * 4. **Fit it into Dest Rect and stroke it.**
+ * 1. **Path → pieces of points.**  `cutIntoPieces()`, shared with the text effects in `path-warp-effect.ts`.
+ *    One list of points for each connected piece (each `M`).  Every point the path names is in it, exactly, and the long edges get more.
+ *    About Samples points in all.  Done once, then cached.
+ * 2. **A function moves each point.**  Here, one function:  `polarWarp()`.  Override `makeWarp()` for another.
+ * 3. **Stroke each piece on its own,** straight lines through its points, fitted into Dest Rect.
+ *    Nothing joins one piece to the next, and an open piece stays open.  A piece that ends where it starts is closed.
  *
  * In the finished state the function is the identity, so the picture is the path exactly as drawn.
  *
- * The path should be one connected piece.  More than that is a warning in the Visual Editor, not an error:
- * the gaps are joined with straight lines, as in the Fourier component.  Ideally each piece would get its own component.
- *
- * TODO:  Eventually remove that requirement.  Start with N connected pieces, move each one separately, and get N connected pieces back
- * (or ignore the jumps).  The "Path Warp" text effects (`text-warps.ts`, `path-warp-effect.ts`) already work that way.
- * Then the one-piece warning, and the straight lines across the gaps, go away.
+ * This is not a Fourier path, so it has no need to be one closed loop.  Until 2026-11-28 it was sampled like one,
+ * with straight lines across the gaps and from the end back to the start, and a warning about them.
  *
  * Registered as "Warped Path".
  * @module
@@ -35,17 +31,11 @@ import {
   StringScheduleInfo,
 } from "canvas-recorder-lib";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
-import {
-  LCommand,
-  PathShape,
-  type Point,
-} from "canvas-recorder-lib/src/glib/path-shape";
+import { PathShape, type Point } from "canvas-recorder-lib/src/glib/path-shape";
 import { panAndZoom } from "canvas-recorder-lib/src/glib/transforms";
-import {
-  makePolygon,
-  samplesFromPath,
-} from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
+import { makePolygon } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
+import { cutIntoPieces, type Pieces } from "./path-warp-effect.ts";
 
 // MARK: Paths
 
@@ -95,19 +85,31 @@ export function polarWarp(
   };
 }
 
-// MARK: Samples to path
+// MARK: Pieces to path
 
 /**
- * Straight lines through the samples, and one more from the last back to the first.
- * The samples are a closed curve, like the Fourier components' samples.
- * The path ends exactly where it started, so the canvas closes it and the start joins smoothly.
+ * Straight lines through each piece's points, each piece its own subpath.
+ * A piece whose first and last points are the same is closed, so its start gets a join, not two caps.
+ * @param original The pieces before they were moved, to tell which are closed.  The same shape as `moved`.
  */
-export function samplesToPathShape(samples: readonly Point[]): PathShape {
-  const commands = samples.map((from, index) => {
-    const to = samples[(index + 1) % samples.length];
-    return new LCommand(from.x, from.y, to.x, to.y);
+export function piecesToPath2D(original: Pieces, moved: Pieces): Path2D {
+  const path = new Path2D();
+  moved.forEach((points, index) => {
+    points.forEach(({ x, y }, k) => {
+      if (k == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    });
+    const before = original[index];
+    const first = before[0];
+    const last = before[before.length - 1];
+    if (before.length > 2 && first.x == last.x && first.y == last.y) {
+      path.closePath();
+    }
   });
-  return new PathShape(commands);
+  return path;
 }
 
 // MARK: Reading the path
@@ -115,10 +117,8 @@ export function samplesToPathShape(samples: readonly Point[]): PathShape {
 /** What the Path field says, and what the Visual Editor needs to know about it. */
 type ParsedPath = {
   readonly shape: PathShape;
-  /** How many pieces, separated by moves.  The path should be 1. */
+  /** How many pieces, separated by moves.  Each is drawn on its own. */
   readonly pieces: number;
-  /** One piece that ends where it starts.  Otherwise a line is drawn back to the start. */
-  readonly closed: boolean;
 };
 
 /** @returns Or why not.  A user error, for the editor's Checks. */
@@ -132,19 +132,14 @@ function parsePath(text: string): ParsedPath | string {
   if (shape.isEmpty) {
     return "There's nothing to draw.  Try `M0-1A1 1 0 0 1 0 1A1 1 0 0 1 0-1Z`, a circle.";
   }
-  const pieces = shape.splitOnMove().length;
-  const gap = Math.hypot(
-    shape.endX! - shape.startX!,
-    shape.endY! - shape.startY!,
-  );
-  return { shape, pieces, closed: pieces == 1 && gap < 1e-6 };
+  return { shape, pieces: shape.splitOnMove().length };
 }
 
 /** The fewest and the most samples we'll ask for. */
 const MIN_SAMPLES = 4;
 const MAX_SAMPLES = 10_000;
 
-/** A whole number in range, whatever was typed.  `samplesFromPath()` is only safe with whole numbers. */
+/** A whole number in range, whatever was typed. */
 function usableSampleCount(typed: number) {
   return Math.min(MAX_SAMPLES, Math.max(MIN_SAMPLES, Math.round(typed) || 0));
 }
@@ -160,7 +155,7 @@ function usableSampleCount(typed: number) {
  *
  * A DurationAgnosticComponent, like Star Circuit:  Min Duration is 0 by default, so the scene sets the length.
  *
- * In the Visual Editor, the Checks box says whether the path is one connected piece.
+ * In the Visual Editor, the Checks box says whether the path parses, and how many pieces it has.
  */
 export class WarpedPath
   extends DurationAgnosticComponent
@@ -180,7 +175,10 @@ export class WarpedPath
   ]);
   /** How far every point turns around the origin, in degrees.  Positive is clockwise.  Not clamped. */
   readonly angleSchedule = new NumberScheduleInfo("Angle (degrees)", 0);
-  /** How many points to sample from the path.  More is smoother and slower.  Whole numbers from 4 to 10,000. */
+  /**
+   * About how many points to take from the whole path, all its pieces together, spaced evenly by length.
+   * Every corner is a point too.  More is smoother and slower.  Whole numbers from 4 to 10,000.
+   */
   readonly samplesSchedule = new NumberScheduleInfo("Samples", 1024);
   /**
    * The part of the path's own coordinates that fits in Dest Rect.
@@ -269,32 +267,31 @@ export class WarpedPath
     return this.#parsed.result;
   }
 
-  /** The samples for the last path and count.  Never more than one entry. */
+  /** The pieces for the last path and count.  Never more than one entry. */
   #sampled:
     | {
         readonly shape: PathShape;
         readonly count: number;
-        readonly samples: readonly Point[];
+        readonly pieces: Pieces;
       }
     | undefined;
-  #samplesFor(shape: PathShape, count: number): readonly Point[] {
+  #piecesFor(shape: PathShape, count: number): Pieces {
     if (this.#sampled?.shape !== shape || this.#sampled.count !== count) {
-      let samples: Point[];
-      try {
-        samples = samplesFromPath(shape, count).map(([x, y]) => ({ x, y }));
-      } catch (reason) {
-        // A path with no length, for example.  Nothing to move.
-        console.warn("Warped Path couldn't sample the path.", reason);
-        samples = [];
-      }
-      this.#sampled = { shape, count, samples };
+      const totalLength = shape.commands.reduce(
+        (sum, command) => sum + command.getLength(),
+        0,
+      );
+      // A path of length 0 is only its corners, whatever this is.
+      const maxSegment = totalLength > 0 ? totalLength / count : 1;
+      const pieces = cutIntoPieces(shape, maxSegment, count);
+      this.#sampled = { shape, count, pieces };
     }
-    return this.#sampled.samples;
+    return this.#sampled.pieces;
   }
 
   // MARK: Visual Editor
 
-  /** For the Visual Editor's Checks:  is the path one connected piece, and are the numbers usable? */
+  /** For the Visual Editor's Checks:  does the path parse, and are the numbers usable? */
   editorMessages(): EditorMessage[] {
     const messages: EditorMessage[] = [];
     const pathKeyframes = this.pathSchedule.schedule;
@@ -308,23 +305,10 @@ export class WarpedPath
           level: "error",
           text: `${at(time)}Path:  ${parsed}`,
         });
-      } else if (parsed.pieces > 1) {
-        // TODO:  Remove this warning along with the requirement.  See the top of this file.
-        messages.push({
-          level: "warning",
-          text:
-            `${at(time)}Path:  ${parsed.pieces} pieces.  The gaps are joined with straight lines, as in the Fourier component.  ` +
-            `Ideally each piece gets its own component.`,
-        });
-      } else if (!parsed.closed) {
-        messages.push({
-          level: "warning",
-          text: `${at(time)}Path:  not closed.  A straight line from its end back to its start is drawn too, as in the Fourier component.`,
-        });
       } else {
         messages.push({
           level: "ok",
-          text: `${at(time)}Path:  one closed piece`,
+          text: `${at(time)}Path:  ${parsed.pieces == 1 ? "one piece" : `${parsed.pieces} pieces, each drawn on its own`}`,
         });
       }
     }
@@ -378,27 +362,25 @@ export class WarpedPath
       // Said in the editor's Checks.
       return;
     }
-    const samples = this.#samplesFor(
+    const pieces = this.#piecesFor(
       parsed.shape,
       usableSampleCount(this.samplesSchedule.at(timeInMs)),
     );
-    if (samples.length == 0) {
-      return;
-    }
     const warp = this.makeWarp(timeInMs);
     const fit = panAndZoom(sourceRect, destRect, "meet");
-    const path = samplesToPathShape(
-      samples.map((sample) => {
-        const { x, y } = fit.transformPoint(warp(sample));
+    const moved = pieces.map((points) =>
+      points.map((point) => {
+        const { x, y } = fit.transformPoint(warp(point));
         return { x, y };
       }),
     );
+    const path = piecesToPath2D(pieces, moved);
     context.save();
     context.lineWidth = lineWidth;
     context.lineCap = "round";
     context.lineJoin = "round";
     context.strokeStyle = this.colorSchedule.at(timeInMs);
-    context.stroke(path.canvasPath);
+    context.stroke(path);
     context.restore();
   }
 }

@@ -131,6 +131,22 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    Bridged Fourier does that now (`drawBridgedFrame()`).  Star Circuit still has the bug (`drawColoredFrame()`, the same `M p L p`), left alone because the Shorts use it.
 22. **The Paste button's tooltip uses the wrong name.**
    A child row's button says `Paste into "Slide"`, from `child.description`, while the row itself says "Pan and Scan", from `userEditableDescription`.
+37. **Scrolling the properties panel can change a number.**  Found 2026-11-28, in 0.8.3.
+   Chrome changes a *focused* `<input type="number">` when the wheel, or a two finger trackpad scroll, passes over it.
+   So after typing in a field or clicking its triangles, scrolling the panel to find the next property changes that field instead, whenever it passes under the pointer.
+   Hard to reproduce on purpose:  with nothing focused, the panel scrolls normally.
+   Command-Z, the browser's own text undo, only knows about typing, so it can't undo a change from the wheel or the triangles.
+   The library has no wheel handler near the properties (only the canvas viewport and the timeline).
+   Fix:  a `wheel` listener on the properties panel, `{ passive: true }`:  if the target is the focused number input, `blur()` it, and the panel scrolls.
+   Typing and the triangles still work; only scroll-to-change goes, and that was mostly accidents.
+38. **Boldness 0 hangs the page.**  Found 2026-11-28, in 0.8.3, in a Text Format of a Multi Text (Shorts Scratch 22, "2×").  Urgent:  it crashes the tab.
+   The author was typing 0.8 over 1, and the field passed through 0 on the way.  A general lesson:  every keystroke is a state the field has to survive.
+   Not retested, but the code explains it.  The font is built with a stroke width of Boldness × the normal width, so 0.
+   `blackCircle()` in `src/glib/line-font.ts` (about line 2786, for ⬤ and its kin) fills a circle with rings `for (let r = sw * 1.5; r <= outerRadius; r += sw)`.
+   With `sw` 0 that never ends, and it adds a circle to the path every time, so memory grows until Chrome kills the tab.
+   It runs whenever the font is built, whether or not the text has a ⬤.  A negative Boldness also never ends.  Simple Text has the same Boldness field.
+   Fix:  clamp Boldness to a small positive minimum where the font is made, as Multi Text already does for Font Width (`MIN_FONT_WIDTH`), with a Checks warning.
+   And guard the loop itself (`sw > 0`), so no other caller can hang it.
 
 24. **Two modules need the browser when they load,** so the library's pure math can't run in plain Node.
    * `glib/transforms` calls its own `runTests()` at the bottom of the module, and that calls `panAndZoom()`, which calls `new DOMMatrix()`.

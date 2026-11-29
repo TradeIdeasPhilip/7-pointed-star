@@ -16,8 +16,6 @@
  * To straighten it out again:  take Twist to 0, which is the identity, or shrink Effect Radius to 0 to pull the swirl into the center.
  *
  * Step 3 uses the distance after step 1, so the swirl is a field fixed on the screen, and the shrinking path moves through it.
- *
- * TODO:  It inherits Warped Path's "one connected piece" requirement, which we'll eventually remove.  See the top of `warped-path.ts`.
  * @module
  */
 
@@ -28,8 +26,8 @@ import {
   NumberScheduleInfo,
 } from "canvas-recorder-lib";
 import { PathShape } from "canvas-recorder-lib/src/glib/path-shape";
-import { samplesFromPath } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
 import { EditorMessage } from "./editor-messages.ts";
+import { cutIntoPieces } from "./path-warp-effect.ts";
 import { PointFunction, WarpedPath } from "./warped-path.ts";
 
 // MARK: The function
@@ -67,8 +65,11 @@ export function twistWarp(
 /** How far the farthest sample of the path is from the origin, or `undefined` if there's no path.  For the editor's note. */
 function farthestPoint(text: string): number | undefined {
   try {
-    const samples = samplesFromPath(PathShape.fromRawString(text), 1024);
-    return Math.max(...samples.map(([x, y]) => Math.hypot(x, y)));
+    const points = cutIntoPieces(PathShape.fromRawString(text), 0.01).flat();
+    if (points.length == 0) {
+      return undefined;
+    }
+    return Math.max(...points.map(({ x, y }) => Math.hypot(x, y)));
   } catch {
     // The base class's checks already say what's wrong with the path.
     return undefined;

@@ -139,11 +139,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Only `full-video.ts` imports it, like Bridged Fourier.
 - `src/warped-path.ts`:  a prototype, a strawman.  Any path with every point moved by a function, to make interesting animations.  Registered as "Warped Path".
   Path is an SVG path string, read by `PathShape.fromRawString()`, so arcs work since library 0.8.3.  `CIRCLE_PATH` is two half circle arcs, and `starPath(2 | 3)` is `makePolygon()` as in `star-sources.ts`, as a string.
-  Sampled by the library's `samplesFromPath()`, as the Fourier components do, so every corner is a sample.  `samplesToPathShape()` joins the moved samples with straight lines, closed.  `Samples` is 1024.
+  Cut into its connected pieces by `cutIntoPieces()` from `path-warp-effect.ts`, about Samples points in all (1024), every corner included.  `piecesToPath2D()` strokes each piece on its own.
   `polarWarp(offset, angle)`:  radius becomes `Math.max(0, radius - offset)`, angle gets the angle added.  Offset 0 and angle 0 return the point itself, so the finished state is exactly the path.
   Fields:  Path, Radius Offset (path units, 1 → 0), Angle in degrees (not clamped), Samples, Source Rect, Dest Rect, Color, Line Width.
   Source Rect is the part of the path's own coordinates that fits in Dest Rect, the unit circle's square by default.  So the circle and both stars, with different bounds, line up.
-  The path should be one closed piece.  More pieces, or an open path, is a warning in Checks:  the gaps are joined with straight lines, as in the Fourier component.  Each piece should get its own component, someday.
+  Any number of pieces, open or closed.  Nothing joins one piece to the next or an end to its start:  it isn't a Fourier path.  (Before 2026-11-28 it was sampled like one, with a warning.)
   Override `makeWarp()` to try another function.  Before the start of Radius Offset's first keyframe the circle shows a dot:  its cubics are 0.03% outside the unit circle, so some radius is left, and a round cap fills in.  The stars don't.
   A DurationAgnosticComponent, like Star Circuit.  Only `full-video.ts` uses it, but it's registered in both videos.
 - `src/twisted-path.ts`:  a prototype, the second version of Warped Path, a subclass so the first (used in Scratch 15 of the Shorts) is untouched.  Registered as "Twisted Path".

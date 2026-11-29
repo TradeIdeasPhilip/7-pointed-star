@@ -135,7 +135,7 @@ const MIN_MAX_SEGMENT = 0.001;
 const MAX_CACHED_LENGTHS = 8;
 
 /** Connected pieces of a letter, each a list of points, in the letter's own coordinates.  One list per `splitOnMove()` piece. */
-type Pieces = readonly (readonly Point[])[];
+export type Pieces = readonly (readonly Point[])[];
 
 /**
  * Letters are cached by their untranslated shape, which the font reuses from frame to frame, then by segment length.
@@ -156,31 +156,44 @@ export function piecesOf(shape: PathShape, maxSegment: number): Pieces {
     forShape.clear();
   }
   return forShape.getOrInsertComputed(maxSegment, () =>
-    shape.splitOnMove().map((piece) => {
-      const points: Point[] = [];
-      piece.commands.forEach((command: Command, index) => {
-        if (index == 0) {
-          points.push({ x: command.x0, y: command.y0 });
-        }
-        const length = command.getLength();
-        const count = Math.min(
-          MAX_SEGMENTS_PER_COMMAND,
-          Math.max(
-            command instanceof LCommand ? 1 : 2,
-            Math.ceil(length / maxSegment),
-          ),
-        );
-        if (count > 1 && length > 0) {
-          const splitter = command.makeSplitter();
-          for (let k = 1; k < count; k++) {
-            points.push(splitter.at((length * k) / count));
-          }
-        }
-        points.push({ x: command.x, y: command.y });
-      });
-      return points;
-    }),
+    cutIntoPieces(shape, maxSegment),
   );
+}
+
+/**
+ * {@link piecesOf} without the cache.  Warped Path uses it too, with its own cache.
+ * @param maxSegment In the shape's own units.  Must be positive.
+ * @param maxSegmentsPerCommand The most segments one command gets, so a tiny `maxSegment` can't hang the editor.
+ */
+export function cutIntoPieces(
+  shape: PathShape,
+  maxSegment: number,
+  maxSegmentsPerCommand = MAX_SEGMENTS_PER_COMMAND,
+): Pieces {
+  return shape.splitOnMove().map((piece) => {
+    const points: Point[] = [];
+    piece.commands.forEach((command: Command, index) => {
+      if (index == 0) {
+        points.push({ x: command.x0, y: command.y0 });
+      }
+      const length = command.getLength();
+      const count = Math.min(
+        maxSegmentsPerCommand,
+        Math.max(
+          command instanceof LCommand ? 1 : 2,
+          Math.ceil(length / maxSegment),
+        ),
+      );
+      if (count > 1 && length > 0) {
+        const splitter = command.makeSplitter();
+        for (let k = 1; k < count; k++) {
+          points.push(splitter.at((length * k) / count));
+        }
+      }
+      points.push({ x: command.x, y: command.y });
+    });
+    return points;
+  });
 }
 
 // MARK: Effect
