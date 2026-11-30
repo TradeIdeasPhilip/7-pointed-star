@@ -22,7 +22,7 @@
 import { FULL_CIRCLE } from "phil-lib/misc";
 import {
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
 } from "canvas-recorder-lib";
 import { PathShape } from "canvas-recorder-lib/src/glib/path-shape";
@@ -108,9 +108,9 @@ export class TwistedPath extends WarpedPath {
 
   constructor(
     initialValues: WarpedPathOptions & {
-      twist?: number | readonly Keyframe<number>[];
-      effectRadius?: number | readonly Keyframe<number>[];
-      falloffPower?: number | readonly Keyframe<number>[];
+      twist?: number | readonly TimedKeyframe<number>[];
+      effectRadius?: number | readonly TimedKeyframe<number>[];
+      falloffPower?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     super({

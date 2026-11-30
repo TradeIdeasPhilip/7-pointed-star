@@ -7,7 +7,7 @@
 
 import {
   easeIn,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   parseTermGroups,
   Showable,
@@ -189,13 +189,11 @@ function staggeredWithin(numberOfSteps: number, staggerInSteps = 0.1) {
       `The Star Circuits don't all have the same number of term groups:  ${groupCounts.join(", ")}.`,
     );
   }
-  if (
-    !(
-      Number.isInteger(numberOfSteps) &&
-      numberOfSteps >= 1 &&
-      numberOfSteps <= steps
-    )
-  ) {
+  if (!(
+    Number.isInteger(numberOfSteps) &&
+    numberOfSteps >= 1 &&
+    numberOfSteps <= steps
+  )) {
     throw new Error(
       `numberOfSteps should be a whole number from 1 to ${steps}, the number of term groups.`,
     );
@@ -396,8 +394,7 @@ toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyfra
 // MARK:
 
 type FixedRequest =
-  | { type: "ms"; value: number }
-  | { type: "remainder"; value: number };
+  { type: "ms"; value: number } | { type: "remainder"; value: number };
 type SimpleRequest = number | FixedRequest;
 
 function fixRequest(input: SimpleRequest): FixedRequest {
@@ -411,19 +408,19 @@ function fixRequest(input: SimpleRequest): FixedRequest {
 /**
  * Aimed at the console.
  * Aimed at being very easy to override or to use as is.
- * 
+ *
  * issue:  Currently we assume that the currently selected item is the right item.
  * that makes it hard for a single rescheduler to rescheduleAll().
  * I created a static all(), but that's not quite right.
  * That would make all three stars independent.
- * 
+ *
  * issue: Currently only works with star circuits.
  * It should work with just about anything with a number schedule.
  * that's a common style where you might want to pause for a short time on each integer value, and you might want to schedule the time between adjacent integers as a block.
  * I suggest a base class that is very configurable, then a specialized class for star circuit.
  * or maybe we just need the name of the schedule as an input to the constructor.
  * The default could match what StarCircuit needs.
- * 
+ *
  * This is rough but it was perfect for "scratch 23".
  * This will be powerful but its not done yet.
  */
@@ -488,7 +485,7 @@ class Rescheduler {
     const component = assertClass(this.whichComponent(), StarCircuit);
     return parseTermGroups(component.termGroupsSchedule.at(0)).groups.length;
   }
-  computeSchedule(): Keyframe<number>[] {
+  computeSchedule(): TimedKeyframe<number>[] {
     const stepCount = this.stepCount();
     const startTime = this.startTime();
     const endTime = this.endTime();
@@ -521,7 +518,7 @@ class Rescheduler {
       const ms = by.type == "ms" ? by.value : by.value * msPer;
       time += ms;
     }
-    const result = new Array<Keyframe<number>>();
+    const result = new Array<TimedKeyframe<number>>();
     for (let step = 0; step < stepCount; step++) {
       advance(this.getPauseBefore(step));
       result.push({ time, value: step });
@@ -552,11 +549,11 @@ philDebug.Rescheduler = Rescheduler;
 
 function save() {
   if (!saveOutsideChanges()) {
-    console.warn("Not saved yet.  Any edit in the Visual Editor will save it.");
+    console.warn("Not saved:  the Visual Editor isn't open.");
   }
 }
 
-// TODO Move this into the library as philDebug.VisualEditor.saveOutsideChanges.
+// Kept for the snippets that use it.  Since library 0.8.4, philDebug.VisualEditor.refreshGUI() does the same.
 philDebug.ve_saveOutsideChanges = saveOutsideChanges;
 
 philDebug.staggeredWithin = (numberOfSteps: number, staggerInSteps = 0.1) => {

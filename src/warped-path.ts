@@ -24,7 +24,7 @@ import {
   ColorScheduleInfo,
   componentRegistry,
   DurationAgnosticComponent,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   ShowOptions,
@@ -204,14 +204,14 @@ export class WarpedPath
   constructor(
     initialValues: {
       description?: string;
-      path?: string | readonly Keyframe<string>[];
-      radiusOffset?: number | readonly Keyframe<number>[];
-      angle?: number | readonly Keyframe<number>[];
-      samples?: number | readonly Keyframe<number>[];
-      sourceRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      color?: string | readonly Keyframe<string>[];
-      lineWidth?: number | readonly Keyframe<number>[];
+      path?: string | readonly TimedKeyframe<string>[];
+      radiusOffset?: number | readonly TimedKeyframe<number>[];
+      angle?: number | readonly TimedKeyframe<number>[];
+      samples?: number | readonly TimedKeyframe<number>[];
+      sourceRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      color?: string | readonly TimedKeyframe<string>[];
+      lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},

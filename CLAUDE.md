@@ -54,7 +54,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 
 - `src/main.ts`:  chooses the video.  `?toShow=` names one; without it, the page shows a menu.  Each video's code loads only when it's chosen.
   A video's key is also the `name` given to `canvasRecorder.start()`, so it names the saved work and the files in `properties/`.  Don't change one.
-  Menu links open new tabs, because the player's sessionStorage isn't kept per video.  See `library-issues.md`, item 21.
+  Menu links open new tabs.  That started because the player's sessionStorage wasn't kept per video, fixed in library 0.8.4.
 - `src/full-video.ts`:  the main video, `?toShow=7-pointed-star`.  16 × 9 units, 3840 × 2160 pixels.  The root is an InSeriesComponent of scenes.  Each scene is a fixed child with its own black background.
   1. "7 Pointed Star":  the Fourier star and the colorful star.
   2. "Vertex Pairings":  closeups of the top vertex.
@@ -84,7 +84,6 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   3. "Scratch 1" to "Scratch 13":  only a background.  Except Scratch 4:  eight copies of one circuit, from `fillEightPack()`.
      Scratch 4 and 5 have buttons for their scripts, with the scene's properties:  choose the scene in the Edit list.
 - `src/scenes.ts`:  `addScene()` and `named()`, shared by the videos.  Set `canvasRecorder.size` before `addScene()`, because the background fills the canvas.
-  `addScene()` also lets console commands save while the root or the scene is chosen in the Edit list.  See `console-support.ts`.
   It imports `editor-messages.ts` for its side effect.
 - `src/editor-messages.ts`:  the selected component's warnings, in a box called "Checks", bottom right with its properties (`canvasRecorder.addEditorPanel()`).
   Any component with an `editorMessages()` method gets one.  After the component's own panel, if it has one.
@@ -97,7 +96,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.
 - `src/star-sources.ts`:  registers the circuits as `FourierComponent.sources`.  Import it before constructing any FourierComponent.
 - `src/svg-sources.ts`:  Fourier sources converted by hand from SVG.  "Blank Stare" is `face.html`, one piece per SVG element, in order.
-  `makeEllipse()` turns a `<circle>` or `<ellipse>` into a PathShape, until the library has one (`library-issues.md`, item 34).
+  A `<circle>` or `<ellipse>` is the library's `PathShape.ellipse()` (0.8.4), which came from this file's `makeEllipse()`.
 - `src/colorful-star.ts`:  the finished picture in three colors, not animated.  Registered as "Colorful Star".
 - `src/vertex-corners.ts`:  the rounded corners at one vertex.  Shared by the next two.
   Each pair of edges gets a level:  how many pairs in its way (surrounding it, or crossing it and wider) stay closer to the vertex.
@@ -114,9 +113,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `coloredSource()` passes `{ keepCenter: true }` to `samplesToFourier()`, so the stars keep their frequency 0 term and the numbering from before library 0.8.0:  up to 1024 terms.
   That term is only sampling error, under a pixel, but it ranks between 98 and 502.  Leaving it out changes nothing you'd see, only the numbers after it, and many saved Term Groups in the Shorts end at 1023.
   The library's own Fourier component (slide 1's Star Fourier) leaves it out:  1023 terms.
+  Step 0's dot is a line 1e-4 long, as in library 0.8.4, since Chrome skips a line of length 0.  Only the first color run, so it's the color the curve starts with.
+  Every `parseTermGroups()` that knows its source passes `terms.length`, so `8-` ends at the source's last term (library 0.8.4).
 - `src/bridged-fourier.ts`:  a prototype, quick and dirty on purpose.  The multi-color Fourier for any path:  the lines that close the gaps are **bridges**, in their own color.  Registered as "Bridged Fourier".
   The path is the Text field, in the cursive font.  The default is "Like / share / and / subscribe", every other line backwards so the jumps between lines are short.
-  Step 0's dot is a filled circle.  The library draws it as a line of length 0, which the canvas skips (`library-issues.md`, item 33).
+  Step 0's dot is a filled circle.  Library 0.8.4 and Star Circuit draw a line 1e-4 long instead; either works.
   Fields like the library's Fourier, with Content Color (`myRainbow.yellow`) and Bridge Color (`"transparent"`) in place of Stroke Color.  A visible Bridge Color shows every bridge.
   `samplesWithBridges()` and `drawBridgedFrame()` are copies of `samplesWithStarts()` and `drawColoredFrame()`; `getFrameRules()` is shared.
   A gap under 1e-6 is welded:  touching letters can be a rounding error apart, and a bridge there would leave a hole.
@@ -154,9 +155,9 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/path-warp-effect.ts`:  a prototype.  The base class for Multi Text effects that move every point of the text by a function, `PathWarpEffect`.
   The first text effects made outside the library.  An effect is a direct child of a Multi Text, registered with `isTextEffect` and `hiddenByDefault`, as the library's Handwriting Effect is.  `registerPathWarp()` does that.
   Each letter is split into its connected pieces and cut into short segments (Max Segment, cached by letter), each piece warped on its own, so N pieces in give N pieces out.  No requirement that the text be one piece.
-  The function works in the **Multi Text's own coordinates**, the ones Position and the Visual Editor's point markers use, not the paragraph's.  `makePlacement()` converts, from the `placed` argument the hook gets (library 0.8.4, `library-issues.md` item 36).
-  With 0.8.3 `placed` is missing, so the effect asks its `parent`, the Multi Text, with `layoutAt()`:  one more layout a frame.  Tested with all four rotations and a scaled text.
-  Before 2026-11-25 there was no fallback, and with 0.8.3 the fields were in the paragraph's units.  `philDebug.textWarpsToSlideUnits()` converts a chapter's effects once (Shorts Scratch 19):  no argument to preview, `true` to change and save.
+  The function works in the **Multi Text's own coordinates**, the ones Position and the Visual Editor's point markers use, not the paragraph's.  `makePlacement()` converts, from the `placed` argument the hook gets (library 0.8.4).
+  Tested with all four rotations and a scaled text.  From 2026-11-25 until the upgrade to 0.8.4, it asked its `parent`, the Multi Text, with `layoutAt()` instead.
+  Before 2026-11-25, with 0.8.3, the fields were in the paragraph's units.  `philDebug.textWarpsToSlideUnits()` converts a chapter's effects once (Shorts Scratch 19):  no argument to preview, `true` to change and save.
   It uses each subclass's `fieldUnits()`:  which fields are points, ys, lengths and per-lengths.
   Subclasses write `makeWarp(timeInMs)` (a `PointFunction`) and `parameterMessages()`.  A mistake in a field is a Checks warning, and the effect draws what it can.
 - `src/text-warps.ts`:  the three effects, registered as "Zoom Into Circle", "Waves: Fixed Amplitude" and "Waves: Fixed Frequency".  Also `erf()`, `bell()` and the pure `zoomWarp()`.  The scene is "Text Warps" in the landscape video.
@@ -214,8 +215,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Each of the first `numberOfSteps` steps is staggered:  the circuits start it one after another, and all finish it, plus one more delay, before any starts the next.
   Then the rest run together to the end of the chapter.  Every step takes the same time.  The delay is a fraction of a step.
 - `src/console-support.ts`:  for console commands.  `root()`, what's chosen in the Edit list, and `saveOutsideChanges()`, which saves what a command changed.
-  The console has no way to save (`library-issues.md`, item 28), so `addScene()` gives each scene, and the root, an invisible root panel, only to hold the `VisualEditorAPI`.
-  It saves with `refreshGUI("properties")`, which keeps the selection.  Buttons don't need this:  they save through their own panel.
+  It saves with the library's `philDebug.VisualEditor.refreshGUI("properties")` (0.8.4), which keeps the selection, in any chapter.  `philDebug.ve_saveOutsideChanges` is the same, for old snippets.
+  Before 0.8.4 the console had no way to save, so `addScene()` gave each scene an invisible root panel to borrow one.  Buttons don't need this:  they save through their own panel.
 - `src/tessellating-triangles.ts`:  a background of equilateral triangles in two colors.  Registered as "Tessellating Triangles".
   The fields say "▲ Color" and "▼ Color"; the code says `upColor` and `downColor`.
 - `src/night-sky.ts`:  a background, a gradient from Top Color to Bottom Color with glowing stars.  Registered as "Night Sky".
@@ -238,12 +239,12 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   "Shared frequencies" reads `data/circuit-sample.json` and prints the best few groups from three searches, each circuit with its Circuit and Term Groups, ready to type in.
   Constants at the top turn each part off.
 - `scripts/circuit-terms.ts`:  `decompose()`, a circuit's terms as Star Circuit animates them (the library's `samplesFromPath()` and `samplesToFourier()`, with `keepCenter`).
-  Each amplitude is its share of the circuit's total, like the step panel, not a radius.  `decomposeWithTotal()` also returns the total.  It imports `node-dom.ts`.
+  Each amplitude is its share of the circuit's total, like the step panel, not a radius.  `decomposeWithTotal()` also returns the total.
 - `scripts/sample-circuits.ts`:  10,000 circuits picked at random (reservoir sampling, like `pick-circuits.ts`, fixed seed), as one JSON file, one circuit per line.
   Each has its `index` in search order (a stable ID), its vertices (they paste into the Circuit field), its pairing numbers, its total amplitude, and its top 40 terms as `[frequency, share]`.
   JSON goes to stdout and progress to stderr:  `scripts/` has no Node types, so no `node:fs`.  The npm script writes to a temporary file first, so a crash keeps the last good one.
   A first step toward `enumerate-all-circuits.md`.  Read it with a dynamic `import()`, never a static one:  `data/` isn't in git, so `tsc` would fail on GitHub.
-- `scripts/node-dom.ts`:  import it first, and the library loads in Node.  `glib/transforms` needs `DOMMatrix` when it loads (`library-issues.md`, item 24).
+- The library loads in plain Node since 0.8.4, so `scripts/` needs no browser shim.  (`scripts/node-dom.ts` was one, until then.)
   `src/star-path.ts` runs in Node too, so it imports types with `type`.  Node only strips types, so a plain import of a type fails there.
 - `properties/`:  the editor's saved state, written there so it's in git.  See `properties/README.md`.
 - `development-plans/`:  plans and notes, written for the author and for future sessions.

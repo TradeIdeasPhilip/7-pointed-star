@@ -29,7 +29,7 @@ import {
   componentRegistry,
   DurationAgnosticComponent,
   type EditorPanel,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   orderTerms,
   parseTermGroups,
@@ -232,7 +232,10 @@ function morphAnimation(
   source: MorphSource,
   termGroups: string,
 ): MorphAnimation {
-  const ordered = orderTerms(source.terms, parseTermGroups(termGroups).groups);
+  const ordered = orderTerms(
+    source.terms,
+    parseTermGroups(termGroups, source.terms.length).groups,
+  );
   const x = Float64Array.from(source.before, ([x]) => x);
   const y = Float64Array.from(source.before, ([, y]) => y);
   const states: State[] = [];
@@ -448,14 +451,14 @@ export class BridgedMorph
   constructor(
     initialValues: {
       description?: string;
-      before?: string | readonly Keyframe<string>[];
-      after?: string | readonly Keyframe<string>[];
-      termGroups?: string | readonly Keyframe<string>[];
-      step?: number | readonly Keyframe<number>[];
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      contentColor?: string | readonly Keyframe<string>[];
-      bridgeColor?: string | readonly Keyframe<string>[];
-      lineWidth?: number | readonly Keyframe<number>[];
+      before?: string | readonly TimedKeyframe<string>[];
+      after?: string | readonly TimedKeyframe<string>[];
+      termGroups?: string | readonly TimedKeyframe<string>[];
+      step?: number | readonly TimedKeyframe<number>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      contentColor?: string | readonly TimedKeyframe<string>[];
+      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},

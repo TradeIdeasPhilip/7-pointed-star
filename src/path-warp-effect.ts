@@ -17,10 +17,9 @@
  * **Coordinates.**  The hook hands over letters in the paragraph's own coordinates, before the text is scaled, moved and turned.
  * The function works in the **Multi Text's own coordinates** instead:  the ones Position uses, and where the Visual Editor draws a
  * point property's marker.  So a Center is where you see it, and a radius is in the same units as everything else on the slide.
- * The library passes `placed` to the hook (0.8.4), and the points are converted there and back.
- * Library 0.8.3 and earlier don't pass it.  Then the effect asks its parent, the Multi Text, with `layoutAt()`.  That's one more layout each frame.
+ * The library passes `placed` to the hook (since 0.8.4), and the points are converted there and back.
  *
- * Until 2026-11-25 there was no fallback, so with 0.8.3 the fields were in the paragraph's own units:  unscaled, from the top left of the text.
+ * Before 2026-11-25, with library 0.8.3, the fields were in the paragraph's own units:  unscaled, from the top left of the text.
  * Anything saved then (the Shorts' Scratch 19) needs converting once:  `philDebug.textWarpsToSlideUnits()`, at the bottom of this file.
  *
  * Any mistake in a field is a state, not an error.  Checks says what's wrong and the effect draws what it can.
@@ -29,13 +28,17 @@
 
 import {
   componentRegistry,
-  type Keyframe,
+  type EffectLetter,
+  type TimedKeyframe,
   MultiTextComponent,
   NumberScheduleInfo,
+  type PlacedText,
   PointScheduleInfo,
   SelectScheduleInfo,
   type ShowableParent,
   type ShowOptions,
+  TEXT_EFFECT,
+  type TextEffect,
 } from "canvas-recorder-lib";
 import {
   type Command,
@@ -43,13 +46,7 @@ import {
   PathShape,
   type Point,
 } from "canvas-recorder-lib/src/glib/path-shape";
-import type { PlacedText } from "canvas-recorder-lib/src/slide-components/multi-text";
 import { showError } from "canvas-recorder-lib/src/slide-components/show-error";
-import {
-  type EffectLetter,
-  TEXT_EFFECT,
-  type TextEffect,
-} from "canvas-recorder-lib/src/slide-components/text-effect";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support.ts";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
@@ -238,7 +235,9 @@ export abstract class PathWarpEffect implements TextEffect, HasEditorMessages {
 
   constructor(
     description: string,
-    initialValues: { maxSegment?: number | readonly Keyframe<number>[] } = {},
+    initialValues: {
+      maxSegment?: number | readonly TimedKeyframe<number>[];
+    } = {},
   ) {
     // Not a parameter property:  `erasableSyntaxOnly`.
     this.description = description;
@@ -257,17 +256,6 @@ export abstract class PathWarpEffect implements TextEffect, HasEditorMessages {
 
   /** What the subclass's fields measure.  Max Segment is added to the lengths here. */
   protected abstract fieldUnits(): FieldUnits;
-
-  /**
-   * Where the Multi Text put the text, when the library didn't say (0.8.3).  The parent knows:  ask it.
-   * `undefined` when this isn't in a Multi Text, which `show()` already complains about.
-   */
-  #placedByParent(options: ShowOptions): PlacedText | undefined {
-    const parent = this.parent;
-    return parent instanceof MultiTextComponent
-      ? parent.layoutAt(options)
-      : undefined;
-  }
 
   /**
    * Once only, for fields saved before 2026-11-25 with library 0.8.3, when they were in the paragraph's units:  change them to the Multi Text's,
@@ -295,7 +283,7 @@ export abstract class PathWarpEffect implements TextEffect, HasEditorMessages {
     const lines: string[] = [];
     const tidy = (n: number) => Math.round(n * 1e9) / 1e9;
     function convert<T>(
-      schedule: { readonly description: string; schedule: Keyframe<T>[] },
+      schedule: { readonly description: string; schedule: TimedKeyframe<T>[] },
       change: (value: T, time: number) => T,
     ) {
       const before = schedule.schedule.map(({ time, value }) => ({
@@ -367,10 +355,10 @@ export abstract class PathWarpEffect implements TextEffect, HasEditorMessages {
   [TEXT_EFFECT](
     letters: readonly EffectLetter[],
     options: ShowOptions,
-    placed?: PlacedText,
+    placed: PlacedText,
   ): Map<unknown, PathShape> {
     const { timeInMs } = options;
-    const placement = makePlacement(placed ?? this.#placedByParent(options));
+    const placement = makePlacement(placed);
     const warp = this.makeWarp(timeInMs);
     // Segments are cut in paragraph units, but Max Segment is in the Multi Text's.
     const maxSegment =

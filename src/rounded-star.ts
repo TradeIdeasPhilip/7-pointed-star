@@ -2,7 +2,7 @@ import { ReadOnlyRect } from "phil-lib/misc";
 import {
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   SelectScheduleInfo,
@@ -213,10 +213,10 @@ export class RoundedStar implements Showable {
     initialValues: {
       description?: string;
       circuit?: string;
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      cornerSize?: number | readonly Keyframe<number>[];
-      rounding?: number | readonly Keyframe<number>[];
-      roundingStep?: number | readonly Keyframe<number>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      cornerSize?: number | readonly TimedKeyframe<number>[];
+      rounding?: number | readonly TimedKeyframe<number>[];
+      roundingStep?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Rounded Star";

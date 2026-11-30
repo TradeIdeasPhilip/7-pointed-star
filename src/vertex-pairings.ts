@@ -2,7 +2,7 @@ import { ReadOnlyRect } from "phil-lib/misc";
 import {
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   SelectScheduleInfo,
@@ -79,10 +79,7 @@ export class VertexPairings implements Showable {
    * Added to the Rounding for each step a pair moves out of the way.
    * See `levels()` in vertex-corners.ts.
    */
-  readonly roundingStepSchedule = new NumberScheduleInfo(
-    "Rounding Step",
-    0.25,
-  );
+  readonly roundingStepSchedule = new NumberScheduleInfo("Rounding Step", 0.25);
   /** "Edge type" uses the star's colors.  "Pair" gives each pair its own color. */
   readonly colorsSchedule = new SelectScheduleInfo("Colors", "Edge type", [
     "Edge type",
@@ -121,10 +118,10 @@ export class VertexPairings implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      rounding?: number | readonly Keyframe<number>[];
-      roundingStep?: number | readonly Keyframe<number>[];
-      lineWidth?: number | readonly Keyframe<number>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      rounding?: number | readonly TimedKeyframe<number>[];
+      roundingStep?: number | readonly TimedKeyframe<number>[];
+      lineWidth?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Vertex Pairings";

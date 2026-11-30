@@ -30,7 +30,7 @@ import {
   ease,
   FourierComponent,
   InSeriesComponent,
-  type Keyframe,
+  type TimedKeyframe,
   MultiTextComponent,
   type Showable,
   TextFormatComponent,
@@ -550,7 +550,7 @@ function effectText(options: {
   height: number;
   color: string;
   size: number;
-  content: string | readonly Keyframe<string>[];
+  content: string | readonly TimedKeyframe<string>[];
   alignment?: "left" | "center" | "right" | "justify";
   /** "shrink font" makes the text smaller to fit Height, if it's too long, and wraps it again.  The default, "unbounded", lets it run off the bottom. */
   heightMode?: "unbounded" | "shrink font";

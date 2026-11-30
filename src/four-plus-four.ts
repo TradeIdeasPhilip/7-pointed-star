@@ -117,7 +117,7 @@ export function addFourPlusFourPanel(scene: Showable) {
 
 function save() {
   if (!saveOutsideChanges()) {
-    console.warn("Not saved yet.  Any edit in the Visual Editor will save it.");
+    console.warn("Not saved:  the Visual Editor isn't open.");
   }
 }
 

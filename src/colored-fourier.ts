@@ -322,7 +322,13 @@ export function getFrameRules(
           const centerOfChange = tToCenter(progress);
           const end = Math.min(1, centerOfChange + r);
           if (end <= 0) {
-            return { f: () => startingPoint, end: 1, segments: 0 };
+            // The dot.  As in library 0.8.4, a line 1e-4 units long, so its round caps draw it:  Chrome skips a line of length 0.
+            // `end` keeps it to the first color run, so the dot is the color the curve starts with.
+            return {
+              f: (t) => ({ x: startingPoint.x + t, y: startingPoint.y }),
+              end: 1e-4,
+              segments: 0,
+            };
           }
           return {
             f: changingFunction(centerOfChange),
@@ -371,9 +377,10 @@ export class ColoredAnimations {
     const key = circuit.join(",");
     let rules = this.#rules.get(key);
     if (!rules) {
+      const { terms } = coloredSource(circuit);
       const ordered = orderTerms(
-        coloredSource(circuit).terms,
-        parseTermGroups(termGroups).groups,
+        terms,
+        parseTermGroups(termGroups, terms.length).groups,
       );
       rules =
         ordered.keyframes.length < 2

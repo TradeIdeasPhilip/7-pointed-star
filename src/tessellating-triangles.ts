@@ -3,7 +3,7 @@ import {
   canvasRecorder,
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   Showable,
@@ -48,10 +48,10 @@ export class TessellatingTriangles implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      rect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      upColor?: string | readonly Keyframe<string>[];
-      downColor?: string | readonly Keyframe<string>[];
-      sideLength?: number | readonly Keyframe<number>[];
+      rect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      upColor?: string | readonly TimedKeyframe<string>[];
+      downColor?: string | readonly TimedKeyframe<string>[];
+      sideLength?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Tessellating Triangles";

@@ -9,7 +9,7 @@ import {
   canvasRecorder,
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   Showable,
@@ -96,12 +96,12 @@ export class NightSky implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      rect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      topColor?: string | readonly Keyframe<string>[];
-      bottomColor?: string | readonly Keyframe<string>[];
-      starCount?: number | readonly Keyframe<number>[];
-      starSize?: number | readonly Keyframe<number>[];
-      seed?: string | readonly Keyframe<string>[];
+      rect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      topColor?: string | readonly TimedKeyframe<string>[];
+      bottomColor?: string | readonly TimedKeyframe<string>[];
+      starCount?: number | readonly TimedKeyframe<number>[];
+      starSize?: number | readonly TimedKeyframe<number>[];
+      seed?: string | readonly TimedKeyframe<string>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Night Sky";

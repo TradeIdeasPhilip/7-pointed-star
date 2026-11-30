@@ -5,7 +5,6 @@ import {
   RectangleComponent,
   Showable,
 } from "canvas-recorder-lib";
-import { allowConsoleSaving } from "./console-support.ts";
 // For its side effect:  the "Checks" box, for any component with editorMessages().
 // The components only import its types, and the build leaves out a module imported only for types.
 import "./editor-messages.ts";
@@ -27,7 +26,6 @@ export function named<T extends Showable>(name: string, component: T): T {
  * The scenes are fixed children, so the Visual Editor saves their contents by description.
  * Each scene has its own background, so each one can stand alone.
  *
- * Console commands can save while the scene, or the whole video, is chosen in the Edit list.  See `console-support.ts`.
  * @param minDuration How long the scene lasts, unless something in it asks for longer.
  */
 export function addScene(
@@ -35,9 +33,7 @@ export function addScene(
   description: string,
   minDuration = 0,
 ) {
-  allowConsoleSaving(root);
   const scene = new DurationAgnosticComponent(description);
-  allowConsoleSaving(scene);
   scene.minDurationScalar.value = minDuration;
   scene.replaceableComponents!.push(
     named(

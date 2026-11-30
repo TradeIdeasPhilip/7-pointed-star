@@ -5,9 +5,6 @@
  * @module
  */
 
-// First, so the library can load.
-import "./node-dom.ts";
-
 import {
   type FourierTerm,
   samplesFromPath,

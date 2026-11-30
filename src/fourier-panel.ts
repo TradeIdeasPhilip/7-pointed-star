@@ -18,7 +18,7 @@ import {
   checkTermGroups,
   type EditorPanel,
   type EditorPanelAPI,
-  type Keyframe,
+  type TimedKeyframe,
   type NumberScheduleInfo,
   parseTermGroups,
   type StringScheduleInfo,
@@ -183,7 +183,7 @@ export function describeStep(
   const rounded = step.toFixed(2);
   const known = typeof terms == "string" ? undefined : terms;
   const analysis = analyzeStep(
-    parseTermGroups(termGroups).groups,
+    parseTermGroups(termGroups, known?.length).groups,
     step,
     known?.length,
   );
@@ -259,7 +259,9 @@ export function describeStep(
  */
 export function stepFix(
   component: SteppedFourier,
-): { readonly keyframe: Keyframe<number>; readonly to: number } | undefined {
+):
+  | { readonly keyframe: TimedKeyframe<number>; readonly to: number }
+  | undefined {
   const keyframes = component.stepSchedule.schedule;
   const last = keyframes.at(-1);
   if (!last || keyframes.length < 2 || !(last.value >= 0)) {
@@ -316,9 +318,9 @@ export function termGroupsBySize(
  * the last one at or before that time, or the first one when it's earlier than all of them.
  */
 function keyframeAt<T>(
-  keyframes: readonly Keyframe<T>[],
+  keyframes: readonly TimedKeyframe<T>[],
   timeInMs: number,
-): Keyframe<T> | undefined {
+): TimedKeyframe<T> | undefined {
   let result = keyframes[0];
   for (const keyframe of keyframes) {
     if (keyframe.time <= timeInMs) {
@@ -344,7 +346,7 @@ export function fourierMessages(
 ): EditorMessage[] {
   const messages: EditorMessage[] = [];
   /** Says which keyframe, when a field has more than one. */
-  const at = (keyframes: readonly Keyframe<unknown>[], time: number) =>
+  const at = (keyframes: readonly TimedKeyframe<unknown>[], time: number) =>
     keyframes.length > 1 ? `At ${time} ms:  ` : "";
   const plural = (count: number, noun: string) =>
     `${count} ${noun}${count == 1 ? "" : "s"}`;
@@ -353,10 +355,13 @@ export function fourierMessages(
   const termKeyframes = component.termGroupsSchedule.schedule;
   const groupCounts = new Set<number>();
   for (const { time, value } of termKeyframes) {
-    const parsed = parseTermGroups(value);
+    const terms = component.fourierTermsAt(time);
+    const parsed = parseTermGroups(
+      value,
+      typeof terms == "string" ? undefined : terms.length,
+    );
     groupCounts.add(parsed.groups.length);
     const termCount = sum(parsed.groups.map((group) => group.length));
-    const terms = component.fourierTermsAt(time);
     const problems = [...parsed.warnings];
     if (typeof terms == "string") {
       if (sourceErrors) {
@@ -460,7 +465,7 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       return fail("Term Groups has no keyframes.");
     }
     const value = termGroupsBySize(terms, minimum / 100);
-    const groupCount = parseTermGroups(value).groups.length;
+    const groupCount = parseTermGroups(value, terms.length).groups.length;
     rebuilt = {
       text:
         `Rebuilt${keyframes.length > 1 ? ` the keyframe at ${keyframe.time} ms` : ""}:  ` +

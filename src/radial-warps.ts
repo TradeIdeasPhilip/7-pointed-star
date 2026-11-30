@@ -13,7 +13,7 @@
 import {
   ease,
   easeOut,
-  type Keyframe,
+  type TimedKeyframe,
   NumberScheduleInfo,
   PointScheduleInfo,
   SelectScheduleInfo,
@@ -31,10 +31,10 @@ import type { PointFunction } from "./warped-path.ts";
 // MARK: Shared
 
 /** A number, or its keyframes, as every schedule's `set()` takes. */
-type NumberValue = number | readonly Keyframe<number>[];
+type NumberValue = number | readonly TimedKeyframe<number>[];
 
 /** A point, or its keyframes. */
-type PointValue = Point | readonly Keyframe<Point>[];
+type PointValue = Point | readonly TimedKeyframe<Point>[];
 
 /** Degrees, as the GUI says, to radians. */
 const toRadians = (degrees: number) => (degrees / 360) * FULL_CIRCLE;
@@ -205,7 +205,7 @@ export class EasedCircle extends PathWarpEffect {
       maxSegment?: NumberValue;
       center?: PointValue;
       effectRadius?: NumberValue;
-      curve?: EasingCurve | readonly Keyframe<EasingCurve>[];
+      curve?: EasingCurve | readonly TimedKeyframe<EasingCurve>[];
       strength?: NumberValue;
     } = {},
   ) {

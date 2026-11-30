@@ -2,7 +2,7 @@ import { ReadOnlyRect } from "phil-lib/misc";
 import {
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   Showable,
@@ -66,11 +66,11 @@ export class ColorfulStar implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      circleColor?: string | readonly Keyframe<string>[];
-      thinStarColor?: string | readonly Keyframe<string>[];
-      fatStarColor?: string | readonly Keyframe<string>[];
-      lineWidth?: number | readonly Keyframe<number>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      circleColor?: string | readonly TimedKeyframe<string>[];
+      thinStarColor?: string | readonly TimedKeyframe<string>[];
+      fatStarColor?: string | readonly TimedKeyframe<string>[];
+      lineWidth?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Colorful Star";
@@ -90,7 +90,11 @@ export class ColorfulStar implements Showable {
     const starPath = circuitToPath(7, GROUPED_7);
     const withDistance = (distance: number) =>
       selectEdges(starPath, (edge) => edge.distance == distance);
-    return { circle: withDistance(1), fat: withDistance(2), thin: withDistance(3) };
+    return {
+      circle: withDistance(1),
+      fat: withDistance(2),
+      thin: withDistance(3),
+    };
   })();
   show({ context, timeInMs }: ShowOptions) {
     const fit = panAndZoom(
@@ -122,7 +126,6 @@ componentRegistry.set("Colorful Star", {
   create() {
     return new ColorfulStar();
   },
-  description:
-    "The finished 7 pointed star, in three colors, not animated.",
+  description: "The finished 7 pointed star, in three colors, not animated.",
   howToGenerate: { type: "class", class: ColorfulStar },
 });

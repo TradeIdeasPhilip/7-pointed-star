@@ -3,7 +3,7 @@ import {
   canvasRecorder,
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   PointScheduleInfo,
   RectangleScheduleInfo,
@@ -367,10 +367,10 @@ export class FreakyDots implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      rect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      center?: Point | readonly Keyframe<Point>[];
-      backgroundColor?: string | readonly Keyframe<string>[];
-      seed?: string | readonly Keyframe<string>[];
+      rect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      center?: Point | readonly TimedKeyframe<Point>[];
+      backgroundColor?: string | readonly TimedKeyframe<string>[];
+      seed?: string | readonly TimedKeyframe<string>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Freaky Dots";

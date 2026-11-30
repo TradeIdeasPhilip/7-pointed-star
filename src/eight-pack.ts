@@ -301,7 +301,7 @@ export function addEightPackPanel(scene: Showable) {
 /** Save what the console changed, and show it. */
 function finish(scene?: Showable) {
   if (!saveOutsideChanges()) {
-    console.warn("Not saved yet.  Any edit in the Visual Editor will save it.");
+    console.warn("Not saved:  the Visual Editor isn't open.");
   }
   console.table(
     find(scene).map(({ when, component }) => ({

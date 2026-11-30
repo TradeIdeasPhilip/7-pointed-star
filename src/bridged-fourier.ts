@@ -22,7 +22,7 @@ import {
   componentRegistry,
   DurationAgnosticComponent,
   type EditorPanel,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   orderTerms,
   parseTermGroups,
@@ -393,13 +393,13 @@ export class BridgedFourier
   constructor(
     initialValues: {
       description?: string;
-      text?: string | readonly Keyframe<string>[];
-      termGroups?: string | readonly Keyframe<string>[];
-      step?: number | readonly Keyframe<number>[];
-      destRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      contentColor?: string | readonly Keyframe<string>[];
-      bridgeColor?: string | readonly Keyframe<string>[];
-      lineWidth?: number | readonly Keyframe<number>[];
+      text?: string | readonly TimedKeyframe<string>[];
+      termGroups?: string | readonly TimedKeyframe<string>[];
+      step?: number | readonly TimedKeyframe<number>[];
+      destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      contentColor?: string | readonly TimedKeyframe<string>[];
+      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},
@@ -469,7 +469,7 @@ export class BridgedFourier
     ) {
       const ordered = orderTerms(
         source.terms,
-        parseTermGroups(termGroups).groups,
+        parseTermGroups(termGroups, source.terms.length).groups,
       );
       const rules =
         ordered.keyframes.length < 2

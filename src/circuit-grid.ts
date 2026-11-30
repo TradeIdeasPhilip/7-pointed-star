@@ -1,7 +1,7 @@
 import {
   ColorScheduleInfo,
   componentRegistry,
-  Keyframe,
+  TimedKeyframe,
   LatticeScheduleInfo,
   LatticeValue,
   NumberScheduleInfo,
@@ -28,7 +28,11 @@ import { drawRoundedCircuit, STAR_BOUNDS } from "./rounded-star.ts";
  * The circuits, in order:  the two from the Every Kind of Vertex slide, then the random ones.
  * A grid with more than 16 cells starts over at the beginning.
  */
-const CIRCUITS: readonly Circuit[] = [EVERY_KIND_A_7, EVERY_KIND_B_7, ...RANDOM_7];
+const CIRCUITS: readonly Circuit[] = [
+  EVERY_KIND_A_7,
+  EVERY_KIND_B_7,
+  ...RANDOM_7,
+];
 
 /**
  * Several circuits at once, each as a Fourier animation next to its reference image.
@@ -101,8 +105,8 @@ export class CircuitGrid implements Showable {
   constructor(
     initialValues: {
       description?: string;
-      lattice?: LatticeValue | readonly Keyframe<LatticeValue>[];
-      step?: number | readonly Keyframe<number>[];
+      lattice?: LatticeValue | readonly TimedKeyframe<LatticeValue>[];
+      step?: number | readonly TimedKeyframe<number>[];
     } = {},
   ) {
     this.description = initialValues.description ?? "Circuit Grid";

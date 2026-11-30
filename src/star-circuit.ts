@@ -5,7 +5,7 @@ import {
   componentRegistry,
   DurationAgnosticComponent,
   type EditorPanel,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
   ShowOptions,
@@ -134,17 +134,17 @@ export class StarCircuit
   constructor(
     initialValues: {
       description?: string;
-      circuit?: string | readonly Keyframe<string>[];
-      fourierRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      referenceRect?: ReadOnlyRect | readonly Keyframe<ReadOnlyRect>[];
-      termGroups?: string | readonly Keyframe<string>[];
-      step?: number | readonly Keyframe<number>[];
-      circleColor?: string | readonly Keyframe<string>[];
-      thinStarColor?: string | readonly Keyframe<string>[];
-      fatStarColor?: string | readonly Keyframe<string>[];
-      fillColor?: string | readonly Keyframe<string>[];
-      fourierLineWidth?: number | readonly Keyframe<number>[];
-      referenceLineWidth?: number | readonly Keyframe<number>[];
+      circuit?: string | readonly TimedKeyframe<string>[];
+      fourierRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      referenceRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      termGroups?: string | readonly TimedKeyframe<string>[];
+      step?: number | readonly TimedKeyframe<number>[];
+      circleColor?: string | readonly TimedKeyframe<string>[];
+      thinStarColor?: string | readonly TimedKeyframe<string>[];
+      fatStarColor?: string | readonly TimedKeyframe<string>[];
+      fillColor?: string | readonly TimedKeyframe<string>[];
+      fourierLineWidth?: number | readonly TimedKeyframe<number>[];
+      referenceLineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},

@@ -18,7 +18,7 @@
 
 import { FULL_CIRCLE } from "phil-lib/misc";
 import {
-  type Keyframe,
+  type TimedKeyframe,
   NumberScheduleInfo,
   PointScheduleInfo,
 } from "canvas-recorder-lib";
@@ -34,7 +34,7 @@ import type { PointFunction } from "./warped-path.ts";
 // MARK: Options
 
 /** A number, or its keyframes, as every schedule's `set()` takes. */
-type NumberValue = number | readonly Keyframe<number>[];
+type NumberValue = number | readonly TimedKeyframe<number>[];
 
 /** What every effect here takes.  Leave a field out for its default. */
 type BaseOptions = { maxSegment?: NumberValue };
@@ -165,7 +165,7 @@ export class ZoomIntoCircle extends PathWarpEffect {
 
   constructor(
     initialValues: BaseOptions & {
-      center?: Point | readonly Keyframe<Point>[];
+      center?: Point | readonly TimedKeyframe<Point>[];
       zoomInputRadius?: NumberValue;
       zoomOutputRadius?: NumberValue;
       copyVerbatimRadius?: NumberValue;

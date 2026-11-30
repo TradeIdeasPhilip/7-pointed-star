@@ -1,7 +1,7 @@
 import {
   componentRegistry,
   DurationAgnosticComponent,
-  Keyframe,
+  TimedKeyframe,
   NumberScheduleInfo,
   PointScheduleInfo,
   ShowOptions,
@@ -130,8 +130,8 @@ export class TextListMorph extends DurationAgnosticComponent {
   constructor(
     initialValues: {
       description?: string;
-      progress?: number | readonly Keyframe<number>[];
-      position?: Point | readonly Keyframe<Point>[];
+      progress?: number | readonly TimedKeyframe<number>[];
+      position?: Point | readonly TimedKeyframe<Point>[];
     } = {},
   ) {
     super(initialValues.description ?? "Text List Morph");
