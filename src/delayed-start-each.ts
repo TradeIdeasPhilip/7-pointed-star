@@ -5,11 +5,17 @@
  * @module
  */
 
-import { easeIn, parseTermGroups, Showable } from "canvas-recorder-lib";
+import {
+  easeIn,
+  Keyframe,
+  NumberScheduleInfo,
+  parseTermGroups,
+  Showable,
+} from "canvas-recorder-lib";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
 import { StarCircuit } from "./star-circuit";
-import { only, makeLinear, sum } from "phil-lib/misc";
+import { only, makeLinear, sum, assertClass } from "phil-lib/misc";
 import { ZoomIntoCircle } from "./text-warps";
 import { zipper } from "canvas-recorder-lib/src/zipper";
 
@@ -386,6 +392,161 @@ toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyfra
 toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyframe.time+toAdd}));philDebug.ve_saveOutsideChanges();
 toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyframe.time+toAdd}));philDebug.ve_saveOutsideChanges();
 */
+
+// MARK:
+
+type FixedRequest =
+  | { type: "ms"; value: number }
+  | { type: "remainder"; value: number };
+type SimpleRequest = number | FixedRequest;
+
+function fixRequest(input: SimpleRequest): FixedRequest {
+  if (typeof input === "number") {
+    return { type: "remainder", value: input };
+  } else {
+    return input;
+  }
+}
+
+/**
+ * Aimed at the console.
+ * Aimed at being very easy to override or to use as is.
+ * 
+ * issue:  Currently we assume that the currently selected item is the right item.
+ * that makes it hard for a single rescheduler to rescheduleAll().
+ * I created a static all(), but that's not quite right.
+ * That would make all three stars independent.
+ * 
+ * issue: Currently only works with star circuits.
+ * It should work with just about anything with a number schedule.
+ * that's a common style where you might want to pause for a short time on each integer value, and you might want to schedule the time between adjacent integers as a block.
+ * I suggest a base class that is very configurable, then a specialized class for star circuit.
+ * or maybe we just need the name of the schedule as an input to the constructor.
+ * The default could match what StarCircuit needs.
+ * 
+ * This is rough but it was perfect for "scratch 23".
+ * This will be powerful but its not done yet.
+ */
+class Rescheduler {
+  startTime() {
+    return 0;
+  }
+  endTime() {
+    return root().duration;
+  }
+  whichComponent(): Showable {
+    const visualEditor = philDebug.VisualEditor;
+    if (!visualEditor) {
+      throw new Error("Open the Visual Editor first.");
+    }
+    return visualEditor.selectedComponent ?? visualEditor.rootComponent;
+  }
+  schedule(): NumberScheduleInfo {
+    const component = this.whichComponent();
+    if (!("stepSchedule" in component)) {
+      console.error(component);
+      throw new Error("Can't find stepSchedule.");
+    }
+    if (!(component.stepSchedule instanceof NumberScheduleInfo)) {
+      console.error(component);
+      throw new Error("Invalid stepSchedule");
+    }
+    return component.stepSchedule;
+  }
+  /**
+   * Request a specific time to pause before each step begins.
+   */
+  readonly pauseBefore: (SimpleRequest | undefined)[] = [0];
+  /**
+   * Used for values of {@link pauseBefore} which are empty or `undefined`.
+   */
+  defaultPauseBefore: SimpleRequest = 0.1;
+  // This function exists only to be overridden.
+  getPauseBefore(step: number) {
+    return fixRequest(this.pauseBefore[step] ?? this.defaultPauseBefore);
+  }
+  /**
+   * Request a specific time to pause after the last step.
+   */
+  pauseAfterLast: SimpleRequest = 0;
+
+  /**
+   * How long each transition should be.
+   */
+  readonly showTime: (SimpleRequest | undefined)[] = [];
+  defaultShowTime: SimpleRequest = 0.9;
+  getShowTime(step: number) {
+    return fixRequest(this.showTime[step] ?? this.defaultShowTime);
+  }
+  /**
+   * The schedule typically starts at step 0 and ends at stepCount().
+   * @returns The number of transitions between states.
+   * Each step is a transition.
+   * 0 and stepCount() are both valid states, so there are stepCount()+1 valid states.
+   */
+  stepCount() {
+    const component = assertClass(this.whichComponent(), StarCircuit);
+    return parseTermGroups(component.termGroupsSchedule.at(0)).groups.length;
+  }
+  computeSchedule(): Keyframe<number>[] {
+    const stepCount = this.stepCount();
+    const startTime = this.startTime();
+    const endTime = this.endTime();
+    const duration = endTime - startTime;
+    let msRequested = 0;
+    let remainderRequested = 0;
+    function add(additional: FixedRequest) {
+      if (!(isFinite(additional.value) && additional.value >= 0)) {
+        console.error(additional);
+        throw new Error(`invalid value`);
+      }
+      if (additional.type == "ms") {
+        msRequested += additional.value;
+      } else {
+        remainderRequested += additional.value;
+      }
+    }
+    for (let step = 0; step < stepCount; step++) {
+      add(this.getPauseBefore(step));
+      add(this.getShowTime(step));
+    }
+    add(fixRequest(this.pauseAfterLast));
+    const totalRemainder = duration - msRequested;
+    if (totalRemainder < 0) {
+      throw new Error("wtf");
+    }
+    const msPer = totalRemainder / remainderRequested;
+    let time = startTime;
+    function advance(by: FixedRequest) {
+      const ms = by.type == "ms" ? by.value : by.value * msPer;
+      time += ms;
+    }
+    const result = new Array<Keyframe<number>>();
+    for (let step = 0; step < stepCount; step++) {
+      advance(this.getPauseBefore(step));
+      result.push({ time, value: step });
+      advance(this.getShowTime(step));
+      result.push({ time, value: step + 1 });
+    }
+    return result;
+  }
+  reschedule(): void {
+    const schedule = this.schedule();
+    schedule.set(this.computeSchedule());
+    saveOutsideChanges();
+  }
+  static all() {
+    return dump({ className: StarCircuit }).map((component) => {
+      const rescheduler = new this();
+      rescheduler.whichComponent = () => {
+        return component;
+      };
+      return rescheduler;
+    });
+  }
+}
+
+philDebug.Rescheduler = Rescheduler;
 
 // MARK: Console
 
