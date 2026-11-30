@@ -10537,22 +10537,79 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 90000
+            "value": 70000
           }
         ],
         "components": [
           {
-            "registryKey": "Tessellating Triangles",
+            "registryKey": "Freaky Dots",
             "schedules": [
               {
-                "description": "▲ Color",
-                "type": "color",
-                "value": "rgb(0% 0% 0%)"
+                "description": "Center",
+                "type": "point",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": {
+                      "x": 8.75,
+                      "y": 2.5
+                    }
+                  },
+                  {
+                    "time": 35000,
+                    "value": {
+                      "x": 0.25,
+                      "y": 8
+                    }
+                  },
+                  {
+                    "time": 70000,
+                    "value": {
+                      "x": 8.75,
+                      "y": 13.5
+                    }
+                  }
+                ]
               },
               {
-                "description": "▼ Color",
+                "description": "Background Color",
                 "type": "color",
-                "value": "hsl(0deg 0% 18%)"
+                "value": "rgb(92.16% 84.71% 0%)"
+              },
+              {
+                "description": "Dim Dot Color",
+                "type": "color",
+                "value": "rgb(69.41% 69.41% 0%)"
+              },
+              {
+                "description": "Bright Dot Color",
+                "type": "color",
+                "value": "rgb(100% 100% 0%)"
+              },
+              {
+                "description": "Density",
+                "type": "number",
+                "value": 2
+              },
+              {
+                "description": "Dot Size",
+                "type": "number",
+                "value": 0.5
+              },
+              {
+                "description": "Sheet 2 Angle",
+                "type": "number",
+                "value": 2
+              },
+              {
+                "description": "Sheet 2 Wiggle",
+                "type": "number",
+                "value": -2.5
+              },
+              {
+                "description": "Sheet 3 Wiggle",
+                "type": "number",
+                "value": 3.5
               }
             ]
           },
@@ -10562,7 +10619,7 @@
               {
                 "description": "Circuit",
                 "type": "string",
-                "value": "0,1,2,5,1,3,2,0,4,5,3,4,6,2,4,1,6,0,5,6,3,0"
+                "value": "0,1,2,5,1,3,2,0,3,5,6,3,4,6,2,4,5,0,6,1,4,0"
               },
               {
                 "description": "Fourier Rect",
@@ -10578,7 +10635,7 @@
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 6.3,
+                  "x": 36.3,
                   "y": 2.8,
                   "width": 2,
                   "height": 2
@@ -10587,7 +10644,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 2, 4, 5, 6, 7 8, 9 10, 11 12, 13 14, 15-17, 18-21, 22-26, 27-34, 35-49, 50-93, 94-1023, 1, , 3\n"
+                "value": "1, 2, , 0, 4 5, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-53, 54-1023,3"
               },
               {
                 "description": "Step",
@@ -10598,8 +10655,112 @@
                     "value": 0
                   },
                   {
-                    "time": 90000,
-                    "value": 19
+                    "time": 4000,
+                    "value": 1
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  },
+                  {
+                    "time": 9000,
+                    "value": 2
+                  },
+                  {
+                    "time": 10000,
+                    "value": 2
+                  },
+                  {
+                    "time": 14000,
+                    "value": 3
+                  },
+                  {
+                    "time": 15000,
+                    "value": 3
+                  },
+                  {
+                    "time": 19000,
+                    "value": 4
+                  },
+                  {
+                    "time": 20000,
+                    "value": 4
+                  },
+                  {
+                    "time": 24000,
+                    "value": 5
+                  },
+                  {
+                    "time": 25000,
+                    "value": 5
+                  },
+                  {
+                    "time": 29000,
+                    "value": 6
+                  },
+                  {
+                    "time": 30000,
+                    "value": 6
+                  },
+                  {
+                    "time": 34000,
+                    "value": 7
+                  },
+                  {
+                    "time": 35000,
+                    "value": 7
+                  },
+                  {
+                    "time": 39000,
+                    "value": 8
+                  },
+                  {
+                    "time": 40000,
+                    "value": 8
+                  },
+                  {
+                    "time": 44000,
+                    "value": 9
+                  },
+                  {
+                    "time": 45000,
+                    "value": 9
+                  },
+                  {
+                    "time": 49000,
+                    "value": 10
+                  },
+                  {
+                    "time": 50000,
+                    "value": 10
+                  },
+                  {
+                    "time": 54000,
+                    "value": 11
+                  },
+                  {
+                    "time": 55000,
+                    "value": 11
+                  },
+                  {
+                    "time": 59000,
+                    "value": 12
+                  },
+                  {
+                    "time": 60000,
+                    "value": 12
+                  },
+                  {
+                    "time": 64000,
+                    "value": 13
+                  },
+                  {
+                    "time": 65000,
+                    "value": 13
+                  },
+                  {
+                    "time": 69000,
+                    "value": 14
                   }
                 ]
               },
@@ -10627,15 +10788,15 @@
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
+                    "time": 55000,
                     "value": "rgb(32, 64, 255)"
                   },
                   {
-                    "time": 40000,
+                    "time": 60000,
                     "value": "rgb(128, 0, 255)"
                   },
                   {
-                    "time": 50000,
+                    "time": 65000,
                     "value": "rgb(255, 0, 255)"
                   }
                 ]
@@ -10645,19 +10806,24 @@
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
+                    "time": 55000,
                     "value": "rgb(32, 64, 255)"
                   },
                   {
-                    "time": 40000,
+                    "time": 65000,
                     "value": "rgb(128, 0, 255)"
                   }
                 ]
               },
               {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(12.55% 25.1% 100% / 25%)"
+              },
+              {
                 "description": "Fourier Line Width",
                 "type": "number",
-                "value": 0.075
+                "value": 0.1
               },
               {
                 "description": "Reference Line Width",
@@ -10673,7 +10839,7 @@
               {
                 "description": "Circuit",
                 "type": "string",
-                "value": "0,1,2,5,1,3,2,0,4,5,3,4,6,2,4,1,6,0,5,6,3,0"
+                "value": "0,1,2,5,1,3,2,0,3,5,6,3,4,6,2,4,5,0,6,1,4,0"
               },
               {
                 "description": "Fourier Rect",
@@ -10689,7 +10855,7 @@
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 0.8,
+                  "x": 10.8,
                   "y": 8.1,
                   "width": 2,
                   "height": 2
@@ -10698,7 +10864,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 1, 4, 5, 6, 7 8, 9 10, 11 12, 13 14, 15-17, 18-21, 22-26, 27-34, 35-49, 50-93, 94-1023, , 2, 3"
+                "value": "1, , 3, 0, 4 5, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-53, 54-1023, 2"
               },
               {
                 "description": "Step",
@@ -10709,8 +10875,112 @@
                     "value": 0
                   },
                   {
-                    "time": 90000,
-                    "value": 19
+                    "time": 4000,
+                    "value": 1
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  },
+                  {
+                    "time": 9000,
+                    "value": 2
+                  },
+                  {
+                    "time": 10000,
+                    "value": 2
+                  },
+                  {
+                    "time": 14000,
+                    "value": 3
+                  },
+                  {
+                    "time": 15000,
+                    "value": 3
+                  },
+                  {
+                    "time": 19000,
+                    "value": 4
+                  },
+                  {
+                    "time": 20000,
+                    "value": 4
+                  },
+                  {
+                    "time": 24000,
+                    "value": 5
+                  },
+                  {
+                    "time": 25000,
+                    "value": 5
+                  },
+                  {
+                    "time": 29000,
+                    "value": 6
+                  },
+                  {
+                    "time": 30000,
+                    "value": 6
+                  },
+                  {
+                    "time": 34000,
+                    "value": 7
+                  },
+                  {
+                    "time": 35000,
+                    "value": 7
+                  },
+                  {
+                    "time": 39000,
+                    "value": 8
+                  },
+                  {
+                    "time": 40000,
+                    "value": 8
+                  },
+                  {
+                    "time": 44000,
+                    "value": 9
+                  },
+                  {
+                    "time": 45000,
+                    "value": 9
+                  },
+                  {
+                    "time": 49000,
+                    "value": 10
+                  },
+                  {
+                    "time": 50000,
+                    "value": 10
+                  },
+                  {
+                    "time": 54000,
+                    "value": 11
+                  },
+                  {
+                    "time": 55000,
+                    "value": 11
+                  },
+                  {
+                    "time": 59000,
+                    "value": 12
+                  },
+                  {
+                    "time": 60000,
+                    "value": 12
+                  },
+                  {
+                    "time": 64000,
+                    "value": 13
+                  },
+                  {
+                    "time": 65000,
+                    "value": 13
+                  },
+                  {
+                    "time": 69000,
+                    "value": 14
                   }
                 ]
               },
@@ -10733,12 +11003,12 @@
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
+                    "time": 55000,
                     "value": "rgb(255, 0, 0)"
                   },
                   {
-                    "time": 40000,
-                    "value": "#d8d800"
+                    "time": 65000,
+                    "value": "hwb(0deg 0% 25%)"
                   }
                 ]
               },
@@ -10747,23 +11017,28 @@
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
+                    "time": 55000,
                     "value": "rgb(255, 0, 0)"
                   },
                   {
-                    "time": 40000,
-                    "value": "#d8d800"
+                    "time": 60000,
+                    "value": " #bf0000"
                   },
                   {
-                    "time": 50000,
+                    "time": 65000,
                     "value": "rgb(255, 128, 0)"
                   }
                 ]
               },
               {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(100% 0% 0% / 25%)"
+              },
+              {
                 "description": "Fourier Line Width",
                 "type": "number",
-                "value": 0.075
+                "value": 0.1
               },
               {
                 "description": "Reference Line Width",
@@ -10779,7 +11054,7 @@
               {
                 "description": "Circuit",
                 "type": "string",
-                "value": "0,1,2,5,1,3,2,0,4,5,3,4,6,2,4,1,6,0,5,6,3,0"
+                "value": "0,1,2,5,1,3,2,0,3,5,6,3,4,6,2,4,5,0,6,1,4,0"
               },
               {
                 "description": "Fourier Rect",
@@ -10795,7 +11070,7 @@
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 6.3,
+                  "x": 16.3,
                   "y": 13.3,
                   "width": 2,
                   "height": 2
@@ -10804,7 +11079,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 3, 4, 5, 6, 7 8, 9 10, 11 12, 13 14, 15-17, 18-21, 22-26, 27-34, 35-49, 50-93, 94-1023, 1, 2,"
+                "value": ", 2, 3, 0, 4 5, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-53, 54-1023, 1\n"
               },
               {
                 "description": "Step",
@@ -10815,8 +11090,112 @@
                     "value": 0
                   },
                   {
-                    "time": 90000,
-                    "value": 19
+                    "time": 4000,
+                    "value": 1
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  },
+                  {
+                    "time": 9000,
+                    "value": 2
+                  },
+                  {
+                    "time": 10000,
+                    "value": 2
+                  },
+                  {
+                    "time": 14000,
+                    "value": 3
+                  },
+                  {
+                    "time": 15000,
+                    "value": 3
+                  },
+                  {
+                    "time": 19000,
+                    "value": 4
+                  },
+                  {
+                    "time": 20000,
+                    "value": 4
+                  },
+                  {
+                    "time": 24000,
+                    "value": 5
+                  },
+                  {
+                    "time": 25000,
+                    "value": 5
+                  },
+                  {
+                    "time": 29000,
+                    "value": 6
+                  },
+                  {
+                    "time": 30000,
+                    "value": 6
+                  },
+                  {
+                    "time": 34000,
+                    "value": 7
+                  },
+                  {
+                    "time": 35000,
+                    "value": 7
+                  },
+                  {
+                    "time": 39000,
+                    "value": 8
+                  },
+                  {
+                    "time": 40000,
+                    "value": 8
+                  },
+                  {
+                    "time": 44000,
+                    "value": 9
+                  },
+                  {
+                    "time": 45000,
+                    "value": 9
+                  },
+                  {
+                    "time": 49000,
+                    "value": 10
+                  },
+                  {
+                    "time": 50000,
+                    "value": 10
+                  },
+                  {
+                    "time": 54000,
+                    "value": 11
+                  },
+                  {
+                    "time": 55000,
+                    "value": 11
+                  },
+                  {
+                    "time": 59000,
+                    "value": 12
+                  },
+                  {
+                    "time": 60000,
+                    "value": 12
+                  },
+                  {
+                    "time": 64000,
+                    "value": 13
+                  },
+                  {
+                    "time": 65000,
+                    "value": 13
+                  },
+                  {
+                    "time": 69000,
+                    "value": 14
                   }
                 ]
               },
@@ -10837,23 +11216,23 @@
               {
                 "description": "Circle Color",
                 "type": "color",
-                "value": "#0e0"
+                "value": "rgb(0% 0% 0%)"
               },
               {
                 "description": "Thin Star Color",
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
-                    "value": "#0e0"
+                    "time": 55000,
+                    "value": "rgb(0% 0% 0%)"
                   },
                   {
-                    "time": 40000,
-                    "value": "#00d8d8"
+                    "time": 60000,
+                    "value": "rgb(50.2% 50.2% 50.2%)"
                   },
                   {
-                    "time": 50000,
-                    "value": "rgb(0, 128, 255)"
+                    "time": 65000,
+                    "value": "rgb(100% 100% 100%)"
                   }
                 ]
               },
@@ -10862,19 +11241,24 @@
                 "type": "color",
                 "keyframes": [
                   {
-                    "time": 30000,
-                    "value": "#0e0"
+                    "time": 55000,
+                    "value": "rgb(0% 0% 0%)"
                   },
                   {
-                    "time": 40000,
-                    "value": "#00d8d8"
+                    "time": 65000,
+                    "value": " #808080"
                   }
                 ]
               },
               {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0% / 25%)"
+              },
+              {
                 "description": "Fourier Line Width",
                 "type": "number",
-                "value": 0.075
+                "value": 0.1
               },
               {
                 "description": "Reference Line Width",
@@ -10883,6 +11267,38 @@
               }
             ],
             "userEditableDescription": "Bottom Fourier"
+          }
+        ],
+        "soundClips": [
+          {
+            "source": "local:7-pointed-star-shorts 2026-11-29 23-18-50.679.wav",
+            "startMsIntoScene": 0,
+            "startMsIntoClip": 436.257813,
+            "lengthMs": 5653.2
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-11-29 23-18-50.679.wav",
+            "startMsIntoScene": 6508.013989,
+            "startMsIntoClip": 6089.457813,
+            "lengthMs": 14100.5
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-11-29 23-22-31.414.wav",
+            "startMsIntoScene": 21388.018782,
+            "startMsIntoClip": 452.984097,
+            "lengthMs": 43232.681
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-11-29 23-22-31.414.wav",
+            "startMsIntoScene": 64934.733623,
+            "startMsIntoClip": 45015.565097,
+            "lengthMs": 1370.719
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-11-29 23-22-31.414.wav",
+            "startMsIntoScene": 68110.568936,
+            "startMsIntoClip": 46386.284097,
+            "lengthMs": 1697.8
           }
         ]
       }
