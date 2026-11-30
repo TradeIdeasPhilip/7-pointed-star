@@ -4089,6 +4089,173 @@
         ]
       },
       {
+        "description": "Puzzle Pieces",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 30000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Rectangle",
+            "schedules": [
+              {
+                "description": "Color",
+                "type": "color",
+                "value": "black"
+              },
+              {
+                "description": "Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 16,
+                  "height": 9
+                }
+              }
+            ],
+            "userEditableDescription": "Background"
+          },
+          {
+            "registryKey": "Puzzle Pieces",
+            "schedules": [
+              {
+                "description": "Path",
+                "type": "string",
+                "value": "Blank Stare"
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "54-66, 0-53 67-1022"
+                  },
+                  {
+                    "time": 5500,
+                    "value": "54-66, 0, 1, 2, 3, 4, 5, 6, 7 8, 9-11, 12-16, 17-23, 24-32, 33-48, 49-53, 67-1022"
+                  }
+                ]
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 2000,
+                    "value": 2
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  },
+                  {
+                    "time": 6000,
+                    "value": 1
+                  },
+                  {
+                    "time": 26000,
+                    "value": 16
+                  }
+                ]
+              },
+              {
+                "description": "Dest Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4,
+                  "y": 0.5,
+                  "width": 8,
+                  "height": 8
+                }
+              },
+              {
+                "description": "Picture Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4,
+                  "y": 0.5,
+                  "width": 8,
+                  "height": 8
+                }
+              },
+              {
+                "description": "Columns",
+                "type": "number",
+                "value": 8
+              },
+              {
+                "description": "Rows",
+                "type": "number",
+                "value": 8
+              },
+              {
+                "description": "Content Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 5000,
+                    "value": "transparent"
+                  },
+                  {
+                    "time": 6000,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 26000,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 28000,
+                    "value": "transparent"
+                  }
+                ]
+              },
+              {
+                "description": "Bridge Color",
+                "type": "color",
+                "value": "transparent"
+              },
+              {
+                "description": "Line Width",
+                "type": "number",
+                "value": 0.05
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Min Duration",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Test Pattern",
+                "schedules": [
+                  {
+                    "description": "Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "x": 4,
+                      "y": 0.5,
+                      "width": 8,
+                      "height": 8
+                    }
+                  }
+                ],
+                "userEditableDescription": "Test Pattern"
+              }
+            ],
+            "userEditableDescription": "Puzzle"
+          }
+        ]
+      },
+      {
         "description": "Scratch 1",
         "scalars": [
           {

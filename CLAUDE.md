@@ -73,7 +73,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   11. "Text Warps":  three columns of text, each a Multi Text with one of our own text effects as a child:  Zoom Into Circle, Waves: Fixed Amplitude, Waves: Fixed Frequency.
   12. "Eased Circle":  Zoom Into Circle beside Eased Circle, the same lens on the same text.  Three rounds of 4 s, one for each of Eased Circle's curves, with labels that change.
   13. "Ripples":  a page of text (Emerson's "Circles", a stand-in), and ripples spreading from the middle.  Height Mode "shrink font", so a longer text, like a whole song, still fits.
-  14. "Scratch 1" to "Scratch 13":  only a background.  The author fills these from the Visual Editor.
+  14. "Puzzle Pieces":  a Puzzle Pieces with its defaults, 30 s.  A Test Pattern cut into 8 × 8 pieces, pinned to "Blank Stare".
+  15. "Scratch 1" to "Scratch 13":  only a background.  The author fills these from the Visual Editor.
   The editor matches saved state by description, starting at the root.  Renaming or wrapping the root drops the saved state.
   The author prefers components added as replaceable children, so the Visual Editor can change, copy or delete them, and labels separate from what they label.
   The author's plan:  a few template slides that always match the TypeScript defaults, so the diff file says nothing about them.  Copy a template, or part of one, from the GUI to a blank slide, in either video.
@@ -152,6 +153,19 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   "The rim leads, the inside lags" is Angle = A and Twist = -A;  "the center leads" is Twist alone.  They differ by one rigid turn.  Twist 0 is the identity.
   Effect Radius is in the path's units, 1 by default.  It isn't taken from Source Rect, which is only the window.  Checks notes how far the path reaches.
   `WarpedPath.registryKey` is typed `string`, not the literal, so a subclass can have its own.  The scene is "Twisted Paths" in the landscape video, at 4096 samples.
+- `src/puzzle-pieces.ts`:  a prototype.  A picture cut into pieces, each pinned to a point on a Fourier path.  Registered as "Puzzle Pieces".
+  The picture is the component's replaceable child, anything at all:  a Test Pattern to start.  Try a Static Image (a local file, or an https image the server allows with CORS), a drawing, an animation.
+  Each piece is drawn by setting a clip and a transform, then `super.show()`, which draws the children at their own times.  `getFramePromises()` already covers them.
+  Path is a name from `FourierComponent.sources` or an SVG path string.  Bridges as in Bridged Path; a piece is pinned to the nearest sample on the path itself, never a bridge.
+  A piece the path never reaches still gets the nearest one:  a sheet of clear acetate extends it.  Checks says how far the farthest piece is from its pin.
+  The pin's `t` never changes.  The piece moves with the point and turns with the path's direction there (`pinAt()`, one sample before to one after).
+  Where every piece is home is the last step at progress 1, the frame the animation ends on, so the picture is exactly whole at the end.
+  Pieces that are home are drawn together, under one clip, so there are no seams.  Pieces on the move go on top, in reading order.
+  Two Term Groups keyframes, both starting with the pile, a few small terms (`pileRange()`):  break apart (Step 2 down to 1), then build (1 up to the end).
+  Step is 1 when Term Groups changes, so the switch can't be seen.  A negative Step hides the picture too.
+  The Make Term Groups button, below Checks, remakes both keyframes for a new path, and ends Step at the new count.  `scriptPanel()` from `script-panel.ts`, one for each Puzzle Pieces.
+  Columns and Rows make a grid.  Override `makePieces()` for other shapes, like a jigsaw's.  Not based on Star Circuit, and it changes no existing class.
+- `src/test-pattern.ts`:  a picture for testing, made for Puzzle Pieces.  A rainbow, white toward the top and black toward the bottom, with a circle, both diagonals and a border.  Registered as "Test Pattern".
 - `src/path-warp-effect.ts`:  a prototype.  The base class for Multi Text effects that move every point of the text by a function, `PathWarpEffect`.
   The first text effects made outside the library.  An effect is a direct child of a Multi Text, registered with `isTextEffect` and `hiddenByDefault`, as the library's Handwriting Effect is.  `registerPathWarp()` does that.
   Each letter is split into its connected pieces and cut into short segments (Max Segment, cached by letter), each piece warped on its own, so N pieces in give N pieces out.  No requirement that the text be one piece.

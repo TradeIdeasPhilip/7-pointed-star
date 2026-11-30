@@ -19,7 +19,8 @@
  * 11. Text Warps:  a prototype.  Three columns of text, each a Multi Text with its own text effect:  Zoom Into Circle, Waves: Fixed Amplitude, Waves: Fixed Frequency.
  * 12. Eased Circle:  a prototype.  Zoom Into Circle beside Eased Circle, the same lens on the same text, one round for each of Eased Circle's curves.
  * 13. Ripples:  a prototype.  A page of text, and ripples spreading out from the middle, like a pebble dropped in a pond.
- * 14. Scratch 1 to 13:  just a background, to add anything to.
+ * 14. Puzzle Pieces:  a prototype.  A picture cut into pieces, each pinned to a point on a Fourier path.  It breaks into a pile, then comes back together.
+ * 15. Scratch 1 to 13:  just a background, to add anything to.
  *
  * Everything is editable in the Visual Editor.  These are just the starting values.
  * @module
@@ -51,6 +52,7 @@ import { TessellatingTriangles } from "./tessellating-triangles.ts";
 import { VertexPairings } from "./vertex-pairings.ts";
 import { TwistedPath } from "./twisted-path.ts";
 import { EasedCircle, Ripples } from "./radial-warps.ts";
+import { PuzzlePieces } from "./puzzle-pieces.ts";
 import {
   WavesFixedAmplitude,
   WavesFixedFrequency,
@@ -715,6 +717,15 @@ function effectText(options: {
     }),
   );
 }
+
+// MARK: Puzzle Pieces
+
+// A prototype:  a Test Pattern cut into 8 × 8 pieces, each pinned to a point on "Blank Stare".
+// The whole picture for 2 s, breaks into a pile by 5 s, the path fades in, the pieces come together by 26 s, and the path fades out by 28 s.
+// Everything is the component's default.  Replace the Test Pattern with any picture, like a Static Image.
+addScene(root, "Puzzle Pieces", 30_000).replaceableComponents!.push(
+  named("Puzzle", new PuzzlePieces()),
+);
 
 // MARK: Scratch
 

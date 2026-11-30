@@ -62,8 +62,10 @@ function messageFrom(reason: unknown): string {
  *
  * Each click rebuilds the properties, which restarts the panel.
  * So the result line and the text boxes' values live here, not only in the DOM.
+ *
+ * Usually through {@link addScriptPanel}.  Exported for a panel on every component of one class, as in `puzzle-pieces.ts`.
  */
-function scriptPanel<T extends Showable>(
+export function scriptPanel<T extends Showable>(
   component: T,
   { title, status, buttons }: ScriptPanelOptions<T>,
 ): EditorPanel {
