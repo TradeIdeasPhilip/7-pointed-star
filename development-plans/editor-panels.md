@@ -55,6 +55,19 @@ Done 2026-11-14:  the script panels, 0.7.3's saving for the console, and Star Ci
    *Why:*  Circuit is a string, and the library already edits strings, with a list of suggestions.  The vertex editor needs more room than one field anyway:  the star to click, 15 choices, and what each one would do.
    And it would be a big library change:  saving, loading and the diff file all depend on that fixed list of kinds.
 
+### Next round of small improvements:  the step panel (2026-11-30)
+
+Requests for `src/fourier-panel.ts`, copied from the library's `development-plans/saturday-afternoon.md`, "Fourier Editor".
+Decided 2026-11-29 that they belong to this project, not the library.  Recorded only; not started.
+
+1. **A button that calls `console.table()` on the sorted terms.**  One row per term, in rank order (the number Term Groups uses):
+   rank, frequency, amplitude, phase, and maybe its group and its share of the total amplitude.
+   Decided 2026-11-30:  this replaces showing frequencies in "At the playhead".  The table has everything, and a big group's frequencies wouldn't fit in that line anyway.
+   It also covers most of item 2 above, the terms panel, for now.
+2. **← and → buttons** that jump the playhead to the previous or next whole Step.
+   Disable each one when there's nowhere to go, updated each frame.  Only needs to work with the usual easing functions.
+3. **Bug:**  the "Make Step end at 24, not 11" button does nothing while the video is playing, and it isn't grayed out.
+
 ### Quick and dirty panels
 
 *The idea, from the author (2026-11-11):*  HyperCard, where you could attach a script to a card or a button.

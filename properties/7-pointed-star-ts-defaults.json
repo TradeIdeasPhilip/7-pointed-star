@@ -4167,31 +4167,31 @@
                 "description": "Dest Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 4,
-                  "y": 0.5,
-                  "width": 8,
-                  "height": 8
+                  "x": 0,
+                  "y": 0,
+                  "width": 16,
+                  "height": 9
                 }
               },
               {
                 "description": "Picture Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 4,
-                  "y": 0.5,
-                  "width": 8,
-                  "height": 8
+                  "x": 0,
+                  "y": 0,
+                  "width": 16,
+                  "height": 9
                 }
               },
               {
                 "description": "Columns",
                 "type": "number",
-                "value": 8
+                "value": 16
               },
               {
                 "description": "Rows",
                 "type": "number",
-                "value": 8
+                "value": 9
               },
               {
                 "description": "Content Color",
@@ -4235,20 +4235,25 @@
             ],
             "components": [
               {
-                "registryKey": "Test Pattern",
+                "registryKey": "Static Image",
                 "schedules": [
                   {
-                    "description": "Rect",
+                    "description": "URL",
+                    "type": "string",
+                    "value": "./images/homer-simpson-mathologer.jpg"
+                  },
+                  {
+                    "description": "Dest Rect",
                     "type": "rectangle",
                     "value": {
-                      "x": 4,
-                      "y": 0.5,
-                      "width": 8,
-                      "height": 8
+                      "x": 0,
+                      "y": 0,
+                      "width": 16,
+                      "height": 9
                     }
                   }
                 ],
-                "userEditableDescription": "Test Pattern"
+                "userEditableDescription": "Homer Simpson, Mathologer"
               }
             ],
             "userEditableDescription": "Puzzle"

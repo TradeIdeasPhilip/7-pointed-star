@@ -73,7 +73,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   11. "Text Warps":  three columns of text, each a Multi Text with one of our own text effects as a child:  Zoom Into Circle, Waves: Fixed Amplitude, Waves: Fixed Frequency.
   12. "Eased Circle":  Zoom Into Circle beside Eased Circle, the same lens on the same text.  Three rounds of 4 s, one for each of Eased Circle's curves, with labels that change.
   13. "Ripples":  a page of text (Emerson's "Circles", a stand-in), and ripples spreading from the middle.  Height Mode "shrink font", so a longer text, like a whole song, still fits.
-  14. "Puzzle Pieces":  a Puzzle Pieces with its defaults, 30 s.  A Test Pattern cut into 8 × 8 pieces, pinned to "Blank Stare".
+  14. "Puzzle Pieces":  a Puzzle Pieces, 30 s.  The thumbnail of Mathologer's "Epicycles, complex Fourier series and Homer Simpson's orbit", which inspired this work, cut into 16 × 9 pieces, pinned to "Blank Stare".
+     The picture and the path each fill the screen.  The thumbnail says "Mathologer", giving credit.  The author may crop it for a Short.
   15. "Scratch 1" to "Scratch 13":  only a background.  The author fills these from the Visual Editor.
   The editor matches saved state by description, starting at the root.  Renaming or wrapping the root drops the saved state.
   The author prefers components added as replaceable children, so the Visual Editor can change, copy or delete them, and labels separate from what they label.
@@ -98,6 +99,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/star-sources.ts`:  registers the circuits as `FourierComponent.sources`.  Import it before constructing any FourierComponent.
 - `src/svg-sources.ts`:  Fourier sources converted by hand from SVG.  "Blank Stare" is `face.html`, one piece per SVG element, in order.
   A `<circle>` or `<ellipse>` is the library's `PathShape.ellipse()` (0.8.4), which came from this file's `makeEllipse()`.
+  "Hilbert 1 wide" to "Hilbert 6 wide" and "Peano 1 wide" to "Peano 3 wide":  Wikipedia's space filling curves, stretched from a square to 16 × 9 for Puzzle Pieces.
+  Numbered by order:  Hilbert 1 is 2 × 2 cells, Peano 1 is 3 × 3.  ("Will It Fourier" called them "Hilbert, First Order" and "Peano Curve #0".)
+  Every command, and the bridge, gets at least one sample, so every corner is exact:  a power of 2, 4096 for Hilbert 6 and 1024 for the rest.
+  A Hilbert curve's bridge runs along the bottom.  A Peano curve's is the long diagonal, as in Peano vs Fourier.
+- `src/space-filling-curves.ts`:  those curves' path strings, copied from random-svg-tests' `fourier-samples.ts`, with its attribution.  Their own file, because the strings are huge.
 - `src/colorful-star.ts`:  the finished picture in three colors, not animated.  Registered as "Colorful Star".
 - `src/vertex-corners.ts`:  the rounded corners at one vertex.  Shared by the next two.
   Each pair of edges gets a level:  how many pairs in its way (surrounding it, or crossing it and wider) stay closer to the vertex.
@@ -154,7 +160,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Effect Radius is in the path's units, 1 by default.  It isn't taken from Source Rect, which is only the window.  Checks notes how far the path reaches.
   `WarpedPath.registryKey` is typed `string`, not the literal, so a subclass can have its own.  The scene is "Twisted Paths" in the landscape video, at 4096 samples.
 - `src/puzzle-pieces.ts`:  a prototype.  A picture cut into pieces, each pinned to a point on a Fourier path.  Registered as "Puzzle Pieces".
-  The picture is the component's replaceable child, anything at all:  a Test Pattern to start.  Try a Static Image (a local file, or an https image the server allows with CORS), a drawing, an animation.
+  The picture is the component's replaceable child, anything at all:  a Test Pattern to start, or the constructor's `picture`.  Try a Static Image (a file in `public/images/`, a local file, or an https image the server allows with CORS), a drawing, an animation.
   Each piece is drawn by setting a clip and a transform, then `super.show()`, which draws the children at their own times.  `getFramePromises()` already covers them.
   Path is a name from `FourierComponent.sources` or an SVG path string.  Bridges as in Bridged Path; a piece is pinned to the nearest sample on the path itself, never a bridge.
   A piece the path never reaches still gets the nearest one:  a sheet of clear acetate extends it.  Checks says how far the farthest piece is from its pin.
@@ -164,6 +170,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Two Term Groups keyframes, both starting with the pile, a few small terms (`pileRange()`):  break apart (Step 2 down to 1), then build (1 up to the end).
   Step is 1 when Term Groups changes, so the switch can't be seen.  A negative Step hides the picture too.
   The Make Term Groups button, below Checks, remakes both keyframes for a new path, and ends Step at the new count.  `scriptPanel()` from `script-panel.ts`, one for each Puzzle Pieces.
+  Its text box takes three shares of the total amplitude, "0.001 0.01 0.03":  the pile's largest term, the pile's total, and each build group's least (Rebuild's Minimum, 3%).  The third is optional.
+  Use it, not the step panel's Rebuild Term Groups, which knows nothing of the pile:  it would make the switch at 5.5 s jump.
   Columns and Rows make a grid.  Override `makePieces()` for other shapes, like a jigsaw's.  Not based on Star Circuit, and it changes no existing class.
 - `src/test-pattern.ts`:  a picture for testing, made for Puzzle Pieces.  A rainbow, white toward the top and black toward the bottom, with a circle, both diagonals and a border.  Registered as "Test Pattern".
 - `src/path-warp-effect.ts`:  a prototype.  The base class for Multi Text effects that move every point of the text by a function, `PathWarpEffect`.
@@ -260,6 +268,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   A first step toward `enumerate-all-circuits.md`.  Read it with a dynamic `import()`, never a static one:  `data/` isn't in git, so `tsc` would fail on GitHub.
 - The library loads in plain Node since 0.8.4, so `scripts/` needs no browser shim.  (`scripts/node-dom.ts` was one, until then.)
   `src/star-path.ts` runs in Node too, so it imports types with `type`.  Node only strips types, so a plain import of a type fails there.
+- `public/images/`:  pictures, like `homer-simpson-mathologer.jpg`.  Refer to one as `"./images/name.jpg"`, as the library's README says for sound files.
+  With `base: "./"`, that works in `npm run dev` and on GitHub Pages.  A Static Image's URL field takes the same string.
 - `properties/`:  the editor's saved state, written there so it's in git.  See `properties/README.md`.
 - `development-plans/`:  plans and notes, written for the author and for future sessions.
   - `library-issues.md`:  problems found in canvas-recorder-lib.  Add to it; don't stop to fix the library unless it's urgent.

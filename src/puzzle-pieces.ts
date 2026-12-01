@@ -33,6 +33,7 @@ import {
   orderTerms,
   parseTermGroups,
   RectangleScheduleInfo,
+  type Showable,
   ShowOptions,
   StringScheduleInfo,
   TimedKeyframe,
@@ -175,12 +176,17 @@ function puzzleSource(
 
 // MARK: The pile
 
-/** Each "build" group, after the pile, holds at least this share of the total amplitude.  Like the step panel's Rebuild at 3%. */
-const BUILD_SHARE = 0.03;
+/** By default, each "build" group after the pile holds at least this share of the total amplitude.  Like the step panel's Rebuild at 3%. */
+const DEFAULT_BUILD_SHARE = 0.03;
 
 /** The default pile:  start with the largest term that's at most 0.1% of the total, and add terms until they're 1% of the total. */
 const DEFAULT_LARGEST_SHARE = 0.001;
 const DEFAULT_TOTAL_SHARE = 0.01;
+
+/** A share as a percent, for a message:  0.03 is "3%", 0.025 is "2.5%". */
+function formatPercent(share: number): string {
+  return `${Number((100 * share).toPrecision(3))}%`;
+}
 
 /**
  * The terms that make the pile:  a few small ones, so the path is a small squiggle near the middle.
@@ -240,12 +246,17 @@ export type PuzzleTermGroups = {
  *
  * Pure.
  * @param terms Largest first.
+ * @param largestShare The pile starts with the largest term that's at most this share of the total.
+ * @param totalShare The pile adds terms until it's this share of the total.
+ * @param buildShare After the pile, the build gathers the bigger terms into groups of at least this share of the total, like Rebuild Term Groups.
+ * Every term smaller than the pile goes in one last group.
  * @returns Or why there's no pile.
  */
 export function puzzleTermGroups(
   terms: readonly { readonly amplitude: number }[],
   largestShare: number,
   totalShare: number,
+  buildShare = DEFAULT_BUILD_SHARE,
 ): PuzzleTermGroups | string {
   const range = pileRange(terms, largestShare, totalShare);
   if (!range) {
@@ -269,7 +280,7 @@ export function puzzleTermGroups(
     build.push(
       termGroupsBySize(
         terms.slice(0, first),
-        (BUILD_SHARE * total) / biggerTotal,
+        (buildShare * total) / biggerTotal,
       ),
     );
   }
@@ -439,6 +450,8 @@ export class PuzzlePieces
       lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
+      /** What's cut into pieces, the one replaceable child.  A Test Pattern by default. */
+      picture?: Showable;
     } = {},
   ) {
     super(initialValues.description ?? "Puzzle Pieces");
@@ -489,7 +502,9 @@ export class PuzzlePieces
       this.lineWidthSchedule,
     );
     // The picture.  Replace it with anything in the Visual Editor.
-    this.replaceableComponents!.push(named("Test Pattern", new TestPattern()));
+    this.replaceableComponents!.push(
+      initialValues.picture ?? named("Test Pattern", new TestPattern()),
+    );
   }
 
   // MARK: Caches
@@ -675,10 +690,15 @@ export class PuzzlePieces
    * For the Make Term Groups button, or the console.
    * @param largestShare The pile starts with the largest term that's at most this share of the total.
    * @param totalShare The pile adds terms until it's this share of the total.
+   * @param buildShare Each build group after the pile is at least this share of the total, like Rebuild Term Groups' Minimum.
    * @returns What it did, for the button's result line.
    * @throws When Term Groups isn't two keyframes, or there's no path.
    */
-  makeTermGroups(largestShare: number, totalShare: number): string {
+  makeTermGroups(
+    largestShare: number,
+    totalShare: number,
+    buildShare = DEFAULT_BUILD_SHARE,
+  ): string {
     const keyframes = [...this.termGroupsSchedule.schedule];
     if (keyframes.length != 2) {
       throw new Error(
@@ -689,7 +709,12 @@ export class PuzzlePieces
     if (typeof terms == "string") {
       throw new Error(terms);
     }
-    const groups = puzzleTermGroups(terms, largestShare, totalShare);
+    const groups = puzzleTermGroups(
+      terms,
+      largestShare,
+      totalShare,
+      buildShare,
+    );
     if (typeof groups == "string") {
       throw new Error(groups);
     }
@@ -709,7 +734,7 @@ export class PuzzlePieces
     }
     return (
       `Pile:  terms ${groups.pile}, ${(100 * groups.pileShare).toFixed(1)}% of the total.  ` +
-      `Build:  ${groups.buildGroupCount} groups.${stepNote}`
+      `Build:  ${groups.buildGroupCount} groups:  the pile, then groups of ${formatPercent(buildShare)}, then the rest.${stepNote}`
     );
   }
 
@@ -845,10 +870,12 @@ canvasRecorder.addEditorPanel((component) => {
           label: "Make Term Groups",
           title:
             "Remake both Term Groups keyframes for this path, and end Step at the new number of groups.  " +
-            "The two numbers are the pile's largest term and its total, each a share of the total amplitude.",
+            "Each number is a share of the total amplitude:  the pile's largest term, the pile's total, " +
+            "and the least each build group after the pile gets, like Rebuild Term Groups' Minimum (0.03 is 3%).  " +
+            "The third is optional.",
           argument: {
-            initial: `${DEFAULT_LARGEST_SHARE} ${DEFAULT_TOTAL_SHARE}`,
-            placeholder: "largest total",
+            initial: `${DEFAULT_LARGEST_SHARE} ${DEFAULT_TOTAL_SHARE} ${DEFAULT_BUILD_SHARE}`,
+            placeholder: "largest total build",
           },
           run(puzzle, argument) {
             const numbers = argument
@@ -856,14 +883,16 @@ canvasRecorder.addEditorPanel((component) => {
               .split(/[\s,]+/)
               .map(Number);
             if (
-              numbers.length != 2 ||
+              !(numbers.length == 2 || numbers.length == 3) ||
               !numbers.every((number) => number > 0 && number <= 1)
             ) {
               throw new Error(
-                `Type two shares, like "${DEFAULT_LARGEST_SHARE} ${DEFAULT_TOTAL_SHARE}":  the pile's largest term, then its total.`,
+                `Type two or three shares, like "${DEFAULT_LARGEST_SHARE} ${DEFAULT_TOTAL_SHARE} ${DEFAULT_BUILD_SHARE}":  ` +
+                  "the pile's largest term, the pile's total, and the least for each build group.",
               );
             }
-            return puzzle.makeTermGroups(numbers[0], numbers[1]);
+            const [largestShare, totalShare, buildShare] = numbers;
+            return puzzle.makeTermGroups(largestShare, totalShare, buildShare);
           },
         },
       ],

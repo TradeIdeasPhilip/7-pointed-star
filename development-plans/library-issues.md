@@ -71,6 +71,20 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    * It uses `Map.getOrInsertComputed()`, which is very new.  Check that every browser the library supports has it.
      The library uses it too (Multi Text's formats).  Chrome 158 has it; the headless Chrome 138 used for tests doesn't, so tests add a stand-in.
 
+## Transcripts
+
+New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
+
+39. **A cut can join two half sentences, and nothing points it out.**  `subtitleWords()` joins the kept words of each clip as they are.
+   This video got "…where it's all Just one big pile." and "Again Check out the links…":  the end of one recording, then the start of the next.
+   Each half looked fine in its own transcript.  Maybe the Transcript Editor could show the words on both sides of each cut, or flag a capital after a cut that doesn't follow a sentence end.
+40. **Speech hidden inside a kept word.**  Whisper's "Again" lasts 760 ms, and the letter model heard "again you kin" there.
+   It looks like a false start, "Again, you can—", that Whisper merged with the repeat after it.  The cut keeps the false start and drops the repeat.
+   So the video probably says words the subtitles don't (not yet checked by ear).  No flag, because the confidence was 0.857.
+   Maybe flag a word when `heard` has more words than `text`.
+41. **Hyphenated words come out split.**  Whisper gave "AI" and "-generated", and the subtitles join words with a space:  "AI -generated".
+   `subtitleWords()`, or the transcript step, could join a word that starts with a hyphen to the one before it.
+
 ## Build
 
 11. **A warning in every production build:**  `"use restrict"` in `node_modules/bit-twiddle`, a MODULE_LEVEL_DIRECTIVE warning.

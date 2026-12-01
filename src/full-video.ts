@@ -19,7 +19,7 @@
  * 11. Text Warps:  a prototype.  Three columns of text, each a Multi Text with its own text effect:  Zoom Into Circle, Waves: Fixed Amplitude, Waves: Fixed Frequency.
  * 12. Eased Circle:  a prototype.  Zoom Into Circle beside Eased Circle, the same lens on the same text, one round for each of Eased Circle's curves.
  * 13. Ripples:  a prototype.  A page of text, and ripples spreading out from the middle, like a pebble dropped in a pond.
- * 14. Puzzle Pieces:  a prototype.  A picture cut into pieces, each pinned to a point on a Fourier path.  It breaks into a pile, then comes back together.
+ * 14. Puzzle Pieces:  a prototype.  Mathologer's Homer Simpson thumbnail cut into pieces, each pinned to a point on a Fourier path.  It breaks into a pile, then comes back together.
  * 15. Scratch 1 to 13:  just a background, to add anything to.
  *
  * Everything is editable in the Visual Editor.  These are just the starting values.
@@ -34,6 +34,7 @@ import {
   type TimedKeyframe,
   MultiTextComponent,
   type Showable,
+  SingleImageComponent,
   TextFormatComponent,
   TextSpanComponent,
 } from "canvas-recorder-lib";
@@ -720,12 +721,32 @@ function effectText(options: {
 
 // MARK: Puzzle Pieces
 
-// A prototype:  a Test Pattern cut into 8 × 8 pieces, each pinned to a point on "Blank Stare".
+// A prototype:  a picture cut into 16 × 9 square pieces, each pinned to a point on "Blank Stare".
 // The whole picture for 2 s, breaks into a pile by 5 s, the path fades in, the pieces come together by 26 s, and the path fades out by 28 s.
-// Everything is the component's default.  Replace the Test Pattern with any picture, like a Static Image.
-addScene(root, "Puzzle Pieces", 30_000).replaceableComponents!.push(
-  named("Puzzle", new PuzzlePieces()),
-);
+// The picture is Mathologer's thumbnail for "Epicycles, complex Fourier series and Homer Simpson's orbit",
+// https://www.youtube.com/watch?v=qS4H6PEcCCA, which inspired so much of this work.  It says "Mathologer" on it, giving credit.
+// It's 16 × 9, so it covers the whole screen.  The path fills the screen's height.  Every other field is the component's default.
+{
+  const screen = { x: 0, y: 0, width: 16, height: 9 };
+  addScene(root, "Puzzle Pieces", 30_000).replaceableComponents!.push(
+    named(
+      "Puzzle",
+      new PuzzlePieces({
+        picture: named(
+          "Homer Simpson, Mathologer",
+          new SingleImageComponent({
+            url: "./images/homer-simpson-mathologer.jpg",
+            destRect: screen,
+          }),
+        ),
+        pictureRect: screen,
+        destRect: screen,
+        columns: 16,
+        rows: 9,
+      }),
+    ),
+  );
+}
 
 // MARK: Scratch
 
