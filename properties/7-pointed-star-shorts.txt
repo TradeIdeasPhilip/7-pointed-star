@@ -607,14 +607,14 @@ Current:    90000
   textSpan9.styleSchedule.set("7x");
   iAmNotAnAI.replaceableComponents!.push(textSpan9);
   scratch8.replaceableComponents!.push(iAmNotAnAI);
-→ → Bridged Path
+→ → Tunneled Path
   [added]
-  const bridgedPath = new BridgedPath({ description: "Bridged Path" });
-  bridgedPath.stepSchedule.set([{"time":0,"value":-1},{"time":63325,"value":0},{"time":76275.19999999995,"value":11}]);
-  bridgedPath.destRectSchedule.set({"x":5.783625000000001,"y":10.748375000000001,"width":2.9183749999999993,"height":4.919124999999999});
-  bridgedPath.contentColorSchedule.set("rgb(0, 128, 255)");
-  bridgedPath.lineWidthSchedule.set(0.06);
-  scratch8.replaceableComponents!.push(bridgedPath);
+  const tunneledPath = new TunneledPath({ description: "Tunneled Path" });
+  tunneledPath.stepSchedule.set([{"time":0,"value":-1},{"time":63325,"value":0},{"time":76275.19999999995,"value":11}]);
+  tunneledPath.destRectSchedule.set({"x":5.783625000000001,"y":10.748375000000001,"width":2.9183749999999993,"height":4.919124999999999});
+  tunneledPath.contentColorSchedule.set("rgb(0, 128, 255)");
+  tunneledPath.lineWidthSchedule.set(0.06);
+  scratch8.replaceableComponents!.push(tunneledPath);
 → → In Series
   [added]
   const inSeries = new InSeriesComponent({ description: "In Series" });
@@ -907,16 +907,16 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-11-18 13-45-12.118.wav"
   start0.referenceLineWidthSchedule.set(0);
   start0.userEditableDescription = "Start 0";
   scratch11.replaceableComponents!.push(start0);
-→ → Bridged Fourier
+→ → Tunneled Fourier
   [added]
-  const bridgedFourier = new BridgedFourier({ description: "Bridged Fourier" });
-  bridgedFourier.textSchedule.set("Burning\nto the\nFourier\ndance!");
-  bridgedFourier.termGroupsSchedule.set("0, 1, 2, 3-4, 5-7,8-9, 10-13, 14-19, 20-29,30-39, 40-49,50-59,60-79,80-99, 100-119,120-149,150-299, 300-1022");
-  bridgedFourier.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":18}]);
-  bridgedFourier.destRectSchedule.set({"x":0.5,"y":9.5,"width":8,"height":6});
-  bridgedFourier.contentColorSchedule.set("rgb(128, 0, 255)");
-  bridgedFourier.lineWidthSchedule.set(0.085);
-  scratch11.replaceableComponents!.push(bridgedFourier);
+  const tunneledFourier = new TunneledFourier({ description: "Tunneled Fourier" });
+  tunneledFourier.textSchedule.set("Burning\nto the\nFourier\ndance!");
+  tunneledFourier.termGroupsSchedule.set("0, 1, 2, 3-4, 5-7,8-9, 10-13, 14-19, 20-29,30-39, 40-49,50-59,60-79,80-99, 100-119,120-149,150-299, 300-1022");
+  tunneledFourier.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":18}]);
+  tunneledFourier.destRectSchedule.set({"x":0.5,"y":9.5,"width":8,"height":6});
+  tunneledFourier.contentColorSchedule.set("rgb(128, 0, 255)");
+  tunneledFourier.lineWidthSchedule.set(0.085);
+  scratch11.replaceableComponents!.push(tunneledFourier);
 → Scratch 12
 → → Min Duration
 TypeScript: 5000
@@ -946,16 +946,16 @@ Current:    "rgb(100% 100% 100%)"
   starCircuit2.referenceLineWidthSchedule.set(0);
   halftoneShadow.replaceableComponents!.push(starCircuit2);
   scratch12.replaceableComponents!.push(halftoneShadow);
-→ → Bridged Fourier
+→ → Tunneled Fourier
   [added]
-  const bridgedFourier2 = new BridgedFourier({ description: "Bridged Fourier" });
-  bridgedFourier2.textSchedule.set("Halftone\ndots...");
-  bridgedFourier2.termGroupsSchedule.set("0, 1, 2, 3-4, 5-7,8-9, 10-13, 14-19, 20-29,30-39, 40-49,50-59,60-79,80-99, 100-119,120-149,150-199, 200-249,250-299, 300-1022");
-  bridgedFourier2.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":20}]);
-  bridgedFourier2.destRectSchedule.set({"x":0.5,"y":9.5,"width":8,"height":6});
-  bridgedFourier2.contentColorSchedule.set("rgb(32, 64, 255)");
-  bridgedFourier2.lineWidthSchedule.set(0.085);
-  scratch12.replaceableComponents!.push(bridgedFourier2);
+  const tunneledFourier2 = new TunneledFourier({ description: "Tunneled Fourier" });
+  tunneledFourier2.textSchedule.set("Halftone\ndots...");
+  tunneledFourier2.termGroupsSchedule.set("0, 1, 2, 3-4, 5-7,8-9, 10-13, 14-19, 20-29,30-39, 40-49,50-59,60-79,80-99, 100-119,120-149,150-199, 200-249,250-299, 300-1022");
+  tunneledFourier2.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":20}]);
+  tunneledFourier2.destRectSchedule.set({"x":0.5,"y":9.5,"width":8,"height":6});
+  tunneledFourier2.contentColorSchedule.set("rgb(32, 64, 255)");
+  tunneledFourier2.lineWidthSchedule.set(0.085);
+  scratch12.replaceableComponents!.push(tunneledFourier2);
 → Scratch 13
 → → Min Duration
 TypeScript: 5000
@@ -998,16 +998,16 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-11-19 11-32-19.913.wav"
   const handwritingEffect = new HandwritingEffectComponent({ description: "Handwriting Effect" });
   multiText.replaceableComponents!.push(handwritingEffect);
   scratch13.replaceableComponents!.push(multiText);
-→ → Bridged Fourier
+→ → Tunneled Fourier
   [added]
-  const bridgedFourier3 = new BridgedFourier({ description: "Bridged Fourier" });
-  bridgedFourier3.textSchedule.set("Inside\nOut");
-  bridgedFourier3.termGroupsSchedule.set("0, 1 2, 3 4, 5, 6 7, 8 9, 10 11, 12-14, 15-17, 18-20, 21-24, 25-29, 30-36, 37-45, 46-58, 59-84, 85-160, 161-1022");
-  bridgedFourier3.stepSchedule.set([{"time":0,"value":-1},{"time":3000,"value":0},{"time":90000,"value":18}]);
-  bridgedFourier3.destRectSchedule.set([{"time":90000,"value":{"x":0.58,"y":8.35,"width":7.9,"height":8}}]);
-  bridgedFourier3.contentColorSchedule.set("rgb(255, 0, 255)");
-  bridgedFourier3.lineWidthSchedule.set(0.075);
-  scratch13.replaceableComponents!.push(bridgedFourier3);
+  const tunneledFourier3 = new TunneledFourier({ description: "Tunneled Fourier" });
+  tunneledFourier3.textSchedule.set("Inside\nOut");
+  tunneledFourier3.termGroupsSchedule.set("0, 1 2, 3 4, 5, 6 7, 8 9, 10 11, 12-14, 15-17, 18-20, 21-24, 25-29, 30-36, 37-45, 46-58, 59-84, 85-160, 161-1022");
+  tunneledFourier3.stepSchedule.set([{"time":0,"value":-1},{"time":3000,"value":0},{"time":90000,"value":18}]);
+  tunneledFourier3.destRectSchedule.set([{"time":90000,"value":{"x":0.58,"y":8.35,"width":7.9,"height":8}}]);
+  tunneledFourier3.contentColorSchedule.set("rgb(255, 0, 255)");
+  tunneledFourier3.lineWidthSchedule.set(0.075);
+  scratch13.replaceableComponents!.push(tunneledFourier3);
 → Scratch 14
 → → Min Duration
 TypeScript: 5000

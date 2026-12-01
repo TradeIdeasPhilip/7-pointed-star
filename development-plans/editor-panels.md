@@ -7,7 +7,7 @@ Our own tools in the Visual Editor, for Star Circuit and any later component.
 ### What exists
 
 Everything is on library 0.7.3's panel hooks, bottom right with the selected component's properties.  Nothing is left top right.
-- **The Checks box,** `src/editor-messages.ts`, for any component with an `editorMessages()` method:  Star Circuit, Bridged Fourier and Bridged Morph.
+- **The Checks box,** `src/editor-messages.ts`, for any component with an `editorMessages()` method:  Star Circuit, Tunneled Fourier and Tunneled Morph.
   - What's wrong, or fine:  a circuit that won't parse, text the font can't draw, and whether Term Groups and Step agree.
   - The Term Groups and Step checks are the library's own (`checkTermGroups()`, `checkStepRange()`), the same ones the library's Fourier panel shows.
   - It updates on every keystroke.  One `canvasRecorder.addEditorPanel()` factory offers it to every component with messages.  No opting in.
@@ -16,6 +16,7 @@ Everything is on library 0.7.3's panel hooks, bottom right with the selected com
   - At the playhead:  Step to 2 places, the terms all the way in, and the ones coming in, in the Term Groups format.  It warns about terms the source doesn't have.
   - A table like "Will it Fourier?":  how many terms are in, adding and left, and each one's share of the total amplitude.
   - When Step's last keyframe isn't the number of groups, a button fixes it, through `propertyChanged()`.
+  - Rebuild Term Groups by size, and Terms → console (`console.table()` of every term).
   - Star Circuit moved here 2026-11-14, and its older, star-only panel (`star-circuit-panel.ts`) is gone.
 - **Script panels,** `src/script-panel.ts` (2026-11-14).  Plain buttons on one scene.  See "Quick and dirty panels", below.
   "Eight Pack" on the Shorts' Scratch 4, and "Four Plus Four" on Scratch 5.
@@ -58,15 +59,17 @@ Done 2026-11-14:  the script panels, 0.7.3's saving for the console, and Star Ci
 ### Next round of small improvements:  the step panel (2026-11-30)
 
 Requests for `src/fourier-panel.ts`, copied from the library's `development-plans/saturday-afternoon.md`, "Fourier Editor".
-Decided 2026-11-29 that they belong to this project, not the library.  Recorded only; not started.
+Decided 2026-11-29 that they belong to this project, not the library.
 
-1. **A button that calls `console.table()` on the sorted terms.**  One row per term, in rank order (the number Term Groups uses):
-   rank, frequency, amplitude, phase, and maybe its group and its share of the total amplitude.
+1. **Done 2026-12-01:  a Terms → console button,** `console.table()` of every term at the playhead, largest first.  The row number is the rank, the number Term Groups uses.
+   Each row:  frequency, amplitude, share of the total amplitude, the group that brings it in (from 1, like Step, or "—"), and the phase in radians.  `termsTable()` is pure.
    Decided 2026-11-30:  this replaces showing frequencies in "At the playhead".  The table has everything, and a big group's frequencies wouldn't fit in that line anyway.
    It also covers most of item 2 above, the terms panel, for now.
-2. **← and → buttons** that jump the playhead to the previous or next whole Step.
-   Disable each one when there's nowhere to go, updated each frame.  Only needs to work with the usual easing functions.
-3. **Bug:**  the "Make Step end at 24, not 11" button does nothing while the video is playing, and it isn't grayed out.
+2. **Moved to the library 2026-12-01:  ← and → to the previous or next whole Step.**  Integers as events, with interpolation between, are common to many number schedules, not only Step.
+   The author also wants ◀ ▶ by keyframe at the top of every schedule, beside them.  See the library's `saturday-afternoon.md`, "Next and previous".
+3. **Fixed 2026-12-01:  "Make Step end at 24, not 11" did nothing while the video was playing.**  The button was in the part of the panel rebuilt whenever the report changed, so every frame while playing.
+   A button replaced between mouse down and mouse up never gets a click.  Now it has its own area, rebuilt only when the fix it offers changes.
+   The lesson for any panel:  never rebuild a button every frame.  Update text in place, or keep buttons apart from what changes.
 
 ### Quick and dirty panels
 

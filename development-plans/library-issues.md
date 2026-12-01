@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.4 now (installed 2026-11-30).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.6 now (installed 2026-11-30).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -13,7 +13,7 @@ Fixed in 0.7.4, and removed:  30, a reload during startup saved the TypeScript d
 The page now saves nothing until it has finished loading, and keeps the last session's backup until then.
 Fixed in 0.8.0, and removed:  31, a group that's only the frequency 0 term threw on every frame.
 `samplesToFourier()` now leaves that term out unless asked with `{ keepCenter: true }`, and a step with only that term slides the curve over.
-Here:  Bridged Fourier dropped its own centering, and Star Circuit keeps the term (`coloredSource()`), so its numbering and saved Term Groups don't change.
+Here:  Tunneled Fourier dropped its own centering, and Star Circuit keeps the term (`coloredSource()`), so its numbering and saved Term Groups don't change.
 `getFrameRules()` got the same one-line fix as `getAnimationRules()`, so a Star Circuit can't throw there either.
 Fixed in the library after 0.8.1 (commit 2edfe99, 2026-11-14), not published yet, and removed:  27, a warning for every empty term group.
 Empty groups are still a warning, but one line now covers them all:  "Groups 2, 3, 4, 5, 6, 7 and 4 more are empty, so those steps add nothing."
@@ -49,7 +49,7 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    * Each frame as a function of `t`, not a finished PathShape.  `getAnimationRules()` builds that function and turns it into a path right away.  The copy is `getFrameRules()`.
    Both copies are faithful, so the curves, timing and segment counts match the library's.
    Keep them that way when the library changes:  0.8.0's fix for a step with only the frequency 0 term (`|| 1`) is in `getFrameRules()` too, and so is 0.8.4's Step 0 dot (a line 1e-4 long).
-   `src/bridged-fourier.ts` has two more copies, of these and of `drawColoredFrame()`, on purpose for now.
+   `src/tunneled-fourier.ts` has two more copies, of these and of `drawColoredFrame()`, on purpose for now.
    `makeEasing()` is private in fourier-shared.ts, so it's copied too.
    If the library returned these, `FourierComponent.drawPath()` could offer a hook for coloring by `t`.
 20. **A project with more than one video has to write its own menu.**
@@ -74,6 +74,8 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
 ## Transcripts
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
+YouTube and QuickTime ignore the subtitle track inside the MP4.  0.8.5 added the Save dialog's Save .vtt…, the same subtitles as a file of their own.
+39 to 41 are still open in 0.8.5:  `subtitles.ts` didn't change.
 
 39. **A cut can join two half sentences, and nothing points it out.**  `subtitleWords()` joins the kept words of each clip as they are.
    This video got "…where it's all Just one big pile." and "Again Check out the links…":  the end of one recording, then the start of the next.

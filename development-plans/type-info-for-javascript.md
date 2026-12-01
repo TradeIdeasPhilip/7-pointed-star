@@ -173,3 +173,6 @@ It would make a lot of sense for the star circuit component or its Step schedule
 I.e `star1.stepSchedule.getStartTime(2)`.
 If that fails for any reason -- maybe there's only one step or maybe the schedule's easing function is too complicated to use this way -- it throws an Error.
 These are the sorts of features that the library can build up as we need them.
+
+(2026-12-01) The library's "Next and previous" (`saturday-afternoon.md` in canvas-recorder-lib) needs the same function, to jump the playhead to a whole Step.
+So `getStartTime(n)` belongs in the library with it, for any number schedule.

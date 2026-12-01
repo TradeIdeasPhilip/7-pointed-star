@@ -12,11 +12,11 @@
  * The picture is the component's replaceable child, any component at all:  Test Pattern to start, a Static Image, a drawing, an animation.
  * The code here only sets up a clip and a transform for each piece, then draws the children.
  *
- * Like Bridged Path, the lines that close the path's gaps are **bridges**, in their own color, transparent by default.
- * Pieces are only ever pinned to the path itself, never to a bridge.
+ * Like Tunneled Path, the lines that close the path's gaps are **tunnels**, in their own color, transparent by default.
+ * Pieces are only ever pinned to the path itself, never to a tunnel.
  *
- * Quick and dirty, on purpose.  The fields and caching are copied from Bridged Path, whose state is private.
- * The sampling, the frames and the drawing of the path are shared, from `bridged-fourier.ts` and `colored-fourier.ts`.
+ * Quick and dirty, on purpose.  The fields and caching are copied from Tunneled Path, whose state is private.
+ * The sampling, the frames and the drawing of the path are shared, from `tunneled-fourier.ts` and `colored-fourier.ts`.
  * In the component registry as "Puzzle Pieces".
  * @module
  */
@@ -51,10 +51,10 @@ import {
   samplesToFourier,
 } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
 import {
-  BridgedRun,
-  drawBridgedFrame,
-  samplesWithBridges,
-} from "./bridged-fourier.ts";
+  TunneledRun,
+  drawTunneledFrame,
+  samplesWithTunnels,
+} from "./tunneled-fourier.ts";
 import { Frame, getFrameRules } from "./colored-fourier.ts";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
 import {
@@ -72,10 +72,10 @@ import "./svg-sources.ts";
 
 // MARK: The path
 
-/** The Path field's default.  Registered in `svg-sources.ts`.  It has gaps, so it shows off the bridges. */
+/** The Path field's default.  Registered in `svg-sources.ts`.  It has gaps, so it shows off the tunnels. */
 const DEFAULT_PATH = "Blank Stare";
 
-/** The names in `FourierComponent.sources` that are paths, for the Path field's suggestions.  A copy of Bridged Path's. */
+/** The names in `FourierComponent.sources` that are paths, for the Path field's suggestions.  A copy of Tunneled Path's. */
 function pathSourceNames(): string[] {
   return [...FourierComponent.sources]
     .filter(([, source]) => "path" in source)
@@ -125,17 +125,17 @@ function readPath(
 export type PuzzleSource = {
   /** Largest first, straight from `samplesToFourier()`. */
   readonly terms: readonly FourierTerm[];
-  readonly runs: readonly BridgedRun[];
+  readonly runs: readonly TunneledRun[];
   /** The path's own bounding box, moved like the samples.  Dest Rect shows this. */
   readonly bounds: ReadOnlyRect;
   /** Moved so their average is at (0, 0), like the terms.  Sample `i` is at `t = i / samples.length`. */
   readonly samples: readonly Point[];
-  /** True for a sample on the path itself, false for one on a bridge. */
+  /** True for a sample on the path itself, false for one on a tunnel. */
   readonly isContent: readonly boolean[];
 };
 
 /**
- * A copy of `pathToBridgedSource()` in `bridged-fourier.ts`, that also keeps the samples.  Slow:  each component caches the last one.
+ * A copy of `pathToTunneledSource()` in `tunneled-fourier.ts`, that also keeps the samples.  Slow:  each component caches the last one.
  * @returns Or why there's nothing to animate.  A user error, for the editor's Checks.
  */
 function puzzleSource(
@@ -145,9 +145,9 @@ function puzzleSource(
   if (path.commands.length == 0) {
     return "The path is empty.";
   }
-  let sampled: ReturnType<typeof samplesWithBridges>;
+  let sampled: ReturnType<typeof samplesWithTunnels>;
   try {
-    sampled = samplesWithBridges(path, sampleCount);
+    sampled = samplesWithTunnels(path, sampleCount);
   } catch (reason) {
     return `Couldn't sample the path:  ${reason instanceof Error ? reason.message : reason}`;
   }
@@ -374,7 +374,7 @@ const FADE_OUT_END = 28_000;
  * A picture cut into a grid of pieces, each pinned to a point on a Fourier animation of a path.
  * The picture is whatever its children draw.  It starts with a Test Pattern.
  *
- * The fields are like Bridged Path's, plus Picture Rect, Columns and Rows.
+ * The fields are like Tunneled Path's, plus Picture Rect, Columns and Rows.
  * Path can also be an SVG path string, not just a name.
  *
  * In the Visual Editor:  the step panel from `fourier-panel.ts`, Checks, and a Make Term Groups button.
@@ -426,10 +426,13 @@ export class PuzzlePieces
     { time: BUILD_END, value: myRainbow.yellow },
     { time: FADE_OUT_END, value: "transparent" },
   ]);
-  /** The lines that close the gaps.  Exactly "transparent" skips them. */
-  readonly bridgeColorSchedule = new ColorScheduleInfo(
-    "Bridge Color",
-    "transparent",
+  /**
+   * The lines that close the gaps.  Exactly "transparent" skips them.
+   * Saved as "Bridge Color", the name from before 2026-12-01.  Shown as "Tunnel Color".
+   */
+  readonly tunnelColorSchedule = Object.assign(
+    new ColorScheduleInfo("Bridge Color", "transparent"),
+    { label: "Tunnel Color" },
   );
   /** In units, so it doesn't grow or shrink with Dest Rect.  0 draws only the pieces. */
   readonly lineWidthSchedule = new NumberScheduleInfo("Line Width", 0.05);
@@ -446,7 +449,7 @@ export class PuzzlePieces
       columns?: number | readonly TimedKeyframe<number>[];
       rows?: number | readonly TimedKeyframe<number>[];
       contentColor?: string | readonly TimedKeyframe<string>[];
-      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      tunnelColor?: string | readonly TimedKeyframe<string>[];
       lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
@@ -484,8 +487,8 @@ export class PuzzlePieces
       this.rowsSchedule.set(initialValues.rows);
     if (initialValues.contentColor !== undefined)
       this.contentColorSchedule.set(initialValues.contentColor);
-    if (initialValues.bridgeColor !== undefined)
-      this.bridgeColorSchedule.set(initialValues.bridgeColor);
+    if (initialValues.tunnelColor !== undefined)
+      this.tunnelColorSchedule.set(initialValues.tunnelColor);
     if (initialValues.lineWidth !== undefined)
       this.lineWidthSchedule.set(initialValues.lineWidth);
     this.minDurationScalar.value = initialValues.minDuration ?? 0;
@@ -498,7 +501,7 @@ export class PuzzlePieces
       this.columnsSchedule,
       this.rowsSchedule,
       this.contentColorSchedule,
-      this.bridgeColorSchedule,
+      this.tunnelColorSchedule,
       this.lineWidthSchedule,
     );
     // The picture.  Replace it with anything in the Visual Editor.
@@ -626,7 +629,7 @@ export class PuzzlePieces
     const toPath = fit.inverse();
     const { samples, isContent } = source;
     const pins = pieces.map(({ center }) => {
-      // The nearest sample on the path itself, never on a bridge.
+      // The nearest sample on the path itself, never on a tunnel.
       // A piece the path never reaches still gets the nearest one:  a sheet of clear acetate extends the piece to it.
       const { x, y } = toPath.transformPoint(center);
       let best = -1;
@@ -643,7 +646,7 @@ export class PuzzlePieces
       return best;
     });
     if (pins.some((pin) => pin < 0)) {
-      return "The path has no samples of its own, only bridges.";
+      return "The path has no samples of its own, only tunnels.";
     }
     return { pieces, pins };
   }
@@ -769,7 +772,7 @@ export class PuzzlePieces
       super.show(options);
       return;
     }
-    // The same arithmetic as Bridged Path and the Fourier component.
+    // The same arithmetic as Tunneled Path and the Fourier component.
     const index = Math.min(Math.floor(step), rules.length - 1);
     const frame = rules[index](Math.min(1, step - index));
     const sampleCount = source.samples.length;
@@ -839,13 +842,13 @@ export class PuzzlePieces
     if (lineWidth > 0) {
       context.save();
       context.lineWidth = lineWidth;
-      drawBridgedFrame(
+      drawTunneledFrame(
         context,
         frame,
         source.runs,
         fit,
         this.contentColorSchedule.at(timeInMs),
-        this.bridgeColorSchedule.at(timeInMs),
+        this.tunnelColorSchedule.at(timeInMs),
       );
       context.restore();
     }

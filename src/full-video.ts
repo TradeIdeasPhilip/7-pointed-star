@@ -41,8 +41,8 @@ import {
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
 import { SlideLeftTransition } from "canvas-recorder-lib/src/slide-components/slide-left";
 import "./setup.ts";
-import { BridgedFourier } from "./bridged-fourier.ts";
-import { BridgedMorph } from "./bridged-morph.ts";
+import { TunneledFourier } from "./tunneled-fourier.ts";
+import { TunneledMorph } from "./tunneled-morph.ts";
 import { CircuitGrid } from "./circuit-grid.ts";
 import { ColorfulStar } from "./colorful-star.ts";
 import { RoundedStar } from "./rounded-star.ts";
@@ -206,12 +206,12 @@ threeCircuits.forEach(({ fatStarColor }, index) => {
 
 // A remake of "Will it Fourier?", with the lines between strokes fading away.
 // They start the same color as the text, so the first circles look closed.  2 s per step, so they fade during steps 2 to 5.
-// Give Bridge Color a visible color to see every bridge.
+// Give Tunnel Color a visible color to see every tunnel.
 addScene(root, "Like Share Subscribe", 24_000).replaceableComponents!.push(
   named(
     "Like Share Subscribe",
-    new BridgedFourier({
-      bridgeColor: [
+    new TunneledFourier({
+      tunnelColor: [
         { time: 4_000, value: myRainbow.yellow },
         { time: 10_000, value: "transparent" },
       ],
@@ -229,7 +229,7 @@ const LEG_GROUPS = 10;
 addScene(root, "Love Reason Balance", 23_000).replaceableComponents!.push(
   named(
     "Love to Reason",
-    new BridgedMorph({
+    new TunneledMorph({
       before: "Love",
       after: "Reason",
       step: [
@@ -242,7 +242,7 @@ addScene(root, "Love Reason Balance", 23_000).replaceableComponents!.push(
   ),
   named(
     "Reason to Balance",
-    new BridgedMorph({
+    new TunneledMorph({
       before: "Reason",
       after: "Balance",
       step: [
@@ -283,7 +283,7 @@ addScene(root, "Love Reason Balance", 23_000).replaceableComponents!.push(
   // The dot sits still for a second, then grows into the word.  11 groups, the default Term Groups.
   const somethingColor = "#c084fc";
   nothingToSomething.add(
-    new BridgedFourier({
+    new TunneledFourier({
       description: "Something",
       text: "Something",
       step: [
@@ -293,8 +293,8 @@ addScene(root, "Love Reason Balance", 23_000).replaceableComponents!.push(
       // The word is 4 times as wide as it is tall, so this is 14 wide.
       destRect: { x: 1, y: 2.75, width: 14, height: 3.5 },
       contentColor: somethingColor,
-      // As in Like Share Subscribe:  the first circles look closed, and the bridges fade during steps 2 to 5.
-      bridgeColor: [
+      // As in Like Share Subscribe:  the first circles look closed, and the tunnels fade during steps 2 to 5.
+      tunnelColor: [
         { time: 4_000, value: somethingColor },
         { time: 8_500, value: "transparent" },
       ],
@@ -311,7 +311,7 @@ addScene(root, "Love Reason Balance", 23_000).replaceableComponents!.push(
   leadToGold.minDurationScalar.value = 12_000;
   // Lead to Gold, in color too:  lead gray to gold, at the same pace as Step.
   leadToGold.add(
-    new BridgedMorph({
+    new TunneledMorph({
       description: "Morph",
       before: "Lead",
       after: "Gold",

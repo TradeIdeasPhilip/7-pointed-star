@@ -30,7 +30,7 @@ npm run build           # tsc + vite build → dist/ (gitignored)
 npm run count-circuits  # Count the Euler circuits for 5, 6 and 7 points.  Plain Node, no browser.
 npm run find-vertex-types  # How common each vertex pairing is, and pairs of circuits that show every kind.  About 25 seconds.
 npm run pick-circuits   # Some circuits picked at random, the same ones each time.  About 25 seconds.
-npm run fourier-analysis  # Research:  symmetries of the named circuits, then groups of 3 or 4 sampled circuits that start with the same frequencies.  About 1.5 minutes.
+npm run fourier-analysis  # Research:  symmetries of the named circuits, then groups of 3 or 4 sampled circuits that start with the same frequencies.  About 1.5 minutes.  Also saved to data/fourier-analysis.txt (tee), to copy from without the terminal's wrapping.
 npm run sample-circuits  # 10,000 random circuits and their top 40 terms → data/circuit-sample.json (gitignored).  About 35 seconds.
 ```
 
@@ -61,12 +61,12 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   3. "Every Kind of Vertex":  two whole circuits with rounded corners, that between them show every kind of vertex.
   4. "Circuit Grid":  a Circuit Grid component, for trying layouts.
   5. "Three Circuits":  three Star Circuits, laid out like Peano vs Fourier, each in its own colors, plus a Multi Text label for each.
-  6. "Like Share Subscribe":  a prototype Bridged Fourier, cursive text where the lines between strokes fade away.  Only in this video.
-  7. "Love Reason Balance":  two prototype Bridged Morphs, Love to Reason, a pause, then Reason to Balance.  Only in this video.
+  6. "Like Share Subscribe":  a prototype Tunneled Fourier, cursive text where the lines between strokes fade away.  Only in this video.
+  7. "Love Reason Balance":  two prototype Tunneled Morphs, Love to Reason, a pause, then Reason to Balance.  Only in this video.
      They take turns:  at 12 s the first one's Step goes to -1, hiding it, as the second one's goes from -1 to 0.  The 1 ms between those keyframes is never a frame.
   8. "Something Lead Gold":  a short demo of the progress so far, for a voiceover.  Fixed children only, at the author's request.
      Tessellating Triangles that stay still, under an In Series of two halves with a Slide Left between them.
-     "Nothing to Something":  a Bridged Fourier of "Something" from a dot.  "Lead to Gold":  a Bridged Morph, gray to gold.
+     "Nothing to Something":  a Tunneled Fourier of "Something" from a dot.  "Lead to Gold":  a Tunneled Morph, gray to gold.
      Each half is a Duration Agnostic with a Min Duration, and its children's keyframes start at the start of that half.
   9. "Warped Paths":  three Warped Path components, a red circle, a blue fat star and a white thin star, each growing out of the center, one after another.  Ends as the finished Star Circuit.
   10. "Twisted Paths":  the same three shapes as Twisted Path components, so the stars curl as they grow.
@@ -101,8 +101,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   A `<circle>` or `<ellipse>` is the library's `PathShape.ellipse()` (0.8.4), which came from this file's `makeEllipse()`.
   "Hilbert 1 wide" to "Hilbert 6 wide" and "Peano 1 wide" to "Peano 3 wide":  Wikipedia's space filling curves, stretched from a square to 16 × 9 for Puzzle Pieces.
   Numbered by order:  Hilbert 1 is 2 × 2 cells, Peano 1 is 3 × 3.  ("Will It Fourier" called them "Hilbert, First Order" and "Peano Curve #0".)
-  Every command, and the bridge, gets at least one sample, so every corner is exact:  a power of 2, 4096 for Hilbert 6 and 1024 for the rest.
-  A Hilbert curve's bridge runs along the bottom.  A Peano curve's is the long diagonal, as in Peano vs Fourier.
+  Every command, and the tunnel, gets at least one sample, so every corner is exact:  a power of 2, 4096 for Hilbert 6 and 1024 for the rest.
+  A Hilbert curve's tunnel runs along the bottom.  A Peano curve's is the long diagonal, as in Peano vs Fourier.
 - `src/space-filling-curves.ts`:  those curves' path strings, copied from random-svg-tests' `fourier-samples.ts`, with its attribution.  Their own file, because the strings are huge.
 - `src/colorful-star.ts`:  the finished picture in three colors, not animated.  Registered as "Colorful Star".
 - `src/vertex-corners.ts`:  the rounded corners at one vertex.  Shared by the next two.
@@ -122,29 +122,29 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The library's own Fourier component (slide 1's Star Fourier) leaves it out:  1023 terms.
   Step 0's dot is a line 1e-4 long, as in library 0.8.4, since Chrome skips a line of length 0.  Only the first color run, so it's the color the curve starts with.
   Every `parseTermGroups()` that knows its source passes `terms.length`, so `8-` ends at the source's last term (library 0.8.4).
-- `src/bridged-fourier.ts`:  a prototype, quick and dirty on purpose.  The multi-color Fourier for any path:  the lines that close the gaps are **bridges**, in their own color.  Registered as "Bridged Fourier".
+- `src/tunneled-fourier.ts`:  a prototype, quick and dirty on purpose.  The multi-color Fourier for any path:  the lines that close the gaps are **tunnels**, in their own color.  Registered as "Bridged Fourier", its name before 2026-12-01, and shown as "Tunneled Fourier" (a registry `label`).
   The path is the Text field, in the cursive font.  The default is "Like / share / and / subscribe", every other line backwards so the jumps between lines are short.
   Step 0's dot is a filled circle.  Library 0.8.4 and Star Circuit draw a line 1e-4 long instead; either works.
-  Fields like the library's Fourier, with Content Color (`myRainbow.yellow`) and Bridge Color (`"transparent"`) in place of Stroke Color.  A visible Bridge Color shows every bridge.
-  `samplesWithBridges()` and `drawBridgedFrame()` are copies of `samplesWithStarts()` and `drawColoredFrame()`; `getFrameRules()` is shared.
-  A gap under 1e-6 is welded:  touching letters can be a rounding error apart, and a bridge there would leave a hole.
+  Fields like the library's Fourier, with Content Color (`myRainbow.yellow`) and Tunnel Color (`"transparent"`, saved as "Bridge Color") in place of Stroke Color.  A visible Tunnel Color shows every tunnel.
+  `samplesWithTunnels()` and `drawTunneledFrame()` are copies of `samplesWithStarts()` and `drawColoredFrame()`; `getFrameRules()` is shared.
+  A gap under 1e-6 is welded:  touching letters can be a rounding error apart, and a tunnel there would leave a hole.
   `samplesToFourier()` leaves out the frequency 0 term (library 0.8.0):  1023 terms, 0 to 1022, and the curve is centered on the average of the samples.  Bounds are moved the same way, as in the library's Fourier component.
   In the Visual Editor, the step panel from `fourier-panel.ts`, then Checks.
-  `pathToBridgedSource()` turns any PathShape into terms, runs and bounds.  `bridgedSource()` is the cursive text on top of it.
-  It was kept out of the Shorts at first.  Since Bridged Path imports it, it's registered in both videos.
-- `src/bridged-path.ts`:  a prototype, quick and dirty on purpose.  Bridged Fourier for any path, picked by name.  Registered as "Bridged Path".
+  `pathToTunneledSource()` turns any PathShape into terms, runs and bounds.  `tunneledSource()` is the cursive text on top of it.
+  It was kept out of the Shorts at first.  Since Tunneled Path imports it, it's registered in both videos.
+- `src/tunneled-path.ts`:  a prototype, quick and dirty on purpose.  Tunneled Fourier for any path, picked by name.  Registered as "Bridged Path", its name before 2026-12-01, and shown as "Tunneled Path" (a registry `label`).
   Source is a name from `FourierComponent.sources`, the library Fourier's registry, so one registration serves both.  Its suggestions are the sources with a `path`.
   The default is "Blank Stare", a face registered in `svg-sources.ts`.  A parametric or `terms` source has no gaps, so Checks says to use the Fourier component.
-  The class is a copy of `BridgedFourier`, with Source in place of Text.  The sampling and drawing come from `bridged-fourier.ts`.
+  The class is a copy of `TunneledFourier`, with Source in place of Text.  The sampling and drawing come from `tunneled-fourier.ts`.
   The default Dest Rect, 8 × 8 at (0.5, 0.5), fits on both videos.
-- `src/bridged-morph.ts`:  a prototype, quick and dirty on purpose.  A Fourier morph from one word to another, in the cursive font, typed into Before and After.  Registered as "Bridged Morph".
-  Each word is sampled by `samplesWithBridges()`, 1024 samples, so sample i of one goes to sample i of the other:  matched by length, bridges included.
+- `src/tunneled-morph.ts`:  a prototype, quick and dirty on purpose.  A Fourier morph from one word to another, in the cursive font, typed into Before and After.  Registered as "Bridged Morph", its name before 2026-12-01, and shown as "Tunneled Morph" (a registry `label`).
+  Each word is sampled by `samplesWithTunnels()`, 1024 samples, so sample i of one goes to sample i of the other:  matched by length, tunnels included.
   The morph is Before plus the terms of After − Before (`keepCenter`, so it ends exactly at After), with the Fourier component's sweep.  The showcase's Fourier Morph does the same with closed shapes.
-  Each piece between two samples is one of four kinds:  content, bridge, fade out (content in Before only), fade in (content in After only).  Corners are samples, so the kind only changes at a sample.
+  Each piece between two samples is one of four kinds:  content, tunnel, fade out (content in Before only), fade in (content in After only).  Corners are samples, so the kind only changes at a sample.
   The fades follow the RMS distance still to go (Parseval, from the terms' amplitudes), not Step, so most of the fading happens in the first steps, with the big terms.
   It draws straight lines between samples, not a smooth curve:  the ends are then exactly the words.
   Dest Rect's height is one line of the font, and the words are centered side to side, so two morphs with the same Dest Rect put a word in the same place.
-  Only `full-video.ts` imports it, like Bridged Fourier.
+  Only `full-video.ts` imports it, like Tunneled Fourier.
 - `src/warped-path.ts`:  a prototype, a strawman.  Any path with every point moved by a function, to make interesting animations.  Registered as "Warped Path".
   Path is an SVG path string, read by `PathShape.fromRawString()`, so arcs work since library 0.8.3.  `CIRCLE_PATH` is two half circle arcs, and `starPath(2 | 3)` is `makePolygon()` as in `star-sources.ts`, as a string.
   Cut into its connected pieces by `cutIntoPieces()` from `path-warp-effect.ts`, about Samples points in all (1024), every corner included.  `piecesToPath2D()` strokes each piece on its own.
@@ -162,7 +162,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/puzzle-pieces.ts`:  a prototype.  A picture cut into pieces, each pinned to a point on a Fourier path.  Registered as "Puzzle Pieces".
   The picture is the component's replaceable child, anything at all:  a Test Pattern to start, or the constructor's `picture`.  Try a Static Image (a file in `public/images/`, a local file, or an https image the server allows with CORS), a drawing, an animation.
   Each piece is drawn by setting a clip and a transform, then `super.show()`, which draws the children at their own times.  `getFramePromises()` already covers them.
-  Path is a name from `FourierComponent.sources` or an SVG path string.  Bridges as in Bridged Path; a piece is pinned to the nearest sample on the path itself, never a bridge.
+  Path is a name from `FourierComponent.sources` or an SVG path string.  Tunnels as in Tunneled Path; a piece is pinned to the nearest sample on the path itself, never a tunnel.
   A piece the path never reaches still gets the nearest one:  a sheet of clear acetate extends it.  Checks says how far the farthest piece is from its pin.
   The pin's `t` never changes.  The piece moves with the point and turns with the path's direction there (`pinAt()`, one sample before to one after).
   Where every piece is home is the last step at progress 1, the frame the animation ends on, so the picture is exactly whole at the end.
@@ -195,15 +195,17 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The envelope is 0 at Center (so no sharp point there, only breathing), 1 at Peak Radius, then ∝ r^-Falloff Power.  0.5 is a pond:  the energy spreads around the circle, so height ∝ 1/√r.
   Increasing Phase moves the crests out, one Wavelength per 360°.  Reach is the leading edge, still water beyond it:  grow it from 0 to drop the pebble.
   Too much Amplitude folds the text over itself at the crests.  `maxSafeAmplitude()` finds the limit exactly, over every phase, and Checks reports it.
-- `src/fourier-panel.ts`:  Visual Editor tools for anything with Term Groups and Step, a `SteppedFourier`.  Star Circuit, Bridged Fourier, Bridged Path and Bridged Morph are.
+- `src/fourier-panel.ts`:  Visual Editor tools for anything with Term Groups and Step, a `SteppedFourier`.  Star Circuit, Tunneled Fourier, Tunneled Path and Tunneled Morph are.
   `fourierStepPanel()`, a component's own `editorPanel`:  at the playhead, Step, the terms in and coming in, and a table of how many terms and how much of the amplitude are in, adding and left, like "Will it Fourier?".
   When Step's last keyframe isn't the number of groups, a button fixes it, with `propertyChanged()`, so it saves and undoes like any edit.
-  Under it, Rebuild Term Groups, with a minimum, 3% to start:  `termGroupsBySize()` replaces the Term Groups keyframe at the playhead.
+  That button has its own area, rebuilt only when the fix changes:  the report above it changes every frame while playing, and a button rebuilt every frame never gets a click.
+  Under it, Terms → console:  `console.table()` of every term at the playhead (`termsTable()`).  The row number is the rank; each row has frequency, amplitude, share, group and phase.
+  Then Rebuild Term Groups, with a minimum, 3% to start:  `termGroupsBySize()` replaces the Term Groups keyframe at the playhead.
   From the largest term down, a term that big gets its own group, and smaller ones are gathered until the group is that big.  The last group gets what's left.
   A starting point to edit by hand.  It doesn't touch Step:  the Make Step end button appears when the count changes.  Meant for the library's Fourier panel too, once it settles.
   `fourierMessages()`:  the library's `checkTermGroups()` and `checkStepRange()`, for `editorMessages()`.
   `{ sourceErrors: false }` when the component already says why there are no terms, as Star Circuit's Circuit line does.
-  `analyzeStep()`, `describeStep()`, `formatTerms()` and `stepFix()` are pure.
+  `analyzeStep()`, `describeStep()`, `formatTerms()`, `stepFix()` and `termsTable()` are pure.
 - `src/circuit-grid.ts`:  a Lattice of circles:  Fourier, reference, Fourier, reference, in reading order.  Registered as "Circuit Grid".
   A quick tool for trying layouts.  New work goes into Star Circuit instead.
 - `src/star-circuit.ts`:  one circuit, as a Fourier animation and a reference image, each in its own rectangle, in one set of colors.  Registered as "Star Circuit".
@@ -271,7 +273,10 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `public/images/`:  pictures, like `homer-simpson-mathologer.jpg`.  Refer to one as `"./images/name.jpg"`, as the library's README says for sound files.
   With `base: "./"`, that works in `npm run dev` and on GitHub Pages.  A Static Image's URL field takes the same string.
 - `properties/`:  the editor's saved state, written there so it's in git.  See `properties/README.md`.
+  `7-pointed-star-transcripts.json` is a copy of the voiceover transcripts, for review.  Fix words in the editor (✎ on a sound clip), never in the file.
+  YouTube and QuickTime ignore the subtitle track inside the MP4.  The Save dialog's Save .vtt… (library 0.8.5) writes the file to upload:  YouTube Studio → Subtitles → Upload file → With timing.
 - `development-plans/`:  plans and notes, written for the author and for future sessions.
+  - `todo.md`:  what's left that this project can do by itself, easiest first, each item linking to its plan.  Start here.
   - `library-issues.md`:  problems found in canvas-recorder-lib.  Add to it; don't stop to fix the library unless it's urgent.
   - `enumerate-all-circuits.md`:  options for computing every circuit's Fourier terms and storing them to search.  Not started.
   - `3d-euler-circuits.md`:  the author's idea for a 3D reference image.  Far in the future.
@@ -297,14 +302,18 @@ The author's rule, for every component:  a mistake in the Visual Editor is a sta
 
 Working in Circuit Grid and Star Circuit (`src/colored-fourier.ts`).  Slide 1's Star Fourier is still the library's one color FourierComponent.
 
+**Tunnels** are the lines that close the gaps between a path's pieces, so it can be one closed loop, usually hidden.  Tunneled, tunneling.  They were called bridges until 2026-12-01.
+The save files keep the old word:  the registry keys "Bridged Fourier", "Bridged Path" and "Bridged Morph", and the field "Bridge Color".  Never rename those, or saved work won't load.  A `label` shows the new name.
+The library's "bridges" were something else, an animation from one thing to another, now "seamless transitions".
+
 - Where the curve crosses itself, the layer drawn last wins.  In the first steps the biggest circle is traced several times over, so it looks mostly white.
 - The same idea lets a Fourier of several open pieces skip, or fade, the connecting lines that close it.
   The author wants this for things like Peano vs Fourier's long diagonal:  thinner or less opaque, starting normal and fading as the animation goes on.
-  The first try is `src/bridged-fourier.ts`, on cursive text.  Bridge Color starts the same as the text, so the first circles look closed, then fades to transparent.
+  The first try is `src/tunneled-fourier.ts`, on cursive text.  Tunnel Color starts the same as the text, so the first circles look closed, then fades to transparent.
   So keep `colored-fourier.ts` general enough to reuse.  If the prototype holds up, its copies and `colored-fourier.ts` become one version, colored by ranges of `t`.
-- The second try is `src/bridged-morph.ts`, a morph between two paths.  Each has its own bridges, so a piece can be content in one and a bridge in the other, and fade.
-  Matching the pieces by length is the simple start.  Ideas for later, from the author:  nudge the samples so nearby bridges line up exactly, and avoid a fade when a small change would match the content.
-  Careful with big changes to the spacing:  bridges of only two samples once made a horrible (and fun) ringing.
+- The second try is `src/tunneled-morph.ts`, a morph between two paths.  Each has its own tunnels, so a piece can be content in one and a tunnel in the other, and fade.
+  Matching the pieces by length is the simple start.  Ideas for later, from the author:  nudge the samples so nearby tunnels line up exactly, and avoid a fade when a small change would match the content.
+  Careful with big changes to the spacing:  tunnels of only two samples once made a horrible (and fun) ringing.
 
 ## The library
 

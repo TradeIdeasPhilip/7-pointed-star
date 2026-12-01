@@ -190,7 +190,7 @@ export class WarpedPath
     width: 2,
     height: 2,
   });
-  /** Where it goes on the canvas.  Same default as Bridged Path:  fits both videos. */
+  /** Where it goes on the canvas.  Same default as Tunneled Path:  fits both videos. */
   readonly destRectSchedule = new RectangleScheduleInfo("Dest Rect", {
     x: 0.5,
     y: 0.5,

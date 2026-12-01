@@ -2,12 +2,12 @@
  * Fourier sources converted by hand from SVG drawings.
  *
  * "Blank Stare" is `face.html`, as one PathShape.  Each SVG element is one piece, in the order they're listed.
- * The library's Fourier component closes the gaps between the pieces with straight lines.  Bridged Path hides them.
+ * The library's Fourier component closes the gaps between the pieces with straight lines.  Tunneled Path hides them.
  *
  * "Hilbert 1 wide" to "Hilbert 6 wide" and "Peano 1 wide" to "Peano 3 wide" are Wikipedia's space filling curves, from `space-filling-curves.ts`.
  * Each is stretched from a square to 16 × 9, to fill the landscape video.
  *
- * Import this before constructing a FourierComponent or a Bridged Path:  their Source fields read the choices then.
+ * Import this before constructing a FourierComponent or a Tunneled Path:  their Source fields read the choices then.
  * @module
  */
 
@@ -47,8 +47,8 @@ import { HILBERT_CURVES, PEANO_CURVES } from "./space-filling-curves.ts";
    */
   const wide = new DOMMatrix().scaleSelf(16 / 9, 1);
   /**
-   * Bridged sampling starts every command with a sample, so every corner is exact, if there are enough samples to go around.
-   * One for each command, plus one for the bridge that closes the loop, rounded up to a power of 2.
+   * Tunneled sampling starts every command with a sample, so every corner is exact, if there are enough samples to go around.
+   * One for each command, plus one for the tunnel that closes the loop, rounded up to a power of 2.
    * Hilbert 6, with 3,277 commands, gets 4096.  The rest fit in the default, 1024.
    */
   function registerWide(name: string, d: string) {

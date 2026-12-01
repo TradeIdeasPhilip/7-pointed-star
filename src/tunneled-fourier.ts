@@ -2,17 +2,17 @@
  * A prototype:  a multi-color Fourier for any path, not just the star's circuits.
  *
  * A path with gaps, like cursive text, has to be one closed loop before it can be a Fourier series.
- * The library closes each gap with a straight line, drawn like the rest.  Here those lines are **bridges**,
+ * The library closes each gap with a straight line, drawn like the rest.  Here those lines are **tunnels**,
  * drawn in their own color, usually transparent, so only the real path shows.
  *
  * The path is the Text field, in the cursive font.  The default is "Like / share / and / subscribe", as in "Will it Fourier?".
  * Lines 2 and 4 run backwards, so the jumps between lines are short.
  *
  * Quick and dirty, on purpose.  Two functions here are copies of the ones in `colored-fourier.ts`, changed:
- * `samplesWithBridges()` from `samplesWithStarts()`, and `drawBridgedFrame()` from `drawColoredFrame()`.
+ * `samplesWithTunnels()` from `samplesWithStarts()`, and `drawTunneledFrame()` from `drawColoredFrame()`.
  * If this works out, the copies become one general version, colored by ranges of `t`.
  *
- * Only the landscape video loads this file.  In the component registry as "Bridged Fourier".
+ * Only the landscape video loads this file.  In the component registry as "Bridged Fourier", the name from before 2026-12-01, and shown as "Tunneled Fourier".
  * @module
  */
 
@@ -62,7 +62,7 @@ const LIKE_SHARE_SUBSCRIBE = "Like\nshare\nand\nsubscribe";
 /**
  * Some text in the cursive font, each line centered under the one before.
  * Every other line runs right to left, so each line ends near where the next one starts.
- * In the font's own coordinates.  {@link bridgedSource} moves it to the origin.
+ * In the font's own coordinates.  {@link tunneledSource} moves it to the origin.
  */
 function cursivePath(text: string): PathShape {
   const layout = new ParagraphLayout(Font.cursive(1));
@@ -85,10 +85,10 @@ function cursivePath(text: string): PathShape {
 // MARK: Samples and runs
 
 /** Part of the original path, or a line added to close a gap. */
-export type RunKind = "content" | "bridge";
+export type RunKind = "content" | "tunnel";
 
 /** Some of the loop, all one kind, and the range of `t` it becomes. */
-export type BridgedRun = {
+export type TunneledRun = {
   readonly kind: RunKind;
   /** 0 to 1. */
   readonly start: number;
@@ -99,8 +99,8 @@ export type BridgedRun = {
  * A gap shorter than this isn't a gap.
  *
  * Letters that touch can still be a rounding error apart:  the "i" and "k" of "Like" are 4.4 × 10⁻¹⁶ apart.
- * `PathShape.needAnM()` checks for exact equality, so it would add a bridge there.
- * A bridge gets at least one sample, about 1/1024 of `t`, which would leave a hole in the line.
+ * `PathShape.needAnM()` checks for exact equality, so it would add a tunnel there.
+ * A tunnel gets at least one sample, about 1/1024 of `t`, which would leave a hole in the line.
  */
 const WELD = 1e-6;
 
@@ -108,12 +108,12 @@ const WELD = 1e-6;
  * A copy of `samplesWithStarts()` in `colored-fourier.ts`, which copies the library's `samplesFromPath()`.
  * The same samples, in the same order, except a gap under {@link WELD} doesn't get a line.
  * @returns The samples, and which ranges of `t` are the path and which are the lines that close its gaps.
- * The runs are in order, from 0 to 1.  The last one is the bridge that closes the loop, unless the path was closed already.
+ * The runs are in order, from 0 to 1.  The last one is the tunnel that closes the loop, unless the path was closed already.
  */
-export function samplesWithBridges(
+export function samplesWithTunnels(
   pathShape: PathShape,
   numberOfSamples = numberOfFourierSamples,
-): { samples: Complex[]; runs: BridgedRun[] } {
+): { samples: Complex[]; runs: TunneledRun[] } {
   const commands = pathShape.commands;
   if (commands.length == 0) {
     throw new Error("wtf");
@@ -146,7 +146,7 @@ export function samplesWithBridges(
       );
       connected.push({
         command: line,
-        kind: "bridge",
+        kind: "tunnel",
         length: line.getLength(),
         numberOfVertices: 0,
       });
@@ -196,10 +196,10 @@ export function samplesWithBridges(
 }
 
 /** What the animation needs to know about the path. */
-export type BridgedSource = {
+export type TunneledSource = {
   /** Largest first, straight from `samplesToFourier()`. */
   readonly terms: readonly FourierTerm[];
-  readonly runs: readonly BridgedRun[];
+  readonly runs: readonly TunneledRun[];
   /** The path's own bounding box, which Dest Rect shows. */
   readonly bounds: ReadOnlyRect;
 };
@@ -208,17 +208,17 @@ export type BridgedSource = {
  * Some text, ready to animate.  Slow:  each component caches the last one.
  * @returns Or why there's nothing to animate.  A user error, for the editor's Checks.
  */
-function bridgedSource(text: string): BridgedSource | string {
+function tunneledSource(text: string): TunneledSource | string {
   const path = cursivePath(text);
   if (path.commands.length == 0) {
     return "Text has nothing the font can draw.";
   }
-  return pathToBridgedSource(path);
+  return pathToTunneledSource(path);
 }
 
 /**
  * Any path, ready to animate.  Slow:  each component caches the last one.
- * Shared by Bridged Fourier (cursive text) and Bridged Path (a named source).
+ * Shared by Tunneled Fourier (cursive text) and Tunneled Path (a named source).
  *
  * `samplesToFourier()` leaves out the frequency 0 term (library 0.8.0), so the terms add up to the path
  * moved so the average of its samples is at (0, 0).  Step 0's dot starts there, in the middle of the path.
@@ -226,16 +226,16 @@ function bridgedSource(text: string): BridgedSource | string {
  * @param numberOfSamples A power of 2, like a Fourier source's `sampleCount`.
  * @returns Or why there's nothing to animate.  A user error, for the editor's Checks.
  */
-export function pathToBridgedSource(
+export function pathToTunneledSource(
   path: PathShape,
   numberOfSamples = numberOfFourierSamples,
-): BridgedSource | string {
+): TunneledSource | string {
   if (path.commands.length == 0) {
     return "The path is empty.";
   }
-  let sampled: ReturnType<typeof samplesWithBridges>;
+  let sampled: ReturnType<typeof samplesWithTunnels>;
   try {
-    sampled = samplesWithBridges(path, numberOfSamples);
+    sampled = samplesWithTunnels(path, numberOfSamples);
   } catch (reason) {
     return `Couldn't sample the path:  ${reason instanceof Error ? reason.message : reason}`;
   }
@@ -257,8 +257,8 @@ const MIN_SEGMENTS = 8;
 /**
  * A cut-down copy of `drawColoredFrame()` in `colored-fourier.ts`:  two colors, no fill.
  *
- * The bridges first, then the content on top, so the content wins where they cross.
- * A bridge color of exactly "transparent" skips the bridges.
+ * The tunnels first, then the content on top, so the content wins where they cross.
+ * A tunnel color of exactly "transparent" skips the tunnels.
  * Round caps, so the ends of the content look like the ends of a pen stroke.
  * Uses the context's current line width.
  *
@@ -266,26 +266,26 @@ const MIN_SEGMENTS = 8;
  * and the canvas skips a line that short, so the dot never shows (`library-issues.md`, item 33).
  * @param fit From the path's own coordinates to the canvas.
  */
-export function drawBridgedFrame(
+export function drawTunneledFrame(
   context: CanvasRenderingContext2D,
   frame: Frame,
-  runs: readonly BridgedRun[],
+  runs: readonly TunneledRun[],
   fit: DOMMatrix,
   contentColor: string,
-  bridgeColor: string,
+  tunnelColor: string,
 ) {
   const { f, end, segments } = frame;
-  const layers: Record<RunKind, Command[]> = { bridge: [], content: [] };
+  const layers: Record<RunKind, Command[]> = { tunnel: [], content: [] };
   /** Pieces of length 0, in the path's own coordinates. */
   const dots: Record<RunKind, { x: number; y: number }[]> = {
-    bridge: [],
+    tunnel: [],
     content: [],
   };
   for (const run of runs) {
     if (run.start >= end) {
       break;
     }
-    if (run.kind == "bridge" && bridgeColor == "transparent") {
+    if (run.kind == "tunnel" && tunnelColor == "transparent") {
       continue;
     }
     const runEnd = Math.min(run.end, end);
@@ -313,7 +313,7 @@ export function drawBridgedFrame(
   context.lineCap = "round";
   context.lineJoin = "round";
   const order: [RunKind, string][] = [
-    ["bridge", bridgeColor],
+    ["tunnel", tunnelColor],
     ["content", contentColor],
   ];
   for (const [kind, color] of order) {
@@ -339,20 +339,21 @@ export function drawBridgedFrame(
 
 /**
  * A Fourier animation of some cursive text, with the lines that close its gaps in their own color.
- * The fields are like the library's Fourier component, with Text in place of Source, and Content Color and Bridge Color in place of Stroke Color.
+ * The fields are like the library's Fourier component, with Text in place of Source, and Content Color and Tunnel Color in place of Stroke Color.
  *
- * Bridge Color is usually transparent.  Fading to transparent keeps the first few circles looking closed.
- * Any visible color shows where the bridges are, for debugging.
+ * Tunnel Color is usually transparent.  Fading to transparent keeps the first few circles looking closed.
+ * Any visible color shows where the tunnels are, for debugging.
  *
  * A DurationAgnosticComponent, like Star Circuit:  Min Duration is 0 by default, so the scene sets the length.
  *
  * In the Visual Editor, with its properties:  what Step means at the playhead, and the checks that Term Groups and Step agree.
  * See `fourier-panel.ts`.  The first component on the library's new panel hooks, for both.
  */
-export class BridgedFourier
+export class TunneledFourier
   extends DurationAgnosticComponent
   implements SteppedFourier, HasEditorMessages
 {
+  /** Saved under the name from before 2026-12-01, so old saves load.  The Insert menu shows "Tunneled Fourier". */
   readonly registryKey = "Bridged Fourier";
   /** In the cursive font.  One line or several:  every other line runs backwards. */
   readonly textSchedule = new StringScheduleInfo("Text", LIKE_SHARE_SUBSCRIBE);
@@ -381,10 +382,13 @@ export class BridgedFourier
     "Content Color",
     myRainbow.yellow,
   );
-  /** The lines that close the gaps.  Exactly "transparent" skips them. */
-  readonly bridgeColorSchedule = new ColorScheduleInfo(
-    "Bridge Color",
-    "transparent",
+  /**
+   * The lines that close the gaps.  Exactly "transparent" skips them.
+   * Saved as "Bridge Color", the name from before 2026-12-01.  Shown as "Tunnel Color".
+   */
+  readonly tunnelColorSchedule = Object.assign(
+    new ColorScheduleInfo("Bridge Color", "transparent"),
+    { label: "Tunnel Color" },
   );
   /** In units, so it doesn't grow or shrink with Dest Rect.  0 draws nothing. */
   readonly lineWidthSchedule = new NumberScheduleInfo("Line Width", 0.05);
@@ -398,13 +402,13 @@ export class BridgedFourier
       step?: number | readonly TimedKeyframe<number>[];
       destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
       contentColor?: string | readonly TimedKeyframe<string>[];
-      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      tunnelColor?: string | readonly TimedKeyframe<string>[];
       lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},
   ) {
-    super(initialValues.description ?? "Bridged Fourier");
+    super(initialValues.description ?? "Tunneled Fourier");
     if (initialValues.text !== undefined)
       this.textSchedule.set(initialValues.text);
     if (initialValues.termGroups !== undefined)
@@ -415,8 +419,8 @@ export class BridgedFourier
       this.destRectSchedule.set(initialValues.destRect);
     if (initialValues.contentColor !== undefined)
       this.contentColorSchedule.set(initialValues.contentColor);
-    if (initialValues.bridgeColor !== undefined)
-      this.bridgeColorSchedule.set(initialValues.bridgeColor);
+    if (initialValues.tunnelColor !== undefined)
+      this.tunnelColorSchedule.set(initialValues.tunnelColor);
     if (initialValues.lineWidth !== undefined)
       this.lineWidthSchedule.set(initialValues.lineWidth);
     this.minDurationScalar.value = initialValues.minDuration ?? 0;
@@ -426,19 +430,19 @@ export class BridgedFourier
       this.stepSchedule,
       this.destRectSchedule,
       this.contentColorSchedule,
-      this.bridgeColorSchedule,
+      this.tunnelColorSchedule,
       this.lineWidthSchedule,
     );
   }
 
   /** The source for the last Text.  Never more than one entry. */
   #source:
-    | { readonly text: string; readonly value: BridgedSource | string }
+    | { readonly text: string; readonly value: TunneledSource | string }
     | undefined;
   #sourceAt(timeInMs: number) {
     const text = this.textSchedule.at(timeInMs);
     if (this.#source?.text !== text) {
-      this.#source = { text, value: bridgedSource(text) };
+      this.#source = { text, value: tunneledSource(text) };
     }
     return this.#source.value;
   }
@@ -457,12 +461,12 @@ export class BridgedFourier
   /** The animation for the last source and Term Groups text.  Never more than one entry. */
   #animation:
     | {
-        readonly source: BridgedSource;
+        readonly source: TunneledSource;
         readonly termGroups: string;
         readonly rules: readonly ((progress: number) => Frame)[];
       }
     | undefined;
-  #rulesFor(source: BridgedSource, termGroups: string) {
+  #rulesFor(source: TunneledSource, termGroups: string) {
     if (
       this.#animation?.source !== source ||
       this.#animation.termGroups !== termGroups
@@ -505,25 +509,27 @@ export class BridgedFourier
     const { runs, bounds } = source;
     const fit = panAndZoom(bounds, this.destRectSchedule.at(timeInMs), "meet");
     context.lineWidth = lineWidth;
-    drawBridgedFrame(
+    drawTunneledFrame(
       context,
       frame,
       runs,
       fit,
       this.contentColorSchedule.at(timeInMs),
-      this.bridgeColorSchedule.at(timeInMs),
+      this.tunnelColorSchedule.at(timeInMs),
     );
   }
 }
 
 // MARK: Registry
 
+// Saved as "Bridged Fourier", the name from before 2026-12-01.  Shown as "Tunneled Fourier".
 componentRegistry.set("Bridged Fourier", {
+  label: "Tunneled Fourier",
   create() {
-    return new BridgedFourier();
+    return new TunneledFourier();
   },
   description:
     "A prototype:  a Fourier animation of cursive text, “Like share and subscribe” to start.  " +
     "The lines that close the gaps between strokes get their own color, usually transparent.",
-  howToGenerate: { type: "class", class: BridgedFourier },
+  howToGenerate: { type: "class", class: TunneledFourier },
 });

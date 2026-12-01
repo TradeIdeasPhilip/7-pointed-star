@@ -1,8 +1,8 @@
 /**
- * A prototype:  a Fourier morph from one path to another, where each path's bridges stay invisible.
+ * A prototype:  a Fourier morph from one path to another, where each path's tunnels stay invisible.
  *
- * Before and After are each sampled the usual way, by `samplesWithBridges()` from `bridged-fourier.ts`:
- * 1024 samples, spread out by length, with every corner and every end of a bridge on a sample.
+ * Before and After are each sampled the usual way, by `samplesWithTunnels()` from `tunneled-fourier.ts`:
+ * 1024 samples, spread out by length, with every corner and every end of a tunnel on a sample.
  * Sample i of Before goes to sample i of After, so the first third of one becomes the first third of the other.
  *
  * The morph is Before, plus the Fourier terms of the difference, After − Before, added a group at a time
@@ -10,12 +10,12 @@
  * The showcase's Fourier Morph does the same with closed shapes:  canvas-recorder-lib, `test-project/src/showcase/fourier-morph.ts`.
  *
  * Each piece of the loop, from one sample to the next, is one of four kinds, from what it is in Before and in After:
- * content in both, a bridge in both, content that becomes a bridge (it fades out), and a bridge that becomes content (it fades in).
+ * content in both, a tunnel in both, content that becomes a tunnel (it fades out), and a tunnel that becomes content (it fades in).
  * Corners are always samples, so the kind only changes at a sample, and no piece is shorter than one sample.
  *
  * The paths are words in the cursive font, typed into Before and After.
  *
- * Quick and dirty, on purpose.  Only the landscape video loads this file.  In the component registry as "Bridged Morph".
+ * Quick and dirty, on purpose.  Only the landscape video loads this file.  In the component registry as "Bridged Morph", the name from before 2026-12-01, and shown as "Tunneled Morph".
  * @module
  */
 
@@ -47,7 +47,7 @@ import {
   numberOfFourierSamples,
   samplesToFourier,
 } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
-import { RunKind, samplesWithBridges } from "./bridged-fourier.ts";
+import { RunKind, samplesWithTunnels } from "./tunneled-fourier.ts";
 import { makeEasing } from "./colored-fourier.ts";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
 import {
@@ -96,14 +96,14 @@ type SampledPath = {
 };
 
 /**
- * Text with nothing to draw is a dot in the middle of the line, all bridge.
+ * Text with nothing to draw is a dot in the middle of the line, all tunnel.
  * So a morph from nothing grows out of a dot and fades in.
  */
 function emptyPath(): SampledPath {
   const y = -cursive().top - cursive().mHeight / 2;
   return {
     samples: initializedArray(SAMPLE_COUNT, (): Complex => [0, y]),
-    kinds: new Array<RunKind>(SAMPLE_COUNT).fill("bridge"),
+    kinds: new Array<RunKind>(SAMPLE_COUNT).fill("tunnel"),
   };
 }
 
@@ -116,9 +116,9 @@ function sampleText(text: string): SampledPath | string {
   if (path.commands.length == 0) {
     return emptyPath();
   }
-  let sampled: ReturnType<typeof samplesWithBridges>;
+  let sampled: ReturnType<typeof samplesWithTunnels>;
   try {
-    sampled = samplesWithBridges(path, SAMPLE_COUNT);
+    sampled = samplesWithTunnels(path, SAMPLE_COUNT);
   } catch (reason) {
     return `Couldn't sample “${text}”:  ${reason instanceof Error ? reason.message : reason}`;
   }
@@ -140,7 +140,7 @@ function sampleText(text: string): SampledPath | string {
 // MARK: The morph
 
 /** What a piece is in Before and After, and so how it's drawn. */
-export type MorphKind = "content" | "bridge" | "fade out" | "fade in";
+export type MorphKind = "content" | "tunnel" | "fade out" | "fade in";
 
 function morphKind(before: RunKind, after: RunKind): MorphKind {
   if (before == after) {
@@ -336,7 +336,7 @@ function mixColors(from: string, to: string, progress: number) {
 
 /** Bottom to top.  The content last, so it wins where pieces cross. */
 const LAYERS: readonly MorphKind[] = [
-  "bridge",
+  "tunnel",
   "fade out",
   "fade in",
   "content",
@@ -395,9 +395,9 @@ function drawMorphFrame(
  * Step 0 is exactly Before, and Step equal to the number of groups is exactly After.  Negative hides it.
  * So two of these can take turns:  hide the first one at the moment the second one starts.
  *
- * Each word's bridges, the lines that close its gaps, are Bridge Color, usually transparent.
- * Content in one word and a bridge in the other fades between Content Color and Bridge Color, as the curve gets closer to After.
- * Give Bridge Color a visible color to see all four kinds.
+ * Each word's tunnels, the lines that close its gaps, are Tunnel Color, usually transparent.
+ * Content in one word and a tunnel in the other fades between Content Color and Tunnel Color, as the curve gets closer to After.
+ * Give Tunnel Color a visible color to see all four kinds.
  *
  * The words fill Dest Rect's height:  one line of the font, top to bottom.  They're centered side to side, and a long word can spill out.
  * So two of these with the same Dest Rect draw a word in exactly the same place.
@@ -405,10 +405,11 @@ function drawMorphFrame(
  * In the Visual Editor, with its properties:  what Step means at the playhead, and the checks that Term Groups and Step agree.
  * Term Groups numbers the terms of the difference, After − Before.
  */
-export class BridgedMorph
+export class TunneledMorph
   extends DurationAgnosticComponent
   implements SteppedFourier, HasEditorMessages
 {
+  /** Saved under the name from before 2026-12-01, so old saves load.  The Insert menu shows "Tunneled Morph". */
   readonly registryKey = "Bridged Morph";
   /** The text to start from. */
   readonly beforeSchedule = new StringScheduleInfo("Before", "Love");
@@ -439,10 +440,13 @@ export class BridgedMorph
     "Content Color",
     myRainbow.yellow,
   );
-  /** The lines that close each word's gaps.  Exactly "transparent" skips them. */
-  readonly bridgeColorSchedule = new ColorScheduleInfo(
-    "Bridge Color",
-    "transparent",
+  /**
+   * The lines that close each word's gaps.  Exactly "transparent" skips them.
+   * Saved as "Bridge Color", the name from before 2026-12-01.  Shown as "Tunnel Color".
+   */
+  readonly tunnelColorSchedule = Object.assign(
+    new ColorScheduleInfo("Bridge Color", "transparent"),
+    { label: "Tunnel Color" },
   );
   /** In units, so it doesn't grow or shrink with Dest Rect.  0 draws nothing. */
   readonly lineWidthSchedule = new NumberScheduleInfo("Line Width", 0.12);
@@ -457,13 +461,13 @@ export class BridgedMorph
       step?: number | readonly TimedKeyframe<number>[];
       destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
       contentColor?: string | readonly TimedKeyframe<string>[];
-      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      tunnelColor?: string | readonly TimedKeyframe<string>[];
       lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},
   ) {
-    super(initialValues.description ?? "Bridged Morph");
+    super(initialValues.description ?? "Tunneled Morph");
     if (initialValues.before !== undefined)
       this.beforeSchedule.set(initialValues.before);
     if (initialValues.after !== undefined)
@@ -476,8 +480,8 @@ export class BridgedMorph
       this.destRectSchedule.set(initialValues.destRect);
     if (initialValues.contentColor !== undefined)
       this.contentColorSchedule.set(initialValues.contentColor);
-    if (initialValues.bridgeColor !== undefined)
-      this.bridgeColorSchedule.set(initialValues.bridgeColor);
+    if (initialValues.tunnelColor !== undefined)
+      this.tunnelColorSchedule.set(initialValues.tunnelColor);
     if (initialValues.lineWidth !== undefined)
       this.lineWidthSchedule.set(initialValues.lineWidth);
     this.minDurationScalar.value = initialValues.minDuration ?? 0;
@@ -488,7 +492,7 @@ export class BridgedMorph
       this.stepSchedule,
       this.destRectSchedule,
       this.contentColorSchedule,
-      this.bridgeColorSchedule,
+      this.tunnelColorSchedule,
       this.lineWidthSchedule,
     );
   }
@@ -577,7 +581,7 @@ export class BridgedMorph
     const scale = destRect.height / lineHeight();
     const centerX = destRect.x + destRect.width / 2;
     const content = this.contentColorSchedule.at(timeInMs);
-    const bridge = this.bridgeColorSchedule.at(timeInMs);
+    const tunnel = this.tunnelColorSchedule.at(timeInMs);
     context.lineWidth = lineWidth;
     drawMorphFrame(
       context,
@@ -586,9 +590,9 @@ export class BridgedMorph
       (x, y) => [centerX + scale * x, destRect.y + scale * y],
       {
         content,
-        bridge,
-        "fade out": mixColors(content, bridge, fade),
-        "fade in": mixColors(bridge, content, fade),
+        tunnel,
+        "fade out": mixColors(content, tunnel, fade),
+        "fade in": mixColors(tunnel, content, fade),
       },
     );
   }
@@ -596,12 +600,14 @@ export class BridgedMorph
 
 // MARK: Registry
 
+// Saved as "Bridged Morph", the name from before 2026-12-01.  Shown as "Tunneled Morph".
 componentRegistry.set("Bridged Morph", {
+  label: "Tunneled Morph",
   create() {
-    return new BridgedMorph();
+    return new TunneledMorph();
   },
   description:
     "A prototype:  a Fourier morph from one word to another, in cursive.  " +
     "The lines that close each word's gaps stay invisible, and fade in or out where the two words differ.",
-  howToGenerate: { type: "class", class: BridgedMorph },
+  howToGenerate: { type: "class", class: TunneledMorph },
 });

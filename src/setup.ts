@@ -11,8 +11,8 @@
 
 // MARK: Components
 
-import "./bridged-fourier.ts";
-import "./bridged-path.ts";
+import "./tunneled-fourier.ts";
+import "./tunneled-path.ts";
 import "./circuit-grid.ts";
 import "./colorful-star.ts";
 import "./freaky-dots.ts";
@@ -31,7 +31,7 @@ import "./text-list-morph.ts";
 
 // MARK: Fourier sources
 
-// Read by each FourierComponent and Bridged Path when it's made, so they're registered when the videos load.
+// Read by each FourierComponent and Tunneled Path when it's made, so they're registered when the videos load.
 import "./star-sources.ts";
 import "./svg-sources.ts";
 

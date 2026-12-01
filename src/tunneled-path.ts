@@ -1,16 +1,16 @@
 /**
- * A prototype:  Bridged Fourier for any path, picked by name.
+ * A prototype:  Tunneled Fourier for any path, picked by name.
  *
  * Source names a path in `FourierComponent.sources`, the registry the library's Fourier component reads.
  * So the saved value is just the name, and one registration serves both components.
  * Register a path with `FourierComponent.sources.set(name, { path })`, as `svg-sources.ts` does for "Blank Stare".
  *
- * Like Bridged Fourier, the lines that close the gaps between the path's pieces are **bridges**, in their own color.
- * Only sources with a `path` work:  a parametric curve or a list of terms has no gaps to bridge.
+ * Like Tunneled Fourier, the lines that close the gaps between the path's pieces are **tunnels**, in their own color.
+ * Only sources with a `path` work:  a parametric curve or a list of terms has no gaps to tunnel.
  *
- * Quick and dirty, on purpose:  the class is a copy of `BridgedFourier`, with Source in place of Text.
- * The sampling and drawing are shared, from `bridged-fourier.ts`.
- * If both hold up, they become one component.  In the component registry as "Bridged Path".
+ * Quick and dirty, on purpose:  the class is a copy of `TunneledFourier`, with Source in place of Text.
+ * The sampling and drawing are shared, from `tunneled-fourier.ts`.
+ * If both hold up, they become one component.  In the component registry as "Bridged Path", the name from before 2026-12-01, and shown as "Tunneled Path".
  * @module
  */
 
@@ -33,10 +33,10 @@ import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
 import { PathShape } from "canvas-recorder-lib/src/glib/path-shape";
 import { panAndZoom } from "canvas-recorder-lib/src/glib/transforms";
 import {
-  BridgedSource,
-  drawBridgedFrame,
-  pathToBridgedSource,
-} from "./bridged-fourier.ts";
+  TunneledSource,
+  drawTunneledFrame,
+  pathToTunneledSource,
+} from "./tunneled-fourier.ts";
 import { Frame, getFrameRules } from "./colored-fourier.ts";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
 import {
@@ -61,13 +61,13 @@ function pathSourceNames(): string[] {
  * The source called `name`, ready to animate.  Slow:  each component caches the last one.
  * @returns Or why there's nothing to animate.  A user error, for the editor's Checks.
  */
-function namedSource(name: string): BridgedSource | string {
+function namedSource(name: string): TunneledSource | string {
   const source = FourierComponent.sources.get(name);
   if (!source) {
     return `There's no source called "${name}".`;
   }
   if (!("path" in source)) {
-    return `"${name}" isn't a path, so it has no gaps to bridge.  The Fourier component can draw it.`;
+    return `"${name}" isn't a path, so it has no gaps to tunnel.  The Fourier component can draw it.`;
   }
   let path: PathShape;
   try {
@@ -78,26 +78,27 @@ function namedSource(name: string): BridgedSource | string {
   } catch (reason) {
     return `Couldn't read "${name}" as a path:  ${reason instanceof Error ? reason.message : reason}`;
   }
-  return pathToBridgedSource(path, source.sampleCount);
+  return pathToTunneledSource(path, source.sampleCount);
 }
 
 // MARK: The component
 
 /**
  * A Fourier animation of a named path, with the lines that close its gaps in their own color.
- * The fields are like Bridged Fourier's, with Source in place of Text.
+ * The fields are like Tunneled Fourier's, with Source in place of Text.
  *
- * Bridge Color is usually transparent.  Fading to transparent keeps the first few circles looking closed.
- * Any visible color shows where the bridges are, for debugging.
+ * Tunnel Color is usually transparent.  Fading to transparent keeps the first few circles looking closed.
+ * Any visible color shows where the tunnels are, for debugging.
  *
  * A DurationAgnosticComponent, like Star Circuit:  Min Duration is 0 by default, so the scene sets the length.
  *
  * In the Visual Editor, with its properties:  the step panel from `fourier-panel.ts`, then Checks.
  */
-export class BridgedPath
+export class TunneledPath
   extends DurationAgnosticComponent
   implements SteppedFourier, HasEditorMessages
 {
+  /** Saved under the name from before 2026-12-01, so old saves load.  The Insert menu shows "Tunneled Path". */
   readonly registryKey = "Bridged Path";
   /** A name from `FourierComponent.sources`.  The path sources are offered as suggestions. */
   readonly sourceSchedule = new StringScheduleInfo("Source", BLANK_STARE);
@@ -129,10 +130,13 @@ export class BridgedPath
     "Content Color",
     myRainbow.yellow,
   );
-  /** The lines that close the gaps.  Exactly "transparent" skips them. */
-  readonly bridgeColorSchedule = new ColorScheduleInfo(
-    "Bridge Color",
-    "transparent",
+  /**
+   * The lines that close the gaps.  Exactly "transparent" skips them.
+   * Saved as "Bridge Color", the name from before 2026-12-01.  Shown as "Tunnel Color".
+   */
+  readonly tunnelColorSchedule = Object.assign(
+    new ColorScheduleInfo("Bridge Color", "transparent"),
+    { label: "Tunnel Color" },
   );
   /** In units, so it doesn't grow or shrink with Dest Rect.  0 draws nothing. */
   readonly lineWidthSchedule = new NumberScheduleInfo("Line Width", 0.05);
@@ -146,13 +150,13 @@ export class BridgedPath
       step?: number | readonly TimedKeyframe<number>[];
       destRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
       contentColor?: string | readonly TimedKeyframe<string>[];
-      bridgeColor?: string | readonly TimedKeyframe<string>[];
+      tunnelColor?: string | readonly TimedKeyframe<string>[];
       lineWidth?: number | readonly TimedKeyframe<number>[];
       /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */
       minDuration?: number;
     } = {},
   ) {
-    super(initialValues.description ?? "Bridged Path");
+    super(initialValues.description ?? "Tunneled Path");
     // Read when the component is made, like the Fourier component's Source.  Anything registered later can still be typed in.
     this.sourceSchedule.choices = pathSourceNames();
     if (initialValues.source !== undefined)
@@ -165,8 +169,8 @@ export class BridgedPath
       this.destRectSchedule.set(initialValues.destRect);
     if (initialValues.contentColor !== undefined)
       this.contentColorSchedule.set(initialValues.contentColor);
-    if (initialValues.bridgeColor !== undefined)
-      this.bridgeColorSchedule.set(initialValues.bridgeColor);
+    if (initialValues.tunnelColor !== undefined)
+      this.tunnelColorSchedule.set(initialValues.tunnelColor);
     if (initialValues.lineWidth !== undefined)
       this.lineWidthSchedule.set(initialValues.lineWidth);
     this.minDurationScalar.value = initialValues.minDuration ?? 0;
@@ -176,7 +180,7 @@ export class BridgedPath
       this.stepSchedule,
       this.destRectSchedule,
       this.contentColorSchedule,
-      this.bridgeColorSchedule,
+      this.tunnelColorSchedule,
       this.lineWidthSchedule,
     );
   }
@@ -189,7 +193,7 @@ export class BridgedPath
     | {
         readonly name: string;
         readonly entry: unknown;
-        readonly value: BridgedSource | string;
+        readonly value: TunneledSource | string;
       }
     | undefined;
   #sourceAt(timeInMs: number) {
@@ -215,12 +219,12 @@ export class BridgedPath
   /** The animation for the last source and Term Groups text.  Never more than one entry. */
   #animation:
     | {
-        readonly source: BridgedSource;
+        readonly source: TunneledSource;
         readonly termGroups: string;
         readonly rules: readonly ((progress: number) => Frame)[];
       }
     | undefined;
-  #rulesFor(source: BridgedSource, termGroups: string) {
+  #rulesFor(source: TunneledSource, termGroups: string) {
     if (
       this.#animation?.source !== source ||
       this.#animation.termGroups !== termGroups
@@ -263,25 +267,27 @@ export class BridgedPath
     const { runs, bounds } = source;
     const fit = panAndZoom(bounds, this.destRectSchedule.at(timeInMs), "meet");
     context.lineWidth = lineWidth;
-    drawBridgedFrame(
+    drawTunneledFrame(
       context,
       frame,
       runs,
       fit,
       this.contentColorSchedule.at(timeInMs),
-      this.bridgeColorSchedule.at(timeInMs),
+      this.tunnelColorSchedule.at(timeInMs),
     );
   }
 }
 
 // MARK: Registry
 
+// Saved as "Bridged Path", the name from before 2026-12-01.  Shown as "Tunneled Path".
 componentRegistry.set("Bridged Path", {
+  label: "Tunneled Path",
   create() {
-    return new BridgedPath();
+    return new TunneledPath();
   },
   description:
     "A prototype:  a Fourier animation of a path from the Fourier sources, “Blank Stare” to start.  " +
     "The lines that close the gaps between its pieces get their own color, usually transparent.",
-  howToGenerate: { type: "class", class: BridgedPath },
+  howToGenerate: { type: "class", class: TunneledPath },
 });

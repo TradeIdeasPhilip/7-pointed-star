@@ -30,9 +30,8 @@ import {
 // If I ask it to interpolate between one string and another, it should do the morph that I'm doing here.
 // If I want any other changes, like the color or the position, I can just create schedules for those properties, too.
 // That doesn't cover everything, but it might make a common case very simple.
-// TODO find the new markdown file that describes generic morphing in canvas-recorder-lib and add a reference to this comment.
-// It is currently called https://github.com/TradeIdeasPhilip/canvas-recorder-lib/blob/2243303324a461437c227426d1fa31e99a69b5ff/development-plans/bridges.md#L4
-// with plans to rename it.
+// The library's plan for generic morphing is "Seamless Transitions" (it was bridges.md, a different idea from this project's tunnels):
+// https://github.com/TradeIdeasPhilip/canvas-recorder-lib/blob/master/development-plans/seamless-transitions.md
 
 /**
  * The symmetries shown on screen.

@@ -79,7 +79,7 @@ Not the first concern.  Choices, easiest first:
 - **Convex solids:**  an edge is visible if either neighboring face points toward the camera.  Needs a face list.
 - **A curve on a sphere:**  visible where the surface normal faces the camera.  Split where that flips.  Keep both kinds of pieces for option 2.
 - **A height field:**  march along the ray and compare heights.
-- Never join across a gap.  It's the bridge problem again.
+- Never join across a gap.  It's the tunnel problem again.
 
 ## Surfaces
 

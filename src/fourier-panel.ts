@@ -3,10 +3,11 @@
  *
  * * {@link fourierStepPanel}:  a panel that says what Step means at the playhead.  The terms all the way in, the ones coming in,
  *   and how much of the curve they are.  When Step's last keyframe doesn't match the number of groups, a button fixes it.
- *   And a button that rebuilds Term Groups by size, {@link termGroupsBySize}, as a starting point to edit by hand.
+ *   And a button that rebuilds Term Groups by size, {@link termGroupsBySize}, as a starting point to edit by hand,
+ *   and one that sends every term to the console, {@link termsTable}.
  * * {@link fourierMessages}:  the checks that Term Groups and Step agree.  `editor-messages.ts` shows them.
  *
- * A component gets both by being a {@link SteppedFourier}.  Star Circuit, Bridged Fourier, Bridged Path and Bridged Morph are.
+ * A component gets both by being a {@link SteppedFourier}.  Star Circuit, Tunneled Fourier, Tunneled Path and Tunneled Morph are.
  *
  * Built on library 0.7.3's hooks.  See `development-plans/editor-panels.md`.
  * Nothing here touches the DOM until the Visual Editor calls `start()`.
@@ -275,6 +276,52 @@ export function stepFix(
   return { keyframe: last, to: groupCount };
 }
 
+// MARK: The terms, for the console
+
+/** One row of {@link termsTable}. */
+export type TermRow = {
+  readonly frequency: number;
+  /** A radius, in the source's units. */
+  readonly amplitude: number;
+  /** This term's share of the sum of every term's amplitude, 0 to 1, like the step panel's table and `data/circuit-sample.json`. */
+  readonly share: number;
+  /** The group that brings this term in, counting from 1, like Step.  "—" when no group asks for it. */
+  readonly group: number | "—";
+  /** In radians. */
+  readonly phase: number;
+};
+
+/**
+ * Every term, largest first, ready for `console.table()`.  Row i is term i, the number Term Groups uses.
+ * A term in more than one group belongs to the first, as {@link analyzeStep} counts it.
+ *
+ * Pure.
+ * @param terms Largest first, the way `samplesToFourier()` returns them.
+ * @param termGroups The Term Groups field.
+ */
+export function termsTable(
+  terms: readonly FourierTerm[],
+  termGroups: string,
+): TermRow[] {
+  const total = sum(terms.map(({ amplitude }) => amplitude));
+  /** Term number → the group that brings it in, counting from 1. */
+  const groupOf = new Map<number, number>();
+  parseTermGroups(termGroups, terms.length).groups.forEach((group, index) => {
+    for (const term of group) {
+      if (!groupOf.has(term)) {
+        groupOf.set(term, index + 1);
+      }
+    }
+  });
+  return terms.map(({ frequency, amplitude, phase }, rank) => ({
+    frequency,
+    amplitude,
+    share: total > 0 ? amplitude / total : 0,
+    group: groupOf.get(rank) ?? "—",
+    phase,
+  }));
+}
+
 // MARK: Rebuilding Term Groups
 
 /** The Minimum box's starting value, in percent. */
@@ -429,9 +476,17 @@ function percent(fraction: number): string {
 export function fourierStepPanel(component: SteppedFourier): EditorPanel {
   let editor: EditorPanelAPI | undefined;
   let legend: HTMLLegendElement | undefined;
+  /** What Step means.  Rebuilt whenever that changes, so every frame while playing. */
   let body: HTMLDivElement | undefined;
+  /**
+   * The Make Step end button, or nothing.  Kept apart from {@link body}, and only rebuilt when the fix changes.
+   * A button replaced between mouse down and mouse up never gets a click, so in the body it did nothing while playing.
+   */
+  let fixArea: HTMLDivElement | undefined;
   /** What the body shows now, so a frame that changes nothing doesn't touch it. */
   let shown = "";
+  /** The same, for {@link fixArea}. */
+  let shownFix = "";
   /** The Minimum box, in percent.  Kept here, because a rebuild restarts the panel. */
   let minimumText = String(DEFAULT_MINIMUM_PERCENT);
   /** What the last rebuild did, or why it didn't.  Kept here for the same reason. */
@@ -478,11 +533,51 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
     api.propertyChanged(component.termGroupsSchedule);
   }
 
-  /** The Minimum box, the Rebuild button, and what the last rebuild did.  Built once per start(), not every frame. */
-  function rebuildTools(api: EditorPanelAPI): HTMLDivElement {
+  /**
+   * `console.table()` of every term at the playhead:  {@link termsTable}.
+   * A mistake goes to the console too, as a warning, since that's where the author is looking.
+   * @returns What happened, for the line beside the button.
+   */
+  function logTerms(api: EditorPanelAPI): string {
+    const timeInMs = api.getTimeMs();
+    const terms = component.fourierTermsAt(timeInMs);
+    if (typeof terms == "string") {
+      console.warn(`No terms at ${timeInMs} ms:  ${terms}`);
+      return `⚠ ${terms}`;
+    }
+    const termGroups = component.termGroupsSchedule.at(timeInMs);
+    console.log(
+      `${terms.length} terms at ${(timeInMs / 1000).toFixed(2)} s, largest first.  ` +
+        `The row number is the rank, the number Term Groups uses.  Term Groups:  ${JSON.stringify(termGroups)}`,
+    );
+    console.table(termsTable(terms, termGroups));
+    return `${terms.length} terms sent to the console.`;
+  }
+
+  /**
+   * The Terms button, the Minimum box, the Rebuild button, and what each did.  Built once per start(), not every frame.
+   * Nothing here is rebuilt while playing, so the buttons always take a click.
+   */
+  function tools(api: EditorPanelAPI): HTMLDivElement {
     const tools = document.createElement("div");
     tools.style.cssText =
       "font-size:0.9em;margin-top:0.4em;padding-top:0.4em;border-top:1px solid #ccd";
+
+    const termsLine = document.createElement("div");
+    termsLine.style.marginBottom = "0.3em";
+    const termsButton = document.createElement("button");
+    termsButton.textContent = "Terms → console";
+    termsButton.title =
+      "console.table() of every term at the playhead, largest first.  The row number is the rank, the number Term Groups uses.  " +
+      "Each row has the frequency, the amplitude, its share of the total, the group that brings it in, and the phase in radians.";
+    const termsResult = document.createElement("span");
+    termsResult.style.color = "#555";
+    termsButton.addEventListener("click", () => {
+      termsResult.textContent = `  ${logTerms(api)}`;
+    });
+    termsLine.append(termsButton, termsResult);
+    tools.append(termsLine);
+
     const label = document.createElement("label");
     label.append("Groups of at least ");
     const input = document.createElement("input");
@@ -564,8 +659,8 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       component.stepSchedule.at(timeInMs),
       component.fourierTermsAt(timeInMs),
     );
-    const fix = stepFix(component);
-    const key = JSON.stringify([report, fix?.keyframe.value, fix?.to]);
+    refreshFix(api);
+    const key = JSON.stringify(report);
     if (key == shown) {
       return;
     }
@@ -586,25 +681,48 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       line.style.color = "#a06000";
       lines.push(line);
     }
-    if (fix) {
-      const button = document.createElement("button");
-      button.textContent = `Make Step end at ${fix.to}, not ${fix.keyframe.value}`;
-      button.title =
-        "Sets the last Step keyframe to the number of groups.  Undo works.";
-      button.addEventListener("click", () => {
-        fix.keyframe.value = fix.to;
-        // Saves, redraws, and rebuilds the properties, which restarts this panel.
-        api.propertyChanged(component.stepSchedule);
-      });
-      lines.push(button);
-    }
     body.replaceChildren(...lines);
+  }
+
+  /** The Make Step end button, rebuilt only when the fix it offers changes.  See {@link fixArea}. */
+  function refreshFix(api: EditorPanelAPI) {
+    if (!fixArea) {
+      return;
+    }
+    const fix = stepFix(component);
+    const key = fix
+      ? `${fix.keyframe.time} ${fix.keyframe.value} ${fix.to}`
+      : "none";
+    if (key == shownFix) {
+      return;
+    }
+    shownFix = key;
+    if (!fix) {
+      fixArea.replaceChildren();
+      return;
+    }
+    const button = document.createElement("button");
+    button.textContent = `Make Step end at ${fix.to}, not ${fix.keyframe.value}`;
+    button.title =
+      "Sets the last Step keyframe to the number of groups.  Undo works.";
+    button.addEventListener("click", () => {
+      // Asked again, not remembered:  the button can outlive the keyframe it was made for.
+      const current = stepFix(component);
+      if (!current) {
+        return;
+      }
+      current.keyframe.value = current.to;
+      // Saves, redraws, and rebuilds the properties, which restarts this panel.
+      api.propertyChanged(component.stepSchedule);
+    });
+    fixArea.replaceChildren(button);
   }
 
   return {
     start(api) {
       editor = api;
       shown = "";
+      shownFix = "";
       const panel = document.createElement("fieldset");
       panel.style.cssText = "border-color:#6a7fae;margin-bottom:0.4em";
       legend = document.createElement("legend");
@@ -612,7 +730,9 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       // Selectable, so a list of terms can be copied into Term Groups.
       body.style.cssText =
         "font-size:0.9em;line-height:1.4;user-select:text;font-variant-numeric:tabular-nums";
-      panel.append(legend, body, rebuildTools(api));
+      fixArea = document.createElement("div");
+      fixArea.style.fontSize = "0.9em";
+      panel.append(legend, body, fixArea, tools(api));
       refresh();
       return panel;
     },
@@ -620,6 +740,7 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       editor = undefined;
       legend = undefined;
       body = undefined;
+      fixArea = undefined;
     },
     update: refresh,
     // Step changes with time, and so can Term Groups and the source.

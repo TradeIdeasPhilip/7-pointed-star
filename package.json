@@ -11,11 +11,11 @@
     "count-circuits": "node scripts/count-circuits.ts",
     "find-vertex-types": "node scripts/find-vertex-types.ts",
     "pick-circuits": "node scripts/pick-circuits.ts",
-    "fourier-analysis": "node scripts/fourier-analysis.ts",
+    "fourier-analysis": "mkdir -p data && set -o pipefail && node scripts/fourier-analysis.ts | tee data/fourier-analysis.txt",
     "sample-circuits": "mkdir -p data && node scripts/sample-circuits.ts > data/circuit-sample.json.tmp && mv data/circuit-sample.json.tmp data/circuit-sample.json"
   },
   "dependencies": {
-    "canvas-recorder-lib": "^0.8.4",
+    "canvas-recorder-lib": "^0.8.6",
     "phil-lib": "^1.8.1"
   },
   "devDependencies": {

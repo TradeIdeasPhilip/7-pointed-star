@@ -1,0 +1,38 @@
+# To do
+
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-01.**
+Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
+Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-01
+
+- The library at `^0.8.6`, in `package.json` and `library-issues.md`.
+- `npm run fourier-analysis` also writes `data/fourier-analysis.txt`, through `tee`, with `pipefail` so a crash still fails.
+  Copy Term Groups strings from that file:  the VS Code terminal drops trailing spaces on wrapped lines.
+- The step panel ([editor-panels.md](editor-panels.md), "Next round of small improvements"):  Make Step end works while playing, and a Terms → console button.
+- Bridges are **tunnels** now.  Tunneled Fourier, Tunneled Path, Tunneled Morph and Tunnel Color, by `label`, so the save files keep the old names.
+  The code and the docs say tunnel everywhere else.  See CLAUDE.md, "The multi-color Fourier".
+- `src/text-list-morph.ts` links to the library's `seamless-transitions.md`, which was `bridges.md`.
+
+## Medium
+
+1. **Quick-script ergonomics** ([type-info-for-javascript.md](type-info-for-javascript.md)).
+   Prototype `philDebug.globalImport()`, and typed JSDoc for the `philDebug` commands used most, so code copies between a `.js` file and the console.
+2. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
+   Then one string means the same thing for every circuit, and keeps working when the circuit changes.
+3. **Merge the multi-color Fourier copies.**  `colored-fourier.ts` and `tunneled-fourier.ts` each have copies of the library's sampling and drawing.
+   One version, colored by ranges of `t` (CLAUDE.md, "The multi-color Fourier"; library-issues item 13).
+4. **`Rescheduler`,** in `src/delayed-start-each.ts`.  Its doc comment lists what's left:  more than the chosen component, and any number schedule, not only Step.
+   A prototype here; if it settles, a library candidate.
+
+## Big
+
+5. **The circuit editor** ([circuit-editor.md](circuit-editor.md)):  point at a vertex, pick one of its 15 pairings.  Its first step needs no panel.
+6. **Every circuit's terms, searchable** ([enumerate-all-circuits.md](enumerate-all-circuits.md)).  The 10,000 sample is done; next is all 4,642,014.
+7. **The 3D reference image, and projecting paths** ([3d-euler-circuits.md](3d-euler-circuits.md), [3d-projection.md](3d-projection.md)).  Far future.
+
+## Waiting on the library
+
+- **Next and previous buttons** on each schedule, by keyframe and, for numbers like Step, by whole value.
+  Moved there 2026-12-01:  the library's `development-plans/saturday-afternoon.md`, "Next and previous".  Then the step panel needs nothing of its own.
+- library-issues items 8, 13, 20 and 39–41.
