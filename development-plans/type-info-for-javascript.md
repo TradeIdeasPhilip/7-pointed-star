@@ -79,6 +79,8 @@ Notice how it calls `ve_saveOutsideChanges` over and over.
 That doesn't make sense if you read the code out of context.
 In practice I hit the up arrow on the console to repeat this step until I had the results that I wanted.
 
+(2026-12-01) What came out of this example:  transactions, so each retry replaces the last, and `_`, names that survive a reload.  See [console-momentum.md](console-momentum.md).
+
 ## Global Import
 
 Old idea.

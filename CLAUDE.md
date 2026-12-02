@@ -278,6 +278,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `development-plans/`:  plans and notes, written for the author and for future sessions.
   - `todo.md`:  what's left that this project can do by itself, easiest first, each item linking to its plan.  Start here.
   - `library-issues.md`:  problems found in canvas-recorder-lib.  Add to it; don't stop to fix the library unless it's urgent.
+  - `console-momentum.md`:  making the console feel like the shell or a Lisp REPL.  Transactions (each retry replaces the last), `_` (names that survive a reload), a panel that shows them.  Ideas only.
   - `enumerate-all-circuits.md`:  options for computing every circuit's Fourier terms and storing them to search.  Not started.
   - `3d-euler-circuits.md`:  the author's idea for a 3D reference image.  Far in the future.
   - `3d-projection.md`:  projecting paths and wireframes as vectors, never a rendered texture.  Camera, clipping, hidden parts, surfaces, and a flat earth that rolls up into a globe.  Discussion only, no code yet.

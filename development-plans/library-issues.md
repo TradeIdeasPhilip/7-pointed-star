@@ -70,6 +70,11 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    * **Two jobs.**  With no arguments it prints a summary; with any, it searches.  Maybe two functions in the library.
    * It uses `Map.getOrInsertComputed()`, which is very new.  Check that every browser the library supports has it.
      The library uses it too (Multi Text's formats).  Chrome 158 has it; the headless Chrome 138 used for tests doesn't, so tests add a stand-in.
+42. **A restore leaves the console holding dead components.**  Cmd+Z, Load and Revert apply a saved tree with `applyTree()`.
+   Fixed children are updated in place, but every replaceable child is rebuilt:  `replaceableComponents.replace(buildComponents(…))` in `src/snapshot.ts`.
+   So a `const c = …` from before the restore points at a component that's no longer in the tree.  Changing it changes nothing on screen, with no error, and the next save leaves the change out.
+   This project prefers replaceable children, so most of what a script touches is rebuilt.  Found reading the code on 2026-12-01, while planning console transactions ([console-momentum.md](console-momentum.md)).  Not seen in the browser yet.
+   Options:  keep the live object when the saved child matches it (same registry key and description), give the console addresses instead of objects (console-momentum.md's `_`), or mark a dropped component so using it warns.
 
 ## Transcripts
 

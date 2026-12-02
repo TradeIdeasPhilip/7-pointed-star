@@ -18,21 +18,24 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 1. **Quick-script ergonomics** ([type-info-for-javascript.md](type-info-for-javascript.md)).
    Prototype `philDebug.globalImport()`, and typed JSDoc for the `philDebug` commands used most, so code copies between a `.js` file and the console.
-2. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
+2. **Console names that last** ([console-momentum.md](console-momentum.md), "First steps").  Prototype `_`:  plain values and component addresses that survive a reload, and the selection history with it.
+   Its transactions, where each retry replaces the last, wait on the library's named backups.
+3. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
    Then one string means the same thing for every circuit, and keeps working when the circuit changes.
-3. **Merge the multi-color Fourier copies.**  `colored-fourier.ts` and `tunneled-fourier.ts` each have copies of the library's sampling and drawing.
+4. **Merge the multi-color Fourier copies.**  `colored-fourier.ts` and `tunneled-fourier.ts` each have copies of the library's sampling and drawing.
    One version, colored by ranges of `t` (CLAUDE.md, "The multi-color Fourier"; library-issues item 13).
-4. **`Rescheduler`,** in `src/delayed-start-each.ts`.  Its doc comment lists what's left:  more than the chosen component, and any number schedule, not only Step.
+5. **`Rescheduler`,** in `src/delayed-start-each.ts`.  Its doc comment lists what's left:  more than the chosen component, and any number schedule, not only Step.
    A prototype here; if it settles, a library candidate.
 
 ## Big
 
-5. **The circuit editor** ([circuit-editor.md](circuit-editor.md)):  point at a vertex, pick one of its 15 pairings.  Its first step needs no panel.
-6. **Every circuit's terms, searchable** ([enumerate-all-circuits.md](enumerate-all-circuits.md)).  The 10,000 sample is done; next is all 4,642,014.
-7. **The 3D reference image, and projecting paths** ([3d-euler-circuits.md](3d-euler-circuits.md), [3d-projection.md](3d-projection.md)).  Far future.
+6. **The circuit editor** ([circuit-editor.md](circuit-editor.md)):  point at a vertex, pick one of its 15 pairings.  Its first step needs no panel.
+7. **Every circuit's terms, searchable** ([enumerate-all-circuits.md](enumerate-all-circuits.md)).  The 10,000 sample is done; next is all 4,642,014.
+8. **The 3D reference image, and projecting paths** ([3d-euler-circuits.md](3d-euler-circuits.md), [3d-projection.md](3d-projection.md)).  Far future.
 
 ## Waiting on the library
 
 - **Next and previous buttons** on each schedule, by keyframe and, for numbers like Step, by whole value.
   Moved there 2026-12-01:  the library's `development-plans/saturday-afternoon.md`, "Next and previous".  Then the step panel needs nothing of its own.
-- library-issues items 8, 13, 20 and 39–41.
+- **Named backups** (the library's `load-history.md`, "First step:  name a backup"), for console transactions ([console-momentum.md](console-momentum.md)).
+- library-issues items 8, 13, 20, 39–41 and 42.
