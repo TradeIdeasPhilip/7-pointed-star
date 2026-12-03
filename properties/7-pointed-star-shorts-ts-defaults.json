@@ -326,6 +326,21 @@
                 "value": 1
               },
               {
+                "description": "Clip",
+                "type": "select",
+                "value": "off"
+              },
+              {
+                "description": "Clip Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1,
+                  "y": 1,
+                  "width": 6,
+                  "height": 4
+                }
+              },
+              {
                 "description": "𝓐",
                 "type": "number",
                 "keyframes": [

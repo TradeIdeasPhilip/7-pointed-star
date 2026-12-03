@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.6 now (installed 2026-11-30).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.7 now (installed 2026-12-02).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -33,6 +33,11 @@ Fixed in 0.8.4, and removed (the library's `development-plans/philip-needs-to-re
 * 37, the wheel changing a focused number.
 * 38, Boldness 0 hanging the tab.
 Also in 0.8.4:  `Keyframe` is now `TimedKeyframe`.  The old name is a deprecated alias until 1.0.  This project uses the new one everywhere.
+Fixed in 0.8.7, and removed (the author will check both in the next video with a voiceover):
+* 39, two half sentences joined in the subtitles, like "…where it's all Just one big pile."  Commit 92aedf6:  a chapter's subtitles started with the last words of the chapter before.
+  A caption held on screen past the start of the saved range was clamped to 0:00.  Now the range only uses the words that start inside it.
+* 41, hyphenated words split in the subtitles ("AI -generated").  A word that starts with a hyphen now joins the one before it.
+Also in 0.8.7:  the Slide has Clip and Clip Rect, a rectangular window, for zooming into part of a Star Circuit without taking over the screen.
 
 What's next for our panels:  the top of `editor-panels.md`.
 The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the same thing.
@@ -80,18 +85,11 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
 YouTube and QuickTime ignore the subtitle track inside the MP4.  0.8.5 added the Save dialog's Save .vtt…, the same subtitles as a file of their own.
-39 to 41 are still open in 0.8.5:  `subtitles.ts` didn't change.
-
-39. **A cut can join two half sentences, and nothing points it out.**  `subtitleWords()` joins the kept words of each clip as they are.
-   This video got "…where it's all Just one big pile." and "Again Check out the links…":  the end of one recording, then the start of the next.
-   Each half looked fine in its own transcript.  Maybe the Transcript Editor could show the words on both sides of each cut, or flag a capital after a cut that doesn't follow a sentence end.
+40 is still open in 0.8.7.  39 and 41 are fixed (above).
 40. **Speech hidden inside a kept word.**  Whisper's "Again" lasts 760 ms, and the letter model heard "again you kin" there.
    It looks like a false start, "Again, you can—", that Whisper merged with the repeat after it.  The cut keeps the false start and drops the repeat.
    So the video probably says words the subtitles don't (not yet checked by ear).  No flag, because the confidence was 0.857.
    Maybe flag a word when `heard` has more words than `text`.
-41. **Hyphenated words come out split.**  Whisper gave "AI" and "-generated", and the subtitles join words with a space:  "AI -generated".
-   `subtitleWords()`, or the transcript step, could join a word that starts with a hyphen to the one before it.
-
 ## Build
 
 11. **A warning in every production build:**  `"use restrict"` in `node_modules/bit-twiddle`, a MODULE_LEVEL_DIRECTIVE warning.

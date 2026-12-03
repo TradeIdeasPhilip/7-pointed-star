@@ -1848,6 +1848,12 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-01 20-09-20.915.wav"
   bottomFourier6.userEditableDescription = "Bottom Fourier";
   scratch25.replaceableComponents!.push(bottomFourier6);
 → Scratch 26
+→ → Min Duration
+TypeScript: 5000
+Current:    70000
+→ → Sound Clips
+TypeScript: undefined
+Current:    [{"source":"local:7-pointed-star-shorts 2026-12-02 16-43-03.615.wav","startMsIntoScene":0,"startMsIntoClip":408.914423,"lengthMs":3098.4,"notes":"I went looking for six -way symmetry."},{"source":"local:7-pointed-star-shorts 2026-12-02 16-43-03.615.wav","startMsIntoScene":4081.134021,"startMsIntoClip":3507.314423,"lengthMs":5087.8},{"source":"local:7-pointed-star-shorts 2026-12-02 16-48-55.890.wav","startMsIntoScene":14567,"startMsIntoClip":415.213612,"lengthMs":10359.2},{"source":"local:7-pointed-star-shorts 2026-12-02 16-48-55.890.wav","startMsIntoScene":26427.1,"startMsIntoClip":12275.313612,"lengthMs":41869},{"source":"local:7-pointed-star-shorts 2026-12-02 16-48-55.890.wav","startMsIntoScene":68731.6,"startMsIntoClip":54579.813612,"lengthMs":1076.7}]
 → → Background
   [deleted]
 → → Freaky Dots
@@ -1866,41 +1872,24 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-01 20-09-20.915.wav"
 → → Top Fourier
   [added]
   const topFourier7 = new StarCircuit({ description: "Top Fourier" });
-  topFourier7.circuitSchedule.set("0,1,2,5,1,3,2,0,3,5,6,3,4,6,2,4,5,0,6,1,4,0");
-  topFourier7.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":5,"height":5});
-  topFourier7.referenceRectSchedule.set({"x":36.3,"y":2.8,"width":2,"height":2});
-  topFourier7.termGroupsSchedule.set("1, 2, , 0, 4 5, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-53, 54-1023,3");
-  topFourier7.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":5000,"value":1},{"time":9000,"value":2},{"time":10000,"value":2},{"time":14000,"value":3},{"time":15000,"value":3},{"time":19000,"value":4},{"time":20000,"value":4},{"time":24000,"value":5},{"time":25000,"value":5},{"time":29000,"value":6},{"time":30000,"value":6},{"time":34000,"value":7},{"time":35000,"value":7},{"time":39000,"value":8},{"time":40000,"value":8},{"time":44000,"value":9},{"time":45000,"value":9},{"time":49000,"value":10},{"time":50000,"value":10},{"time":54000,"value":11},{"time":55000,"value":11},{"time":59000,"value":12},{"time":60000,"value":12},{"time":64000,"value":13},{"time":65000,"value":13},{"time":69000,"value":14}]);
+  topFourier7.circuitSchedule.set("0,1,2,0,3,1,4,2,5,6,2,3,6,0,5,4,6,1,5,3,4,0");
+  topFourier7.fourierRectSchedule.set({"x":1.5,"y":0.5,"width":7,"height":7});
+  topFourier7.referenceRectSchedule.set({"x":100.8,"y":8.1,"width":2,"height":2});
+  topFourier7.termGroupsSchedule.set("0, 1, 2, , 17 31 33 37 40-41 46 50 62-63 77 90 94 97-98 107 134 146 152 159 168 182 185 189 192 197 206 213 217 220 226-227 231 235 238 240 244-245 251-252 254 261 265-266 271 275 289 292 308 311 315-316 323 329 338 347-348 357 364 376 378 388 390 399 405-406 410 418 426 430 436 448 450 452 458 464 469 471-472 474 479-480 498 510 516 531-533 535 541 547 551 571 593 597-599 608 612 620 623 627 635-636 647 666 676 679-680 683 688-689 696 701 708 719 730 734 736 740 754 760 763-764 767-768 770 779 785 794 803 805-806 815-816 820 822 826 836 839 851 860 869 875 887 894-895 901 903-904 912 920 923 937 955-956 964 966 973 979 984 998 1004-1006 1013-1014 1023, , 3, 4, 5, 6-7, 8-9, 10-11, 12-13, 14-16, 18-21, 22-28, 29-30 32 34-36 38-39 42-45 47-49 51-56, 57-61 64-76 78-89 91-93 95-96 99-106 108-133 135-145 147-151 153-158 160-167 169-181 183-184 186-188 190-191 193-196 198-205 207-212 214-216 218-219 221-225 228-230 232-234 236-237 239 241-243 246-250 253 255-260 262-264 267-270 272-274 276-288 290-291 293-307 309-310 312-314 317-322 324-328 330-337 339-346 349-356 358-363 365-375 377 379-387 389 391-398 400-404 407-409 411-417 419-425 427-429 431-435 437-447 449 451 453-457 459-463 465-468 470 473 475-478 481-497 499-509 511-515 517-530 534 536-540 542-546 548-550 552-570 572-592 594-596 600-607 609-611 613-619 621-622 624-626 628-634 637-646 648-665 667-675 677-678 681-682 684-687 690-695 697-700 702-707 709-718 720-729 731-733 735 737-739 741-753 755-759 761-762 765-766 769 771-778 780-784 786-793 795-802 804 807-814 817-819 821 823-825 827-835 837-838 840-850 852-859 861-868 870-874 876-886 888-893 896-900 902 905-911 913-919 921-922 924-936 938-954 957-963 965 967-972 974-978 980-983 985-997 999-1003 1007-1012 1015-1022\n");
+  topFourier7.stepSchedule.set([{"time":0,"value":1},{"time":69000,"value":21}]);
   topFourier7.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
-  topFourier7.circleColorSchedule.set([{"time":60000,"value":"rgb(32, 64, 255)"},{"time":65000,"value":"rgb(100% 100% 100%)"}]);
-  topFourier7.thinStarColorSchedule.set([{"time":55000,"value":"rgb(32, 64, 255)"},{"time":60000,"value":"rgb(128, 0, 255)"},{"time":65000,"value":"rgb(255, 0, 255)"}]);
-  topFourier7.fatStarColorSchedule.set([{"time":55000,"value":"rgb(32, 64, 255)"},{"time":65000,"value":"rgb(128, 0, 255)"}]);
-  topFourier7.fillColorSchedule.set([{"time":60000,"value":"rgb(12.55% 25.1% 100% / 25%)"},{"time":65000,"value":"rgb(100% 0% 100% / 25%)"}]);
+  topFourier7.thinStarColorSchedule.set([{"time":55000,"value":"rgb(255, 0, 0)"},{"time":65000,"value":"hwb(0deg 0% 25%)"}]);
+  topFourier7.fatStarColorSchedule.set([{"time":60000,"value":"rgb(255, 0, 0)"},{"time":65000,"value":"rgb(100% 100% 100%)"}]);
+  topFourier7.fillColorSchedule.set("rgb(100% 0% 0% / 25%)");
   topFourier7.fourierLineWidthSchedule.set(0.1);
   topFourier7.referenceLineWidthSchedule.set(0);
   topFourier7.userEditableDescription = "Top Fourier";
   scratch26.replaceableComponents!.push(topFourier7);
-→ → Middle Fourier
-  [added]
-  const middleFourier7 = new StarCircuit({ description: "Middle Fourier" });
-  middleFourier7.circuitSchedule.set("0,1,2,0,3,1,4,2,5,6,2,3,6,0,5,4,6,1,5,3,4,0");
-  middleFourier7.fourierRectSchedule.set({"x":3.5,"y":5.5,"width":5,"height":5});
-  middleFourier7.referenceRectSchedule.set({"x":10.8,"y":8.1,"width":2,"height":2});
-  middleFourier7.termGroupsSchedule.set("0, , 1, , 2, , 17 31 33 37 40-41 46 50 62-63 77 90 94 97-98 107 134 146 152 159 168 182 185 189 192 197 206 213 217 220 226-227 231 235 238 240 244-245 251-252 254 261 265-266 271 275 289 292 308 311 315-316 323 329 338 347-348 357 364 376 378 388 390 399 405-406 410 418 426 430 436 448 450 452 458 464 469 471-472 474 479-480 498 510 516 531-533 535 541 547 551 571 593 597-599 608 612 620 623 627 635-636 647 666 676 679-680 683 688-689 696 701 708 719 730 734 736 740 754 760 763-764 767-768 770 779 785 794 803 805-806 815-816 820 822 826 836 839 851 860 869 875 887 894-895 901 903-904 912 920 923 937 955-956 964 966 973 979 984 998 1004-1006 1013-1014 1023, , 3, 4, 5, 6-7, 8-9, 10-11, 12-13, 14-16, 18-21, 22-28, 29-30 32 34-36 38-39 42-45 47-49 51-56, 57-61 64-76 78-89 91-93 95-96 99-106 108-133 135-145 147-151 153-158 160-167 169-181 183-184 186-188 190-191 193-196 198-205 207-212 214-216 218-219 221-225 228-230 232-234 236-237 239 241-243 246-250 253 255-260 262-264 267-270 272-274 276-288 290-291 293-307 309-310 312-314 317-322 324-328 330-337 339-346 349-356 358-363 365-375 377 379-387 389 391-398 400-404 407-409 411-417 419-425 427-429 431-435 437-447 449 451 453-457 459-463 465-468 470 473 475-478 481-497 499-509 511-515 517-530 534 536-540 542-546 548-550 552-570 572-592 594-596 600-607 609-611 613-619 621-622 624-626 628-634 637-646 648-665 667-675 677-678 681-682 684-687 690-695 697-700 702-707 709-718 720-729 731-733 735 737-739 741-753 755-759 761-762 765-766 769 771-778 780-784 786-793 795-802 804 807-814 817-819 821 823-825 827-835 837-838 840-850 852-859 861-868 870-874 876-886 888-893 896-900 902 905-911 913-919 921-922 924-936 938-954 957-963 965 967-972 974-978 980-983 985-997 999-1003 1007-1012 1015-1022\n");
-  middleFourier7.stepSchedule.set([{"time":0,"value":0},{"time":69000,"value":20}]);
-  middleFourier7.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
-  middleFourier7.thinStarColorSchedule.set([{"time":55000,"value":"rgb(255, 0, 0)"},{"time":65000,"value":"hwb(0deg 0% 25%)"}]);
-  middleFourier7.fatStarColorSchedule.set([{"time":60000,"value":"rgb(255, 0, 0)"},{"time":65000,"value":"rgb(100% 100% 100%)"}]);
-  middleFourier7.fillColorSchedule.set("rgb(100% 0% 0% / 25%)");
-  middleFourier7.fourierLineWidthSchedule.set(0.1);
-  middleFourier7.referenceLineWidthSchedule.set(0);
-  middleFourier7.userEditableDescription = "Middle Fourier";
-  scratch26.replaceableComponents!.push(middleFourier7);
 → → Bottom Fourier
   [added]
   const bottomFourier7 = new StarCircuit({ description: "Bottom Fourier" });
   bottomFourier7.circuitSchedule.set("0,1,2,0,3,1,4,2,5,6,2,3,6,0,5,4,6,1,5,3,4,0");
-  bottomFourier7.fourierRectSchedule.set({"x":0.5,"y":10.5,"width":5,"height":5});
+  bottomFourier7.fourierRectSchedule.set({"x":0.5,"y":8.5,"width":7,"height":7});
   bottomFourier7.referenceRectSchedule.set({"x":16.3,"y":13.3,"width":2,"height":2});
   bottomFourier7.termGroupsSchedule.set("4, , 8 10, , 18 21 28 36 42 51 68 71 78 80 84 88 92 101-102 106 116 122 124 128 133 135 137 142 153-154 158 163 171 175 177 180 188 191 198 200 204 219 222 234 259-260 263 276 278 280 282 293-295 300 306 314 320 322 333 343 346 360-361 363 368 373 375 381 384 393 400 407-408 438 445 449 468 473 477 481-482 489 499 507 522 528 536 542-543 549 556-557 561 565-566 569 578 580 582 603 606 614 621 628 631 639-640 644 652 663 668 687 706 721 723 725 731-733 737-738 748 755 765 773 781 784 793 808 811 817 825 834-835 838 845 848-850 862 867 873 876-877 888 890 905 907-909 930 933 938 942-943 945-946 948 952 954 968-969 974-975 991 1000-1003 1007 1020, , 0, 1, 2, 3, 5, 6-7, 9 11, 12-13, 14-16, 17 19-20 22, 23-27 29-30, 31-35 37-41 43-50 52-54, 55-67 69-70 72-77 79 81-83 85-87 89-91 93-100 103-105 107-115 117-121 123 125-127 129-132 134 136 138-141 143-152 155-157 159-162 164-170 172-174 176 178-179 181-187 189-190 192-197 199 201-203 205-218 220-221 223-233 235-258 261-262 264-275 277 279 281 283-292 296-299 301-305 307-313 315-319 321 323-332 334-342 344-345 347-359 362 364-367 369-372 374 376-380 382-383 385-392 394-399 401-406 409-437 439-444 446-448 450-467 469-472 474-476 478-480 483-488 490-498 500-506 508-521 523-527 529-535 537-541 544-548 550-555 558-560 562-564 567-568 570-577 579 581 583-602 604-605 607-613 615-620 622-627 629-630 632-638 641-643 645-651 653-662 664-667 669-686 688-705 707-720 722 724 726-730 734-736 739-747 749-754 756-764 766-772 774-780 782-783 785-792 794-807 809-810 812-816 818-824 826-833 836-837 839-844 846-847 851-861 863-866 868-872 874-875 878-887 889 891-904 906 910-929 931-932 934-937 939-941 944 947 949-951 953 955-967 970-973 976-990 992-999 1004-1006 1008-1019 1021-1023\n");
   bottomFourier7.stepSchedule.set([{"time":0,"value":0},{"time":69000,"value":19}]);
@@ -1913,3 +1902,28 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-01 20-09-20.915.wav"
   bottomFourier7.referenceLineWidthSchedule.set(0);
   bottomFourier7.userEditableDescription = "Bottom Fourier";
   scratch26.replaceableComponents!.push(bottomFourier7);
+→ → Padding
+  [added]
+  const padding3 = new PaddingComponent({ description: "Padding" });
+  padding3.initialTimeScalar.value = 10402;
+  padding3.showAfterScalar.value = "hide";
+  const location = new SlideComponent({ description: "Location" });
+  location.transformTemplate.value = "translate(0,4.45px)";
+  location.userEditableDescription = "Location";
+  const clip = new SlideComponent({ description: "Clip" });
+  clip.clipSchedule.set("rectangle");
+  clip.clipRectSchedule.set({"x":0.20241009394327797,"y":0.907983144124349,"width":4.1,"height":4.740196736653647});
+  clip.userEditableDescription = "Clip";
+  const inSeries3 = new InSeriesComponent({ description: "In Series" });
+  const videoClip6 = new VideoClipComponent({ description: "Video Clip" });
+  videoClip6.destinationRectSchedule.set({"x":0,"y":0,"width":9,"height":5.625});
+  videoClip6.urlScalar.value = "local:star of daniel.mov";
+  videoClip6.startMsIntoClipScalar.value = 10658.1;
+  videoClip6.endMsIntoClipScalar.value = 13566.7;
+  videoClip6.setDuration(2908.6);
+  videoClip6.soundClips = [{"source":"local:star of daniel.mov","startMsIntoScene":0,"startMsIntoClip":10557.058333,"lengthMs":2908.6,"notes":"imported from video"}];
+  inSeries3.replaceableComponents!.push(videoClip6);
+  clip.replaceableComponents!.push(inSeries3);
+  location.replaceableComponents!.push(clip);
+  padding3.replaceableComponents!.push(location);
+  scratch26.replaceableComponents!.push(padding3);

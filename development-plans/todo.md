@@ -38,4 +38,4 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 - **Next and previous buttons** on each schedule, by keyframe and, for numbers like Step, by whole value.
   Moved there 2026-12-01:  the library's `development-plans/saturday-afternoon.md`, "Next and previous".  Then the step panel needs nothing of its own.
 - **Named backups** (the library's `load-history.md`, "First step:  name a backup"), for console transactions ([console-momentum.md](console-momentum.md)).
-- library-issues items 8, 13, 20, 39–41 and 42.
+- library-issues items 8, 13, 20, 40 and 42.
