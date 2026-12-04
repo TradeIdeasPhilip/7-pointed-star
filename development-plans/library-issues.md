@@ -80,6 +80,13 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    So a `const c = …` from before the restore points at a component that's no longer in the tree.  Changing it changes nothing on screen, with no error, and the next save leaves the change out.
    This project prefers replaceable children, so most of what a script touches is rebuilt.  Found reading the code on 2026-12-01, while planning console transactions ([console-momentum.md](console-momentum.md)).  Not seen in the browser yet.
    Options:  keep the live object when the saved child matches it (same registry key and description), give the console addresses instead of objects (console-momentum.md's `_`), or mark a dropped component so using it warns.
+43. **Easing with parameters, for a zoom.**  Already planned in the library:  `development-plans/easing-functions.md`, under "When there's room" in its `priorities.md`.
+   A new use case and test case, 2026-12-02:  Scratch 27 in the Shorts, and `philDebug.scratch27()` (`src/scratch-27.ts`).
+   A Slide zooms out by a factor of 2 in each pause between term groups (20000, 10000, 5000, 2500), and Fourier Line Width doubles to match, so the line looks the same width.
+   Both change in a straight line, so halfway through each zoom the line looks about 12% too wide, and the zoom runs twice as fast at the end as at the start.
+   An exponential easing fixes both exactly.  With `k = ln(end / start)` on each schedule, the zoom is `a · (b/a)^t`, the width is `w · (a/b)^t`, and their product never changes.
+   Good enough for now.  When the easing exists, `scratch27()` can put it on every keyframe it writes or moves.
+   The author gave it a small bump in the library's priorities:  these daily Shorts are mostly for testing the library.
 
 ## Transcripts
 

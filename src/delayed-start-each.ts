@@ -65,11 +65,11 @@ type DumpFilters = {
  * If called with no arguments it will dump useful status on the console.
  * @throws If a requested assertion fails, or the Visual Editor isn't open.
  */
-function dump<T extends Showable>(
+export function dump<T extends Showable>(
   filters: DumpFilters & { readonly className: ShowableClass<T> },
 ): T[];
-function dump(filters?: DumpFilters): Showable[];
-function dump(filters?: DumpFilters): Showable[] {
+export function dump(filters?: DumpFilters): Showable[];
+export function dump(filters?: DumpFilters): Showable[] {
   const top = root();
   if (!filters) {
     // Print help on the console.

@@ -28,6 +28,7 @@ import "./twisted-path.ts";
 import "./vertex-pairings.ts";
 import "./warped-path.ts";
 import "./text-list-morph.ts";
+import "./text-list-morph-27.ts";
 
 // MARK: Fourier sources
 
@@ -41,4 +42,5 @@ import "./svg-sources.ts";
 import "./delayed-start-each.ts";
 import "./eight-pack.ts";
 import "./four-plus-four.ts";
+import "./scratch-27.ts";
 import "./temp-console.ts";

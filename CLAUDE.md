@@ -230,6 +230,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Set End Time (`setEndTime()`) moves the last Step keyframe of the four, and a two-keyframe Night Sky's Bottom Color, to the end of the scene.
   Show Intro (`showIntro()`) rounds the corners from 2 s to 13 s and starts every Step at 15 s.
   This file and `eight-pack.ts` are quick, rough scripts for one template each.
+- `src/scratch-27.ts`:  `philDebug.scratch27()`, for Scratch 27 in the Shorts:  a Star Circuit in a Slide, zoomed far in, zooming out in each pause between term groups.
+  The Star Circuit's Step is the master.  `philDebug.scratch27(lineWidthAtZoom1 = 0.075)` gives the Slide's 𝓐 two rows for each hold in Step (two or more keyframes in a row with the same value), at its start and end.
+  A function, not a class like `Rescheduler`:  one setting, so nothing to keep between runs.
+  Only 𝓐's times change; its values are the author's.  Missing rows are added at zoom 1.  Extra rows, and a zoom that changes while Step moves, are console warnings.
+  Fourier Line Width is rewritten each time:  `lineWidthAtZoom1` (0.075) / 𝓐 at each of 𝓐's rows.  Any chapter with one Slide and one Star Circuit.  It imports `dump()` from `delayed-start-each.ts`.
 - `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.
   `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.
   The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
