@@ -23,7 +23,7 @@ const SHOW_SYMMETRY_OF_NAMED_CIRCUITS = false;
 const SHOW_SYMMETRY_OF_MORE = false;
 
 /** Search the sample for circuits that start with the same frequencies.  See "Shared frequencies". */
-const SHOW_SHARED_FREQUENCIES = false;
+const SHOW_SHARED_FREQUENCIES = true;
 
 /**
  * A term smaller than this isn't interesting on its own.
@@ -268,7 +268,7 @@ if (SHOW_SYMMETRY_OF_MORE) {
   }
 }
 
-const DETAILED_SYMMETRY_REQUEST = new Set<number>([/*837357,*/ /* 511824 */ /*2711485*/ /* 1906682 */ /*108345*/ /*111221*/ /* 98230*/ 4043]);
+const DETAILED_SYMMETRY_REQUEST = new Set<number>([/*837357,*/ /* 511824 */ /*2711485*/ /* 1906682 */ /*108345*/ /*111221*/ /* 98230*/ /* 4043 */]);
 if (DETAILED_SYMMETRY_REQUEST.size > 0) {
   for (const { index, circuit } of (await BigSampleFile.getRecords())
     .circuits) {

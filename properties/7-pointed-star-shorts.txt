@@ -1975,3 +1975,59 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-03 19-13-28.900.wav"
   textSpan25.styleSchedule.set("default");
   multiText3.replaceableComponents!.push(textSpan25);
   scratch27.replaceableComponents!.push(multiText3);
+→ Scratch 28
+→ → Background
+  [deleted]
+→ → Tessellating Triangles
+  [added]
+  const tessellatingTriangles10 = new TessellatingTriangles({ description: "Tessellating Triangles" });
+  tessellatingTriangles10.upColorSchedule.set("rgb(0% 0% 0%)");
+  tessellatingTriangles10.downColorSchedule.set("hsl(0deg 0% 18%)");
+  scratch28.replaceableComponents!.push(tessellatingTriangles10);
+→ → Top Fourier
+  [added]
+  const topFourier8 = new StarCircuit({ description: "Top Fourier" });
+  topFourier8.circuitSchedule.set("0,1,3,2,5,3,0,6,4,1,2,6,1,5,6,3,4,2,0,5,4,0");
+  topFourier8.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":5,"height":5});
+  topFourier8.referenceRectSchedule.set({"x":6.3,"y":2.8,"width":2,"height":2});
+  topFourier8.termGroupsSchedule.set("0, 1, 2, 3, 4, 5 6, 7 8, 9, 10, 11 12, 13 14, 15 16, 17 18, 19-21, 77-1023, 52-76, 22-25, 26-31, 32-39, 40-51");
+  topFourier8.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":20}]);
+  topFourier8.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
+  topFourier8.circleColorSchedule.set("rgb(32, 64, 255)");
+  topFourier8.thinStarColorSchedule.set([{"time":30000,"value":"rgb(32, 64, 255)"},{"time":35000,"value":"rgb(128, 0, 255)"},{"time":40000,"value":"rgb(255, 0, 255)"}]);
+  topFourier8.fatStarColorSchedule.set([{"time":30000,"value":"rgb(32, 64, 255)"},{"time":35000,"value":"rgb(128, 0, 255)"}]);
+  topFourier8.fourierLineWidthSchedule.set(0.075);
+  topFourier8.referenceLineWidthSchedule.set(0);
+  topFourier8.userEditableDescription = "Top Fourier";
+  scratch28.replaceableComponents!.push(topFourier8);
+→ → Middle Fourier
+  [added]
+  const middleFourier7 = new StarCircuit({ description: "Middle Fourier" });
+  middleFourier7.circuitSchedule.set("0,1,3,2,5,3,0,6,4,1,2,6,1,5,6,3,4,2,0,5,4,0");
+  middleFourier7.fourierRectSchedule.set({"x":3.5,"y":5.5,"width":5,"height":5});
+  middleFourier7.referenceRectSchedule.set({"x":0.8,"y":8.1,"width":2,"height":2});
+  middleFourier7.termGroupsSchedule.set("0, 1, 2, 3, 4, 5 6, 7 8, 9, 10, 11 12, 13 14, 15 16, 17 18, 19-21, 77-1023, 52-76, 22-25, 26-31, 32-39, 40-51");
+  middleFourier7.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":20}]);
+  middleFourier7.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
+  middleFourier7.thinStarColorSchedule.set([{"time":30000,"value":"rgb(255, 0, 0)"},{"time":35000,"value":"#d8d800"}]);
+  middleFourier7.fatStarColorSchedule.set([{"time":30000,"value":"rgb(255, 0, 0)"},{"time":35000,"value":"#d8d800"},{"time":40000,"value":"rgb(255, 128, 0)"}]);
+  middleFourier7.fourierLineWidthSchedule.set(0.075);
+  middleFourier7.referenceLineWidthSchedule.set(0);
+  middleFourier7.userEditableDescription = "Middle Fourier";
+  scratch28.replaceableComponents!.push(middleFourier7);
+→ → Bottom Fourier
+  [added]
+  const bottomFourier8 = new StarCircuit({ description: "Bottom Fourier" });
+  bottomFourier8.circuitSchedule.set("0,1,3,2,5,3,0,6,4,1,2,6,1,5,6,3,4,2,0,5,4,0");
+  bottomFourier8.fourierRectSchedule.set({"x":0.5,"y":10.5,"width":5,"height":5});
+  bottomFourier8.referenceRectSchedule.set({"x":6.3,"y":13.3,"width":2,"height":2});
+  bottomFourier8.termGroupsSchedule.set("0, 1, 2, 3, 4, 5 6, 7 8, 9, 10, 11 12, 13 14, 15 16, 17 18, 19-21, 77-1023, 52-76, 22-25, 26-31, 32-39, 40-51");
+  bottomFourier8.stepSchedule.set([{"time":0,"value":0},{"time":90000,"value":20}]);
+  bottomFourier8.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
+  bottomFourier8.circleColorSchedule.set("#0e0");
+  bottomFourier8.thinStarColorSchedule.set([{"time":30000,"value":"#0e0"},{"time":35000,"value":"#00d8d8"},{"time":40000,"value":"rgb(0, 128, 255)"}]);
+  bottomFourier8.fatStarColorSchedule.set([{"time":30000,"value":"#0e0"},{"time":35000,"value":"#00d8d8"}]);
+  bottomFourier8.fourierLineWidthSchedule.set(0.075);
+  bottomFourier8.referenceLineWidthSchedule.set(0);
+  bottomFourier8.userEditableDescription = "Bottom Fourier";
+  scratch28.replaceableComponents!.push(bottomFourier8);
