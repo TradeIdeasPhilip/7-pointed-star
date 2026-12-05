@@ -235,6 +235,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   A function, not a class like `Rescheduler`:  one setting, so nothing to keep between runs.
   Only 𝓐's times change; its values are the author's.  Missing rows are added at zoom 1.  Extra rows, and a zoom that changes while Step moves, are console warnings.
   Fourier Line Width is rewritten each time:  `lineWidthAtZoom1` (0.075) / 𝓐 at each of 𝓐's rows.  Any chapter with one Slide and one Star Circuit.  It imports `dump()` from `delayed-start-each.ts`.
+- `src/scratch-28.ts`:  `philDebug.scratch28()`, for Scratch 28 in the Shorts:  three Star Circuits from `npm run fourier-analysis` ("Shared frequencies") that draw the same frequency at the same time.
+  The file is the master for their Circuit, Term Groups and Step, and the chapter's Min Duration (`duration`, 90 s).  Edits to those in the GUI are overwritten.
+  In each shared step, each circuit gets a head start, so all three new terms point the same way.  Less than one turn of the term:  `1/|f|` of the sweep, whose length comes from `getFrameRules()` (`r = 0.2 / |f|`).
+  Measured with `frameAt()`:  within 3°, where starting together was off by 123° on average.  Step has no easing:  the circuits must sweep at the same speed.
+  Each step is `work`, then `pause` (80% and 20%), plus the head starts.  `pauseAfterShared` replaces the analysis's two empty term groups.
 - `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.
   `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.
   The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
