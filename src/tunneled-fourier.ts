@@ -409,6 +409,8 @@ export class TunneledFourier
     } = {},
   ) {
     super(initialValues.description ?? "Tunneled Fourier");
+    // Each whole Step is a term group:  ◀ ▶ in the editor jump between them (library 0.8.8).
+    this.stepSchedule.wholeValueSteps = true;
     if (initialValues.text !== undefined)
       this.textSchedule.set(initialValues.text);
     if (initialValues.termGroups !== undefined)

@@ -468,6 +468,8 @@ export class TunneledMorph
     } = {},
   ) {
     super(initialValues.description ?? "Tunneled Morph");
+    // Each whole Step is a term group:  ◀ ▶ in the editor jump between them (library 0.8.8).
+    this.stepSchedule.wholeValueSteps = true;
     if (initialValues.before !== undefined)
       this.beforeSchedule.set(initialValues.before);
     if (initialValues.after !== undefined)

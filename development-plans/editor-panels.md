@@ -67,6 +67,7 @@ Decided 2026-11-29 that they belong to this project, not the library.
    It also covers most of item 2 above, the terms panel, for now.
 2. **Moved to the library 2026-12-01:  ← and → to the previous or next whole Step.**  Integers as events, with interpolation between, are common to many number schedules, not only Step.
    The author also wants ◀ ▶ by keyframe at the top of every schedule, beside them.  See the library's `saturday-afternoon.md`, "Next and previous".
+   **Done in library 0.8.8:**  both pairs, on every schedule.  Our Step schedules set `wholeValueSteps`, so they get the whole-value pair.
 3. **Fixed 2026-12-01:  "Make Step end at 24, not 11" did nothing while the video was playing.**  The button was in the part of the panel rebuilt whenever the report changed, so every frame while playing.
    A button replaced between mouse down and mouse up never gets a click.  Now it has its own area, rebuilt only when the fix it offers changes.
    The lesson for any panel:  never rebuild a button every frame.  Update text in place, or keep buttons apart from what changes.

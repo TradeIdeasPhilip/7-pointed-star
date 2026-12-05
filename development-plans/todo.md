@@ -1,8 +1,13 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-01.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-04.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-04
+
+- The library at `^0.8.8`.  It brought ◀ ▶ by keyframe and by whole value, and named backups in the Load dialog, both waiting here.
+  Every Step schedule sets `wholeValueSteps`, so Step gets the whole-value buttons.
 
 ## Done 2026-12-01
 
@@ -19,7 +24,7 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 1. **Quick-script ergonomics** ([type-info-for-javascript.md](type-info-for-javascript.md)).
    Prototype `philDebug.globalImport()`, and typed JSDoc for the `philDebug` commands used most, so code copies between a `.js` file and the console.
 2. **Console names that last** ([console-momentum.md](console-momentum.md), "First steps").  Prototype `_`:  plain values and component addresses that survive a reload, and the selection history with it.
-   Its transactions, where each retry replaces the last, wait on the library's named backups.
+   Its transactions, where each retry replaces the last, need named backups a script can make.  0.8.8 has them in the Load dialog only.
 3. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
    Then one string means the same thing for every circuit, and keeps working when the circuit changes.
 4. **Merge the multi-color Fourier copies.**  `colored-fourier.ts` and `tunneled-fourier.ts` each have copies of the library's sampling and drawing.
@@ -35,7 +40,5 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 ## Waiting on the library
 
-- **Next and previous buttons** on each schedule, by keyframe and, for numbers like Step, by whole value.
-  Moved there 2026-12-01:  the library's `development-plans/saturday-afternoon.md`, "Next and previous".  Then the step panel needs nothing of its own.
-- **Named backups** (the library's `load-history.md`, "First step:  name a backup"), for console transactions ([console-momentum.md](console-momentum.md)).
-- library-issues items 8, 13, 20, 40, 42 and 43.
+- Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
+- library-issues items 8, 13, 20, 42 and 43.

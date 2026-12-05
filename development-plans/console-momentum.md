@@ -61,6 +61,8 @@ Like SQL's `begin`, at the top of a snippet:  `begin("spread")`.
   So the transaction remembers the state its last try left.  If the video doesn't match it, don't restore:  say why, and print both choices (restore anyway, or start fresh here).  The trees are small, so comparing is cheap.
 - **Names, not timestamps.**  "11/29/2026" reads as 29 November in much of the world, and two saves can share a second.  Put the time in a comment.
 - **It needs named backups** in the library:  `load-history.md`, "First step:  name a backup", decided 2026-11-14 for before 1.0, about half a day.
+  **In library 0.8.8** (2026-12-04):  🏷 Name… in the Load dialog, or double-click an entry.  Only from the dialog:  no function a script can call yet (`dev/canvas-recorder.ts`, commit 9acf488).
+  Transactions need one, to save and name a snapshot, and to find it again by name.
   Named entries aren't trimmed by the newest-20 rule.  That plan already lists "a script run:  the script's description" as a label.  This would be its first user.
   The same file's "Your own names" is the author's earlier wish to rename versions and keep them.
 - **The hazard:**  a restore rebuilds every replaceable child (library-issues item 42).  A reference held from before it points at an orphan, and writing to it does nothing, silently.

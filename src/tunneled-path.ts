@@ -157,6 +157,8 @@ export class TunneledPath
     } = {},
   ) {
     super(initialValues.description ?? "Tunneled Path");
+    // Each whole Step is a term group:  ◀ ▶ in the editor jump between them (library 0.8.8).
+    this.stepSchedule.wholeValueSteps = true;
     // Read when the component is made, like the Fourier component's Source.  Anything registered later can still be typed in.
     this.sourceSchedule.choices = pathSourceNames();
     if (initialValues.source !== undefined)

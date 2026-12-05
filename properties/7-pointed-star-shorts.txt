@@ -2034,3 +2034,48 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-04 17-26-32.124.wav"
   bottomFourier8.fourierLineWidthSchedule.set(0.075);
   bottomFourier8.userEditableDescription = "Bottom Fourier";
   scratch28.replaceableComponents!.push(bottomFourier8);
+→ Scratch 29
+→ → Min Duration
+TypeScript: 5000
+Current:    90000
+→ → Background
+  [deleted]
+→ → Night Sky
+  [added]
+  const nightSky3 = new NightSky({ description: "Night Sky" });
+  scratch29.replaceableComponents!.push(nightSky3);
+→ → Slide
+  [added]
+  const slide6 = new SlideComponent({ description: "Slide" });
+  slide6.placeA.set([{"time":5000,"value":20000},{"time":5500,"value":10000},{"time":10500,"value":2500},{"time":11000,"value":2500},{"time":16000,"value":200},{"time":16500,"value":200},{"time":21500,"value":200},{"time":22000,"value":4},{"time":27000,"value":200},{"time":27500,"value":250},{"time":32500,"value":250},{"time":33000,"value":100},{"time":38000,"value":100},{"time":38500,"value":25},{"time":43500,"value":25},{"time":44000,"value":10},{"time":49000,"value":10},{"time":49500,"value":5},{"time":54500,"value":5},{"time":55000,"value":4.5},{"time":60000,"value":4.5},{"time":60500,"value":4},{"time":65500,"value":4},{"time":66000,"value":4},{"time":71000,"value":4},{"time":71500,"value":4},{"time":76500,"value":4},{"time":77000,"value":4},{"time":82000,"value":4},{"time":82500,"value":4}]);
+  slide6.transformTemplate.value = "translate(4.5px, 4.5px) scale(𝓐)";
+  const starCircuit11 = new StarCircuit({ description: "Star Circuit" });
+  starCircuit11.circuitSchedule.set("0,1,2,5,0,4,1,5,4,2,0,6,1,3,4,6,5,3,6,2,3,0");
+  starCircuit11.fourierRectSchedule.set({"x":-1,"y":-1,"width":2,"height":2});
+  starCircuit11.referenceRectSchedule.set({"x":8.5,"y":100000,"width":7,"height":7});
+  starCircuit11.termGroupsSchedule.set("1000-1023,\n750-899, \n100-299,\n5-9,\n\n950-999,900-949, 600-749, 300-599,  40-99, 1, 2, 3, 4,  10-19, 20-39, 0");
+  starCircuit11.stepSchedule.set([{"time":0,"value":0},{"time":5000,"value":1},{"time":5500,"value":1},{"time":10500,"value":2},{"time":11000,"value":2},{"time":16000,"value":3},{"time":16500,"value":3},{"time":21500,"value":4},{"time":22000,"value":4},{"time":27000,"value":5},{"time":27500,"value":5},{"time":32500,"value":6},{"time":33000,"value":6},{"time":38000,"value":7},{"time":38500,"value":7},{"time":43500,"value":8},{"time":44000,"value":8},{"time":49000,"value":9},{"time":49500,"value":9},{"time":54500,"value":10},{"time":55000,"value":10},{"time":60000,"value":11},{"time":60500,"value":11},{"time":65500,"value":12},{"time":66000,"value":12},{"time":71000,"value":13},{"time":71500,"value":13},{"time":76500,"value":14},{"time":77000,"value":14},{"time":82000,"value":15},{"time":82500,"value":15},{"time":87500,"value":16}]);
+  starCircuit11.fourierLineWidthSchedule.set([{"time":5000,"value":0.00000375},{"time":5500,"value":0.0000075},{"time":10500,"value":0.0000075},{"time":11000,"value":0.000015},{"time":16000,"value":0.000015},{"time":16500,"value":0.00003},{"time":21500,"value":0.00003},{"time":22000,"value":0.01875},{"time":27000,"value":0.000075},{"time":27500,"value":0.0003},{"time":32500,"value":0.0003},{"time":33000,"value":0.00075},{"time":38000,"value":0.00075},{"time":38500,"value":0.003},{"time":43500,"value":0.003},{"time":44000,"value":0.0075},{"time":49000,"value":0.0075},{"time":49500,"value":0.015},{"time":54500,"value":0.015},{"time":55000,"value":0.0166666666667},{"time":60000,"value":0.0166666666667},{"time":60500,"value":0.01875},{"time":65500,"value":0.01875},{"time":66000,"value":0.01875},{"time":71000,"value":0.01875},{"time":71500,"value":0.01875},{"time":76500,"value":0.01875},{"time":77000,"value":0.01875},{"time":82000,"value":0.01875},{"time":82500,"value":0.01875}]);
+  starCircuit11.referenceLineWidthSchedule.set(0);
+  slide6.replaceableComponents!.push(starCircuit11);
+  scratch29.replaceableComponents!.push(slide6);
+→ → Text List Morph 27
+  [added]
+  const textListMorph272 = new TextListMorph27({ description: "Text List Morph 27" });
+  textListMorph272.positionSchedule.set({"x":5.5,"y":10.9});
+  scratch29.replaceableComponents!.push(textListMorph272);
+→ → Multi Text
+  [added]
+  const multiText4 = new MultiTextComponent({ description: "Multi Text" });
+  multiText4.positionSchedule.set({"x":3,"y":10.849348958});
+  multiText4.widthSchedule.set(6);
+  const default5 = new TextFormatComponent({ description: "default" });
+  default5.colorSchedule.set("#0e0");
+  default5.nameScalar.value = "default";
+  default5.userEditableDescription = "default";
+  multiText4.replaceableComponents!.push(default5);
+  const textSpan26 = new TextSpanComponent({ description: "Text Span" });
+  textSpan26.contentSchedule.set("Terms:");
+  textSpan26.styleSchedule.set("default");
+  multiText4.replaceableComponents!.push(textSpan26);
+  scratch29.replaceableComponents!.push(multiText4);

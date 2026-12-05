@@ -178,3 +178,5 @@ These are the sorts of features that the library can build up as we need them.
 
 (2026-12-01) The library's "Next and previous" (`saturday-afternoon.md` in canvas-recorder-lib) needs the same function, to jump the playhead to a whole Step.
 So `getStartTime(n)` belongs in the library with it, for any number schedule.
+(2026-12-04) Library 0.8.8 has it, as plain functions, not a method:  `wholeValueTimes(star1.stepSchedule.schedule)` lists, for each whole value, when it arrives (`from`) and leaves (`to`).
+`nextWholeValueTime()` and `nextKeyframeTime()` step from a time.  All three are in `canvas-recorder-lib/src/schedule-helper`, so not on the console yet.

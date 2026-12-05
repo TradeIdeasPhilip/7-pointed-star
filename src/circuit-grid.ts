@@ -110,6 +110,8 @@ export class CircuitGrid implements Showable {
     } = {},
   ) {
     this.description = initialValues.description ?? "Circuit Grid";
+    // Each whole Step is a term group:  ◀ ▶ in the editor jump between them (library 0.8.8).
+    this.stepSchedule.wholeValueSteps = true;
     if (initialValues.lattice !== undefined)
       this.latticeSchedule.set(initialValues.lattice);
     if (initialValues.step !== undefined)

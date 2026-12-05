@@ -150,6 +150,8 @@ export class StarCircuit
     } = {},
   ) {
     super(initialValues.description ?? "Star Circuit");
+    // Each whole Step is a term group:  ◀ ▶ in the editor jump between them (library 0.8.8).
+    this.stepSchedule.wholeValueSteps = true;
     this.circuitSchedule.choices = [...NAMED_CIRCUITS_7.keys()];
     if (initialValues.circuit !== undefined)
       this.circuitSchedule.set(initialValues.circuit);

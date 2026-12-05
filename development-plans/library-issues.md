@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.7 now (installed 2026-12-02).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.8 now (installed 2026-12-04).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -38,6 +38,16 @@ Fixed in 0.8.7, and removed (the author will check both in the next video with a
   A caption held on screen past the start of the saved range was clamped to 0:00.  Now the range only uses the words that start inside it.
 * 41, hyphenated words split in the subtitles ("AI -generated").  A word that starts with a hyphen now joins the one before it.
 Also in 0.8.7:  the Slide has Clip and Clip Rect, a rectangular window, for zooming into part of a Star Circuit without taking over the screen.
+Fixed in 0.8.8, and removed:  40, speech hidden inside a kept word, like "Again" heard as "again you kin".
+A word is now flagged when the letter model heard more words in its time, and at least 3 more letters.  Not checked here yet.
+Also in 0.8.8, things this project asked for (the author will try them in the next videos):
+* ◀ ▶ on every schedule, by keyframe, and by whole value on a number schedule that sets `wholeValueSteps`.
+  All six of our Step schedules set it now (Star Circuit, Circuit Grid, Puzzle Pieces, and the three Tunneled ones), as the library's Fourier does.
+  For scripts:  `nextKeyframeTime()`, `nextWholeValueTime()` and `wholeValueTimes()`, from `canvas-recorder-lib/src/schedule-helper`.
+* Named backups in the Load dialog (🏷 Name…, or double-click).  A named one is never thrown away.
+  Console transactions still need a way for a script to make and find one:  `console-momentum.md`.
+* Glitch-free paths:  one warning for the worst path so far, not a stream, from zooming in on a Fourier (Scratch 27).  `philDebug.glitchWarnings`:  "new high", "all" or "off".
+* A Path component, with many colors along the path (`strokeColors()`).  Not used here yet.
 
 What's next for our panels:  the top of `editor-panels.md`.
 The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the same thing.
@@ -92,11 +102,7 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
 YouTube and QuickTime ignore the subtitle track inside the MP4.  0.8.5 added the Save dialog's Save .vtt…, the same subtitles as a file of their own.
-40 is still open in 0.8.7.  39 and 41 are fixed (above).
-40. **Speech hidden inside a kept word.**  Whisper's "Again" lasts 760 ms, and the letter model heard "again you kin" there.
-   It looks like a false start, "Again, you can—", that Whisper merged with the repeat after it.  The cut keeps the false start and drops the repeat.
-   So the video probably says words the subtitles don't (not yet checked by ear).  No flag, because the confidence was 0.857.
-   Maybe flag a word when `heard` has more words than `text`.
+39, 40 and 41 are fixed (above).  None open.
 ## Build
 
 11. **A warning in every production build:**  `"use restrict"` in `node_modules/bit-twiddle`, a MODULE_LEVEL_DIRECTIVE warning.
