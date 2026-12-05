@@ -55,6 +55,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -586,6 +591,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -687,6 +697,11 @@
                   "width": 3,
                   "height": 3
                 }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
               },
               {
                 "description": "Reference Rect",
@@ -792,6 +807,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -893,6 +913,11 @@
                   "width": 3,
                   "height": 3
                 }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
               },
               {
                 "description": "Reference Rect",
@@ -998,6 +1023,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -1099,6 +1129,11 @@
                   "width": 3,
                   "height": 3
                 }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
               },
               {
                 "description": "Reference Rect",
@@ -1204,6 +1239,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -1305,6 +1345,11 @@
                   "width": 3,
                   "height": 3
                 }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
               },
               {
                 "description": "Reference Rect",

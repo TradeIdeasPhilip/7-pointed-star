@@ -97,6 +97,13 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    An exponential easing fixes both exactly.  With `k = ln(end / start)` on each schedule, the zoom is `a · (b/a)^t`, the width is `w · (a/b)^t`, and their product never changes.
    Good enough for now.  When the easing exists, `scratch27()` can put it on every keyframe it writes or moves.
    The author gave it a small bump in the library's priorities:  these daily Shorts are mostly for testing the library.
+   2026-12-05:  Star Circuit has its own Zoom now, and the line width doesn't change with it, so the 12% goes away there.
+   The zoom still runs twice as fast at the end of each factor of 2 as at the start, so the easing is still wanted.
+   For now the author uses ease-out on the zoom, to limit the effect.
+   Use cases, test cases and examples for the exponential easing:  Scratch 27 and Scratch 25 in the Shorts (portrait).
+   A design question they raise:  the author had assumed an easing always goes from 0 to 1, with one parameter for the shape of the curve.
+   For a zoom, the easing could read the keyframes' two values instead, and need no parameter:  `a · (b/a)^t` is fixed by `a` and `b`.
+   Maybe not always the right model, but maybe a common one.
 
 ## Transcripts
 

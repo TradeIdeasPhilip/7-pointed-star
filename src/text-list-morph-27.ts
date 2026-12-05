@@ -17,7 +17,7 @@ import {
 } from "canvas-recorder-lib/src/morph-animation";
 import { lerp, makeBoundedLinear } from "phil-lib/misc";
 
-// This was unceremoniously cloned from text-list-morph-27.
+// This was unceremoniously cloned from text-list-morph.
 // At some point it needs to become a configurable component.
 // I'm not sure what I want, yet, so this is just another prototype.
 
@@ -69,7 +69,6 @@ const shapes = termCounts.map((termCount) => {
  * Each of these will morph from one shape to the next.
  * "progress" means a value from 0 to 1, as it always does.
  *
- * There is an implicit empty shape that gets converted into the first shape.
  * `actions[n](1)` will create `shapes[n+1]`.
  * `actions[n](0)` will create `shapes[n]`.
  * `actions[n](0.5)` will create something between `shapes[n]` and `shapes[n+1]`.

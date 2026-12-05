@@ -66,6 +66,12 @@ export class StarCircuit
     width: 7,
     height: 7,
   });
+  /**
+   * Scales the Fourier animation about the star's center, which stays where Fourier Rect puts it.  2 is twice as big.
+   * Only the Fourier, not the reference image.  The line width doesn't change:  zoom in without touching Fourier Line Width.
+   * Nothing clips it, so a big zoom spills out of Fourier Rect.
+   */
+  readonly zoomSchedule = new NumberScheduleInfo("Zoom", 1);
   /** The reference image fits inside this, centered, keeping its shape. */
   readonly referenceRectSchedule = new RectangleScheduleInfo("Reference Rect", {
     x: 8.5,
@@ -136,6 +142,7 @@ export class StarCircuit
       description?: string;
       circuit?: string | readonly TimedKeyframe<string>[];
       fourierRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
+      zoom?: number | readonly TimedKeyframe<number>[];
       referenceRect?: ReadOnlyRect | readonly TimedKeyframe<ReadOnlyRect>[];
       termGroups?: string | readonly TimedKeyframe<string>[];
       step?: number | readonly TimedKeyframe<number>[];
@@ -157,6 +164,8 @@ export class StarCircuit
       this.circuitSchedule.set(initialValues.circuit);
     if (initialValues.fourierRect !== undefined)
       this.fourierRectSchedule.set(initialValues.fourierRect);
+    if (initialValues.zoom !== undefined)
+      this.zoomSchedule.set(initialValues.zoom);
     if (initialValues.referenceRect !== undefined)
       this.referenceRectSchedule.set(initialValues.referenceRect);
     if (initialValues.termGroups !== undefined)
@@ -179,6 +188,7 @@ export class StarCircuit
     this.schedules.push(
       this.circuitSchedule,
       this.fourierRectSchedule,
+      this.zoomSchedule,
       this.referenceRectSchedule,
       this.termGroupsSchedule,
       this.stepSchedule,
@@ -296,6 +306,12 @@ export class StarCircuit
         this.fourierRectSchedule.at(timeInMs),
         "meet",
       );
+      const zoom = this.zoomSchedule.at(timeInMs);
+      if (zoom != 1) {
+        // Scale first, about the star's center, the origin of its own coordinates.  Then fit.
+        // Folded into the one matrix, so each piece of the path is still transformed once.
+        fit.scaleSelf(zoom);
+      }
       drawColoredFrame(
         context,
         frame,

@@ -14464,7 +14464,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 90000
+            "value": 71500
           }
         ],
         "components": [
@@ -14472,39 +14472,115 @@
             "registryKey": "Night Sky"
           },
           {
-            "registryKey": "Slide",
+            "registryKey": "Star Circuit",
             "schedules": [
               {
-                "description": "𝓐",
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,4,1,5,4,2,0,6,1,3,4,6,5,3,6,2,3,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 1.5,
+                  "width": 8,
+                  "height": 8
+                }
+              },
+              {
+                "description": "Zoom",
                 "type": "number",
                 "keyframes": [
                   {
-                    "time": 5000,
-                    "value": 20000
-                  },
-                  {
                     "time": 5500,
-                    "value": 10000
+                    "value": 7000,
+                    "easeAfter": "easeOut"
                   },
                   {
-                    "time": 10500,
-                    "value": 2500
+                    "time": 8000,
+                    "value": 500
                   },
                   {
                     "time": 11000,
-                    "value": 2500
+                    "value": 500,
+                    "easeAfter": "easeOut"
                   },
                   {
-                    "time": 16000,
-                    "value": 200
+                    "time": 13500,
+                    "value": 30
                   },
                   {
                     "time": 16500,
-                    "value": 200
+                    "value": 30,
+                    "easeAfter": "easeOut"
+                  },
+                  {
+                    "time": 23000,
+                    "value": 2
+                  },
+                  {
+                    "time": 26500,
+                    "value": 2,
+                    "easeAfter": "easeOut"
+                  },
+                  {
+                    "time": 30000,
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 8.5,
+                  "y": 100000,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "1000-1023,\n750-899, \n100-299,\n5-9, \n\n900-999  300-749  40-99, \n\n1, 2, 3, 4,  10-19, 20-39, 0\n\n"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  },
+                  {
+                    "time": 5500,
+                    "value": 1
+                  },
+                  {
+                    "time": 10500,
+                    "value": 2
+                  },
+                  {
+                    "time": 11000,
+                    "value": 2
+                  },
+                  {
+                    "time": 16000,
+                    "value": 3
+                  },
+                  {
+                    "time": 16500,
+                    "value": 3
                   },
                   {
                     "time": 21500,
-                    "value": 200
+                    "value": 4
                   },
                   {
                     "time": 22000,
@@ -14512,415 +14588,102 @@
                   },
                   {
                     "time": 27000,
-                    "value": 200
+                    "value": 5
                   },
                   {
                     "time": 27500,
-                    "value": 250
+                    "value": 5
                   },
                   {
                     "time": 32500,
-                    "value": 250
+                    "value": 6
                   },
                   {
                     "time": 33000,
-                    "value": 100
+                    "value": 6
                   },
                   {
                     "time": 38000,
-                    "value": 100
+                    "value": 7
                   },
                   {
                     "time": 38500,
-                    "value": 25
+                    "value": 7
                   },
                   {
                     "time": 43500,
-                    "value": 25
+                    "value": 8
                   },
                   {
                     "time": 44000,
-                    "value": 10
+                    "value": 8
                   },
                   {
                     "time": 49000,
-                    "value": 10
+                    "value": 9
                   },
                   {
                     "time": 49500,
-                    "value": 5
+                    "value": 9
                   },
                   {
                     "time": 54500,
-                    "value": 5
+                    "value": 10
                   },
                   {
                     "time": 55000,
-                    "value": 4.5
+                    "value": 10
                   },
                   {
                     "time": 60000,
-                    "value": 4.5
+                    "value": 11
                   },
                   {
                     "time": 60500,
-                    "value": 4
+                    "value": 11
                   },
                   {
                     "time": 65500,
-                    "value": 4
+                    "value": 12
                   },
                   {
                     "time": 66000,
-                    "value": 4
+                    "value": 12
                   },
                   {
                     "time": 71000,
-                    "value": 4
+                    "value": 13
                   },
                   {
                     "time": 71500,
-                    "value": 4
-                  },
-                  {
-                    "time": 76500,
-                    "value": 4
-                  },
-                  {
-                    "time": 77000,
-                    "value": 4
-                  },
-                  {
-                    "time": 82000,
-                    "value": 4
-                  },
-                  {
-                    "time": 82500,
-                    "value": 4
+                    "value": 13
                   }
                 ]
-              }
-            ],
-            "scalars": [
+              },
               {
-                "description": "Transform Template",
-                "type": "string",
-                "value": "translate(4.5px, 4.5px) scale(𝓐)"
-              }
-            ],
-            "components": [
+                "description": "Circle Color",
+                "type": "color",
+                "value": "#d8d800"
+              },
               {
-                "registryKey": "Star Circuit",
-                "schedules": [
-                  {
-                    "description": "Circuit",
-                    "type": "string",
-                    "value": "0,1,2,5,0,4,1,5,4,2,0,6,1,3,4,6,5,3,6,2,3,0"
-                  },
-                  {
-                    "description": "Fourier Rect",
-                    "type": "rectangle",
-                    "value": {
-                      "x": -1,
-                      "y": -1,
-                      "width": 2,
-                      "height": 2
-                    }
-                  },
-                  {
-                    "description": "Reference Rect",
-                    "type": "rectangle",
-                    "value": {
-                      "x": 8.5,
-                      "y": 100000,
-                      "width": 7,
-                      "height": 7
-                    }
-                  },
-                  {
-                    "description": "Term Groups",
-                    "type": "string",
-                    "value": "1000-1023,\n750-899, \n100-299,\n5-9,\n\n950-999,900-949, 600-749, 300-599,  40-99, 1, 2, 3, 4,  10-19, 20-39, 0"
-                  },
-                  {
-                    "description": "Step",
-                    "type": "number",
-                    "keyframes": [
-                      {
-                        "time": 0,
-                        "value": 0
-                      },
-                      {
-                        "time": 5000,
-                        "value": 1
-                      },
-                      {
-                        "time": 5500,
-                        "value": 1
-                      },
-                      {
-                        "time": 10500,
-                        "value": 2
-                      },
-                      {
-                        "time": 11000,
-                        "value": 2
-                      },
-                      {
-                        "time": 16000,
-                        "value": 3
-                      },
-                      {
-                        "time": 16500,
-                        "value": 3
-                      },
-                      {
-                        "time": 21500,
-                        "value": 4
-                      },
-                      {
-                        "time": 22000,
-                        "value": 4
-                      },
-                      {
-                        "time": 27000,
-                        "value": 5
-                      },
-                      {
-                        "time": 27500,
-                        "value": 5
-                      },
-                      {
-                        "time": 32500,
-                        "value": 6
-                      },
-                      {
-                        "time": 33000,
-                        "value": 6
-                      },
-                      {
-                        "time": 38000,
-                        "value": 7
-                      },
-                      {
-                        "time": 38500,
-                        "value": 7
-                      },
-                      {
-                        "time": 43500,
-                        "value": 8
-                      },
-                      {
-                        "time": 44000,
-                        "value": 8
-                      },
-                      {
-                        "time": 49000,
-                        "value": 9
-                      },
-                      {
-                        "time": 49500,
-                        "value": 9
-                      },
-                      {
-                        "time": 54500,
-                        "value": 10
-                      },
-                      {
-                        "time": 55000,
-                        "value": 10
-                      },
-                      {
-                        "time": 60000,
-                        "value": 11
-                      },
-                      {
-                        "time": 60500,
-                        "value": 11
-                      },
-                      {
-                        "time": 65500,
-                        "value": 12
-                      },
-                      {
-                        "time": 66000,
-                        "value": 12
-                      },
-                      {
-                        "time": 71000,
-                        "value": 13
-                      },
-                      {
-                        "time": 71500,
-                        "value": 13
-                      },
-                      {
-                        "time": 76500,
-                        "value": 14
-                      },
-                      {
-                        "time": 77000,
-                        "value": 14
-                      },
-                      {
-                        "time": 82000,
-                        "value": 15
-                      },
-                      {
-                        "time": 82500,
-                        "value": 15
-                      },
-                      {
-                        "time": 87500,
-                        "value": 16
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Fourier Line Width",
-                    "type": "number",
-                    "keyframes": [
-                      {
-                        "time": 5000,
-                        "value": 0.00000375
-                      },
-                      {
-                        "time": 5500,
-                        "value": 0.0000075
-                      },
-                      {
-                        "time": 10500,
-                        "value": 0.0000075
-                      },
-                      {
-                        "time": 11000,
-                        "value": 0.000015
-                      },
-                      {
-                        "time": 16000,
-                        "value": 0.000015
-                      },
-                      {
-                        "time": 16500,
-                        "value": 0.00003
-                      },
-                      {
-                        "time": 21500,
-                        "value": 0.00003
-                      },
-                      {
-                        "time": 22000,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 27000,
-                        "value": 0.000075
-                      },
-                      {
-                        "time": 27500,
-                        "value": 0.0003
-                      },
-                      {
-                        "time": 32500,
-                        "value": 0.0003
-                      },
-                      {
-                        "time": 33000,
-                        "value": 0.00075
-                      },
-                      {
-                        "time": 38000,
-                        "value": 0.00075
-                      },
-                      {
-                        "time": 38500,
-                        "value": 0.003
-                      },
-                      {
-                        "time": 43500,
-                        "value": 0.003
-                      },
-                      {
-                        "time": 44000,
-                        "value": 0.0075
-                      },
-                      {
-                        "time": 49000,
-                        "value": 0.0075
-                      },
-                      {
-                        "time": 49500,
-                        "value": 0.015
-                      },
-                      {
-                        "time": 54500,
-                        "value": 0.015
-                      },
-                      {
-                        "time": 55000,
-                        "value": 0.0166666666667
-                      },
-                      {
-                        "time": 60000,
-                        "value": 0.0166666666667
-                      },
-                      {
-                        "time": 60500,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 65500,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 66000,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 71000,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 71500,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 76500,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 77000,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 82000,
-                        "value": 0.01875
-                      },
-                      {
-                        "time": 82500,
-                        "value": 0.01875
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Reference Line Width",
-                    "type": "number",
-                    "value": 0
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "registryKey": "Text List Morph 27",
-            "schedules": [
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(255, 0, 255)"
+              },
               {
-                "description": "Position",
-                "type": "point",
-                "value": {
-                  "x": 5.5,
-                  "y": 10.9
-                }
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.075
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
               }
             ]
           },
@@ -14932,7 +14695,7 @@
                 "type": "point",
                 "value": {
                   "x": 3,
-                  "y": 10.849348958
+                  "y": 11.349348958
                 }
               },
               {
@@ -14948,7 +14711,7 @@
                   {
                     "description": "Color",
                     "type": "color",
-                    "value": "#0e0"
+                    "value": "rgb(0% 100% 100%)"
                   }
                 ],
                 "scalars": [
@@ -14976,6 +14739,69 @@
                 ]
               }
             ]
+          },
+          {
+            "registryKey": "Text List Morph 29",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 5.5,
+                  "y": 11.4
+                }
+              }
+            ]
+          }
+        ],
+        "soundClips": [
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 0,
+            "startMsIntoClip": 425.397032,
+            "lengthMs": 8607.4
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 9587.211073,
+            "startMsIntoClip": 9032.797032,
+            "lengthMs": 3895.8
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 15440.8,
+            "startMsIntoClip": 15866.197032,
+            "lengthMs": 9628.9
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 25116.189775,
+            "startMsIntoClip": 26284.597032,
+            "lengthMs": 15609
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 40838.787453,
+            "startMsIntoClip": 42998.897032,
+            "lengthMs": 7774.913
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 48849.449273,
+            "startMsIntoClip": 58161.671032,
+            "lengthMs": 9915.526
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav",
+            "startMsIntoScene": 68404.4,
+            "startMsIntoClip": 68829.797032,
+            "lengthMs": 1979.4
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-05 10-31-28.069.wav",
+            "startMsIntoScene": 59982.26596,
+            "startMsIntoClip": 422.589116,
+            "lengthMs": 6762.2
           }
         ]
       }

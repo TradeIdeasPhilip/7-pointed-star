@@ -2037,40 +2037,38 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-04 17-26-32.124.wav"
 → Scratch 29
 → → Min Duration
 TypeScript: 5000
-Current:    90000
+Current:    71500
+→ → Sound Clips
+TypeScript: undefined
+Current:    [{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":0,"startMsIntoClip":425.397032,"lengthMs":8607.4},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":9587.211073,"startMsIntoClip":9032.797032,"lengthMs":3895.8},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":15440.8,"startMsIntoClip":15866.197032,"lengthMs":9628.9},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":25116.189775,"startMsIntoClip":26284.597032,"lengthMs":15609},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":40838.787453,"startMsIntoClip":42998.897032,"lengthMs":7774.913},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":48849.449273,"startMsIntoClip":58161.671032,"lengthMs":9915.526},{"source":"local:7-pointed-star-shorts 2026-12-05 10-19-18.114.wav","startMsIntoScene":68404.4,"startMsIntoClip":68829.797032,"lengthMs":1979.4},{"source":"local:7-pointed-star-shorts 2026-12-05 10-31-28.069.wav","startMsIntoScene":59982.26596,"startMsIntoClip":422.589116,"lengthMs":6762.2}]
 → → Background
   [deleted]
 → → Night Sky
   [added]
   const nightSky3 = new NightSky({ description: "Night Sky" });
   scratch29.replaceableComponents!.push(nightSky3);
-→ → Slide
+→ → Star Circuit
   [added]
-  const slide6 = new SlideComponent({ description: "Slide" });
-  slide6.placeA.set([{"time":5000,"value":20000},{"time":5500,"value":10000},{"time":10500,"value":2500},{"time":11000,"value":2500},{"time":16000,"value":200},{"time":16500,"value":200},{"time":21500,"value":200},{"time":22000,"value":4},{"time":27000,"value":200},{"time":27500,"value":250},{"time":32500,"value":250},{"time":33000,"value":100},{"time":38000,"value":100},{"time":38500,"value":25},{"time":43500,"value":25},{"time":44000,"value":10},{"time":49000,"value":10},{"time":49500,"value":5},{"time":54500,"value":5},{"time":55000,"value":4.5},{"time":60000,"value":4.5},{"time":60500,"value":4},{"time":65500,"value":4},{"time":66000,"value":4},{"time":71000,"value":4},{"time":71500,"value":4},{"time":76500,"value":4},{"time":77000,"value":4},{"time":82000,"value":4},{"time":82500,"value":4}]);
-  slide6.transformTemplate.value = "translate(4.5px, 4.5px) scale(𝓐)";
   const starCircuit11 = new StarCircuit({ description: "Star Circuit" });
   starCircuit11.circuitSchedule.set("0,1,2,5,0,4,1,5,4,2,0,6,1,3,4,6,5,3,6,2,3,0");
-  starCircuit11.fourierRectSchedule.set({"x":-1,"y":-1,"width":2,"height":2});
+  starCircuit11.fourierRectSchedule.set({"x":0.5,"y":1.5,"width":8,"height":8});
+  starCircuit11.zoomSchedule.set([{"time":5500,"value":7000,"easeAfter":"easeOut"},{"time":8000,"value":500},{"time":11000,"value":500,"easeAfter":"easeOut"},{"time":13500,"value":30},{"time":16500,"value":30,"easeAfter":"easeOut"},{"time":23000,"value":2},{"time":26500,"value":2,"easeAfter":"easeOut"},{"time":30000,"value":1}]);
   starCircuit11.referenceRectSchedule.set({"x":8.5,"y":100000,"width":7,"height":7});
-  starCircuit11.termGroupsSchedule.set("1000-1023,\n750-899, \n100-299,\n5-9,\n\n950-999,900-949, 600-749, 300-599,  40-99, 1, 2, 3, 4,  10-19, 20-39, 0");
-  starCircuit11.stepSchedule.set([{"time":0,"value":0},{"time":5000,"value":1},{"time":5500,"value":1},{"time":10500,"value":2},{"time":11000,"value":2},{"time":16000,"value":3},{"time":16500,"value":3},{"time":21500,"value":4},{"time":22000,"value":4},{"time":27000,"value":5},{"time":27500,"value":5},{"time":32500,"value":6},{"time":33000,"value":6},{"time":38000,"value":7},{"time":38500,"value":7},{"time":43500,"value":8},{"time":44000,"value":8},{"time":49000,"value":9},{"time":49500,"value":9},{"time":54500,"value":10},{"time":55000,"value":10},{"time":60000,"value":11},{"time":60500,"value":11},{"time":65500,"value":12},{"time":66000,"value":12},{"time":71000,"value":13},{"time":71500,"value":13},{"time":76500,"value":14},{"time":77000,"value":14},{"time":82000,"value":15},{"time":82500,"value":15},{"time":87500,"value":16}]);
-  starCircuit11.fourierLineWidthSchedule.set([{"time":5000,"value":0.00000375},{"time":5500,"value":0.0000075},{"time":10500,"value":0.0000075},{"time":11000,"value":0.000015},{"time":16000,"value":0.000015},{"time":16500,"value":0.00003},{"time":21500,"value":0.00003},{"time":22000,"value":0.01875},{"time":27000,"value":0.000075},{"time":27500,"value":0.0003},{"time":32500,"value":0.0003},{"time":33000,"value":0.00075},{"time":38000,"value":0.00075},{"time":38500,"value":0.003},{"time":43500,"value":0.003},{"time":44000,"value":0.0075},{"time":49000,"value":0.0075},{"time":49500,"value":0.015},{"time":54500,"value":0.015},{"time":55000,"value":0.0166666666667},{"time":60000,"value":0.0166666666667},{"time":60500,"value":0.01875},{"time":65500,"value":0.01875},{"time":66000,"value":0.01875},{"time":71000,"value":0.01875},{"time":71500,"value":0.01875},{"time":76500,"value":0.01875},{"time":77000,"value":0.01875},{"time":82000,"value":0.01875},{"time":82500,"value":0.01875}]);
+  starCircuit11.termGroupsSchedule.set("1000-1023,\n750-899, \n100-299,\n5-9, \n\n900-999  300-749  40-99, \n\n1, 2, 3, 4,  10-19, 20-39, 0\n\n");
+  starCircuit11.stepSchedule.set([{"time":0,"value":0},{"time":5000,"value":1},{"time":5500,"value":1},{"time":10500,"value":2},{"time":11000,"value":2},{"time":16000,"value":3},{"time":16500,"value":3},{"time":21500,"value":4},{"time":22000,"value":4},{"time":27000,"value":5},{"time":27500,"value":5},{"time":32500,"value":6},{"time":33000,"value":6},{"time":38000,"value":7},{"time":38500,"value":7},{"time":43500,"value":8},{"time":44000,"value":8},{"time":49000,"value":9},{"time":49500,"value":9},{"time":54500,"value":10},{"time":55000,"value":10},{"time":60000,"value":11},{"time":60500,"value":11},{"time":65500,"value":12},{"time":66000,"value":12},{"time":71000,"value":13},{"time":71500,"value":13}]);
+  starCircuit11.circleColorSchedule.set("#d8d800");
+  starCircuit11.thinStarColorSchedule.set("rgb(255, 0, 255)");
+  starCircuit11.fatStarColorSchedule.set("#0e0");
+  starCircuit11.fourierLineWidthSchedule.set(0.075);
   starCircuit11.referenceLineWidthSchedule.set(0);
-  slide6.replaceableComponents!.push(starCircuit11);
-  scratch29.replaceableComponents!.push(slide6);
-→ → Text List Morph 27
-  [added]
-  const textListMorph272 = new TextListMorph27({ description: "Text List Morph 27" });
-  textListMorph272.positionSchedule.set({"x":5.5,"y":10.9});
-  scratch29.replaceableComponents!.push(textListMorph272);
+  scratch29.replaceableComponents!.push(starCircuit11);
 → → Multi Text
   [added]
   const multiText4 = new MultiTextComponent({ description: "Multi Text" });
-  multiText4.positionSchedule.set({"x":3,"y":10.849348958});
+  multiText4.positionSchedule.set({"x":3,"y":11.349348958});
   multiText4.widthSchedule.set(6);
   const default5 = new TextFormatComponent({ description: "default" });
-  default5.colorSchedule.set("#0e0");
+  default5.colorSchedule.set("rgb(0% 100% 100%)");
   default5.nameScalar.value = "default";
   default5.userEditableDescription = "default";
   multiText4.replaceableComponents!.push(default5);
@@ -2079,3 +2077,8 @@ Current:    90000
   textSpan26.styleSchedule.set("default");
   multiText4.replaceableComponents!.push(textSpan26);
   scratch29.replaceableComponents!.push(multiText4);
+→ → Text List Morph 9
+  [added]
+  const textListMorph9 = new TextListMorph29({ description: "Text List Morph 9" });
+  textListMorph9.positionSchedule.set({"x":5.5,"y":11.4});
+  scratch29.replaceableComponents!.push(textListMorph9);
