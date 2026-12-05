@@ -242,6 +242,10 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In each shared step, each circuit gets a head start, so all three new terms point the same way.  Less than one turn of the term:  `1/|f|` of the sweep, whose length comes from `getFrameRules()` (`r = 0.2 / |f|`).
   Measured with `frameAt()`:  within 3°, where starting together was off by 123° on average.  Step has no easing:  the circuits must sweep at the same speed.
   Each step is `work`, then `pause` (80% and 20%), plus the head starts.  `pauseAfterShared` replaces the analysis's two empty term groups.
+- `src/scratch-30.ts`:  `philDebug.scratch30()`, for Scratch 30 in the Shorts:  two Star Circuits whose new terms turn together when their frequencies differ.  It writes only Step.
+  In a step where each adds one term, turning the same way, the one farther from 0 takes the whole step, and the other runs faster, starting later and ending sooner, in phase.
+  A step turns its term `|f| + 0.4` times (the sweep's margins), so 2 against 3 runs 2.4 / 3.4 of the step, not 2/3.  Within 1° in the real animation.
+  The same frequency works as in Scratch 28.  Any other step starts and ends together.  One `console.table()`, a row for each step where both add one term.  Skip is blank, or why that step keeps the normal timing:  "😀" (step 0, only a circle, where it was a bit distracting), "0" (a frequency or amplitude of 0) or "+/-" (opposite directions).
 - `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.
   `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.
   The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
