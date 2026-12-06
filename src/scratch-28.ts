@@ -39,21 +39,6 @@ import { dump } from "./delayed-start-each";
 import { parseCircuit7 } from "./euler-circuits";
 import { StarCircuit } from "./star-circuit";
 
-/*
-3 circuits, Same start:
-  Group 2:  score 58%, 33 shared steps, Step 0 to 39.
-    Shared frequencies:  4, 2, -1, -8, 5, 7, -6, 8, -4, 3, -7, 1, -9, -3, 6, -5, 9, -11, 10, -10, 11, -2, -13, 12, -14, 15, 14, -15, 13, -12, 25, -24, -16
-    #469924 forward, 87% in sync
-      Circuit:  0 1 2 0 3 6 5 0 6 1 4 6 2 5 3 4 2 3 1 5 4 0
-      Term Groups:  2, 6, 0, 5, 11, 10, 21, 4, 3, 1, 20, 15, 14, 9, 7, 8, 18, 16, 17, 12, 13, 19, 25, 24, 29, 30, 28, 23, 22, 26, 27, 32, 31, , , 33-39, 40-99, 100-299, 300-1023
-    #4128017 forward, 86% in sync
-      Circuit:  0 1 3 2 4 1 6 0 2 1 5 2 6 3 5 4 6 5 0 3 4 0
-      Term Groups:  0, 1, 2, 8, 4, 6, 9, 10, 15, 17, 3, 7, 16, 21, 5, 11, 22, 12, 13, 18, 14, 19, 20, 27, 25, 23, 26, 24, 29, 31, 30, 32, 28, , , 33-39, 40-99, 100-299, 300-1023
-    #797317 forward, 86% in sync
-      Circuit:  0 1 2 0 4 3 5 4 6 3 0 5 6 1 3 2 4 1 5 2 6 0
-      Term Groups:  1, 0, 8, 6, 4, 9, 2, 14, 13, 15, 11, 12, 7, 5, 26, 18, 3, 19, 16, 17, 23, 10, 20, 21, 22, 25, 24, 31, 28, 29, 30, 27, 32, , , 33-39, 40-99, 100-299, 300-1023
-*/
-
 // MARK: Settings
 
 /** The whole chapter, in ms. */
@@ -70,34 +55,6 @@ const pause = 0.2;
 const pauseAfterShared = 2;
 
 type Instructions = { notes?: string; circuit: string; termGroups: string };
-
-/**
- * This came from /scripts/fourier-analysis.ts.
- * This time I copied the data by hand.
- * If we decide to do this again, we can change fourier-analysis.ts. to output json.
- *
- * The empty term groups are gone:  {@link pauseAfterShared} does their job.
- */
-const circuits: readonly Instructions[] = [
-  {
-    notes: "#469924 forward",
-    circuit: "0 1 2 0 3 6 5 0 6 1 4 6 2 5 3 4 2 3 1 5 4 0",
-    termGroups:
-      "2, 6, 0, 5, 11, 10, 21, 4, 3, 1, 20, 15, 14, 9, 7, 8, 18, 16, 17, 12, 13, 19, 25, 24, 29, 30, 28, 23, 22, 26, 27, 32, 31, 33-39, 40-99, 100-299, 300-1023",
-  },
-  {
-    notes: "#4128017 forward",
-    circuit: "0 1 3 2 4 1 6 0 2 1 5 2 6 3 5 4 6 5 0 3 4 0",
-    termGroups:
-      "0, 1, 2, 8, 4, 6, 9, 10, 15, 17, 3, 7, 16, 21, 5, 11, 22, 12, 13, 18, 14, 19, 20, 27, 25, 23, 26, 24, 29, 31, 30, 32, 28, 33-39, 40-99, 100-299, 300-1023",
-  },
-  {
-    notes: "#797317 forward",
-    circuit: "0 1 2 0 4 3 5 4 6 3 0 5 6 1 3 2 4 1 5 2 6 0",
-    termGroups:
-      "1, 0, 8, 6, 4, 9, 2, 14, 13, 15, 11, 12, 7, 5, 26, 18, 3, 19, 16, 17, 23, 10, 20, 21, 22, 25, 24, 31, 28, 29, 30, 27, 32, 33-39, 40-99, 100-299, 300-1022",
-  },
-];
 
 // MARK: Phase
 
@@ -154,17 +111,9 @@ function headStarts(terms: readonly (FourierTerm | undefined)[]) {
   return ahead.map((value) => positiveModulo(value - last, period) / sweep);
 }
 
-// MARK: scratch28()
+// MARK: common()
 
-/**
- * Set every Star Circuit's Circuit, Term Groups and Step, and the chapter's Min Duration.  Then save.
- * See the module's comment.
- *
- * Step has no easing.  Every circuit must sweep at the same steady speed, or their phases drift apart.
- * @returns Each step's frequency, if shared, and each circuit's start time in ms.  The same goes to the console.
- * @throws If the chosen chapter doesn't have exactly three Star Circuits.
- */
-function scratch28() {
+function common(circuits: readonly Instructions[]) {
   // Find and check everything before changing anything.
   const scene = assertClass(root(), DurationAgnosticComponent);
   const starCircuits = dump({
@@ -241,4 +190,112 @@ function scratch28() {
   return table;
 }
 
+// MARK: scratch28()
+
+/**
+ * Set every Star Circuit's Circuit, Term Groups and Step, and the chapter's Min Duration.  Then save.
+ * See the module's comment.
+ *
+ * Step has no easing.  Every circuit must sweep at the same steady speed, or their phases drift apart.
+ * @returns Each step's frequency, if shared, and each circuit's start time in ms.  The same goes to the console.
+ * @throws If the chosen chapter doesn't have exactly three Star Circuits.
+ */
+function scratch28() {
+  /*
+3 circuits, Same start:
+  Group 2:  score 58%, 33 shared steps, Step 0 to 39.
+    Shared frequencies:  4, 2, -1, -8, 5, 7, -6, 8, -4, 3, -7, 1, -9, -3, 6, -5, 9, -11, 10, -10, 11, -2, -13, 12, -14, 15, 14, -15, 13, -12, 25, -24, -16
+    #469924 forward, 87% in sync
+      Circuit:  0 1 2 0 3 6 5 0 6 1 4 6 2 5 3 4 2 3 1 5 4 0
+      Term Groups:  2, 6, 0, 5, 11, 10, 21, 4, 3, 1, 20, 15, 14, 9, 7, 8, 18, 16, 17, 12, 13, 19, 25, 24, 29, 30, 28, 23, 22, 26, 27, 32, 31, , , 33-39, 40-99, 100-299, 300-1023
+    #4128017 forward, 86% in sync
+      Circuit:  0 1 3 2 4 1 6 0 2 1 5 2 6 3 5 4 6 5 0 3 4 0
+      Term Groups:  0, 1, 2, 8, 4, 6, 9, 10, 15, 17, 3, 7, 16, 21, 5, 11, 22, 12, 13, 18, 14, 19, 20, 27, 25, 23, 26, 24, 29, 31, 30, 32, 28, , , 33-39, 40-99, 100-299, 300-1023
+    #797317 forward, 86% in sync
+      Circuit:  0 1 2 0 4 3 5 4 6 3 0 5 6 1 3 2 4 1 5 2 6 0
+      Term Groups:  1, 0, 8, 6, 4, 9, 2, 14, 13, 15, 11, 12, 7, 5, 26, 18, 3, 19, 16, 17, 23, 10, 20, 21, 22, 25, 24, 31, 28, 29, 30, 27, 32, , , 33-39, 40-99, 100-299, 300-1023
+*/
+  /**
+   * This came from /scripts/fourier-analysis.ts.
+   * This time I copied the data by hand.
+   * If we decide to do this again, we can change fourier-analysis.ts. to output json.
+   *
+   * The empty term groups are gone:  {@link pauseAfterShared} does their job.
+   */
+  const circuits: readonly Instructions[] = [
+    {
+      notes: "#469924 forward",
+      circuit: "0 1 2 0 3 6 5 0 6 1 4 6 2 5 3 4 2 3 1 5 4 0",
+      termGroups:
+        "2, 6, 0, 5, 11, 10, 21, 4, 3, 1, 20, 15, 14, 9, 7, 8, 18, 16, 17, 12, 13, 19, 25, 24, 29, 30, 28, 23, 22, 26, 27, 32, 31, 33-39, 40-99, 100-299, 300-1023",
+    },
+    {
+      notes: "#4128017 forward",
+      circuit: "0 1 3 2 4 1 6 0 2 1 5 2 6 3 5 4 6 5 0 3 4 0",
+      termGroups:
+        "0, 1, 2, 8, 4, 6, 9, 10, 15, 17, 3, 7, 16, 21, 5, 11, 22, 12, 13, 18, 14, 19, 20, 27, 25, 23, 26, 24, 29, 31, 30, 32, 28, 33-39, 40-99, 100-299, 300-1023",
+    },
+    {
+      notes: "#797317 forward",
+      circuit: "0 1 2 0 4 3 5 4 6 3 0 5 6 1 3 2 4 1 5 2 6 0",
+      termGroups:
+        "1, 0, 8, 6, 4, 9, 2, 14, 13, 15, 11, 12, 7, 5, 26, 18, 3, 19, 16, 17, 23, 10, 20, 21, 22, 25, 24, 31, 28, 29, 30, 27, 32, 33-39, 40-99, 100-299, 300-1022",
+    },
+  ];
+  return common(circuits);
+}
+
 philDebug.scratch28 = scratch28;
+
+// MARK: scratch31()
+
+/**
+ * Scratch 31 in the Shorts:  the same as {@link scratch28}, with four circuits.
+ * @throws If the chosen chapter doesn't have exactly four Star Circuits.
+ */
+function scratch31() {
+  /*
+    4 circuits, Same start, same order:
+      Group 1:  score 41%, 6 shared steps, Step 0 to 12.
+        Shared frequencies:  -5, 6, -7, 4, 8, -6
+        #2701275 forward, 51% in sync
+          Circuit:  0 1 2 4 5 2 0 5 3 1 5 6 2 3 0 6 4 1 6 3 4 0
+          Term Groups:  0, 1, 2, 3, 4, 5, 6-9, 10-19, 20-39, 40-99, 100-299, 300-1023
+        #3483026 backward, 46% in sync
+          Circuit:  0 4 6 1 3 5 6 3 0 5 4 2 0 6 2 3 4 1 5 2 1 0
+          Term Groups:  0, 1, 2, 3, 4, 5, 6-9, 10-19, 20-39, 40-99, 100-299, 300-1023
+        #2802103 backward, 46% in sync
+          Circuit:  0 4 6 0 2 5 6 3 1 5 3 2 6 1 4 3 0 5 4 2 1 0
+          Term Groups:  0, 1, 2, 3, 4, 5, 6-9, 10-19, 20-39, 40-99, 100-299, 300-1023
+        #2870854 backward, 43% in sync
+          Circuit:  0 4 3 2 6 0 3 5 1 4 5 2 0 5 6 1 3 6 4 2 1 0
+          Term Groups:  0, 1, 2, 3, 4, 5, 6-9, 10-19, 20-39, 40-99, 100-299, 300-1023
+  */
+  const termGroups =
+    "0, 1, 2, 3, 4, 5, 6-9, 10-19, 20-39, 40-99, 100-299, 300-1023";
+  const circuits: readonly Instructions[] = [
+    {
+      notes: "#2701275 forward",
+      circuit: "0 1 2 4 5 2 0 5 3 1 5 6 2 3 0 6 4 1 6 3 4 0",
+      termGroups,
+    },
+    {
+      notes: "#3483026 backward",
+      circuit: "0 4 6 1 3 5 6 3 0 5 4 2 0 6 2 3 4 1 5 2 1 0",
+      termGroups,
+    },
+    {
+      notes: "#2802103 backward",
+      circuit: "0 4 6 0 2 5 6 3 1 5 3 2 6 1 4 3 0 5 4 2 1 0",
+      termGroups,
+    },
+    {
+      notes: "#2870854 backward",
+      circuit: "0 4 3 2 6 0 3 5 1 4 5 2 0 5 6 1 3 6 4 2 1 0",
+      termGroups,
+    },
+  ];
+  return common(circuits);
+}
+
+philDebug.scratch31 = scratch31;

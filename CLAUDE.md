@@ -242,6 +242,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In each shared step, each circuit gets a head start, so all three new terms point the same way.  Less than one turn of the term:  `1/|f|` of the sweep, whose length comes from `getFrameRules()` (`r = 0.2 / |f|`).
   Measured with `frameAt()`:  within 3°, where starting together was off by 123° on average.  Step has no easing:  the circuits must sweep at the same speed.
   Each step is `work`, then `pause` (80% and 20%), plus the head starts.  `pauseAfterShared` replaces the analysis's two empty term groups.
+  `philDebug.scratch31()`, in the same file, does the same for Scratch 31, with four circuits.  Each function holds its own circuits and passes them to `common()`.
 - `src/scratch-30.ts`:  `philDebug.scratch30()`, for Scratch 30 in the Shorts:  two Star Circuits whose new terms turn together when their frequencies differ.  It writes only Step.
   In a step where each adds one term, turning the same way, the one farther from 0 takes the whole step, and the other runs faster, starting later and ending sooner, in phase.
   A step turns its term `|f| + 0.4` times (the sweep's margins), so 2 against 3 runs 2.4 / 3.4 of the step, not 2/3.  Within 1° in the real animation.
