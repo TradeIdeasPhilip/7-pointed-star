@@ -2190,3 +2190,130 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-05 21-20-02.451.wav"
   1594713Forward2.referenceLineWidthSchedule.set(0.06);
   1594713Forward2.userEditableDescription = "#1594713 forward";
   scratch31.replaceableComponents!.push(1594713Forward2);
+→ Scratch 32
+→ → Min Duration
+TypeScript: 5000
+Current:    70000
+→ → Sound Clips
+TypeScript: undefined
+Current:    [{"source":"local:7-pointed-star-shorts 2026-12-06 13-40-37.663.wav","startMsIntoScene":250,"startMsIntoClip":5813.680931,"lengthMs":64320},{"source":"local:7-pointed-star-shorts 2026-12-06 13-45-15.709.wav","startMsIntoScene":65437.024959,"startMsIntoClip":450.26259,"lengthMs":3221.333333}]
+→ → Background
+  [deleted]
+→ → Night Sky
+  [added]
+  const nightSky4 = new NightSky({ description: "Night Sky" });
+  nightSky4.topColorSchedule.set([{"time":0,"value":" #191970"},{"time":57185.5,"value":"color-mix(in srgb, black 63.53944444444445%,  #191970)"},{"time":57675,"value":"black"}]);
+  nightSky4.bottomColorSchedule.set([{"time":0,"value":"hsl(240deg 64% 41%)"},{"time":57185.5,"value":"color-mix(in srgb, midnightblue 63.53944444444445%, hsl(240deg 64% 41%))"},{"time":57675,"value":"hsl(240deg 64% 9%)"}]);
+  nightSky4.starCountSchedule.set([{"time":12445,"value":50},{"time":13046.399999999907,"value":150}]);
+  nightSky4.starSizeSchedule.set([{"time":15843.5,"value":0.5},{"time":16414.899999999907,"value":1}]);
+  nightSky4.seedSchedule.set([{"time":20046.899999999907,"value":"Second star to the right, and straight on till morning"},{"time":20046.899999999907,"value":"Something different"}]);
+  nightSky4.userEditableDescription = "Night Sky";
+  scratch32.replaceableComponents!.push(nightSky4);
+→ → end end end
+  [added]
+  const endEndEnd = new StarCircuit({ description: "end end end" });
+  endEndEnd.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  endEndEnd.fourierRectSchedule.set({"x":1.5,"y":0.5,"width":3,"height":3});
+  endEndEnd.termGroupsSchedule.set(", , , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, 1, 2");
+  endEndEnd.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  endEndEnd.thinStarColorSchedule.set("#5050ff");
+  endEndEnd.fatStarColorSchedule.set("#0e0");
+  endEndEnd.fourierLineWidthSchedule.set(0.06);
+  endEndEnd.referenceLineWidthSchedule.set(0);
+  endEndEnd.userEditableDescription = "end end end";
+  scratch32.replaceableComponents!.push(endEndEnd);
+→ → start end end
+  [added]
+  const startEndEnd = new StarCircuit({ description: "start end end" });
+  startEndEnd.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  startEndEnd.fourierRectSchedule.set({"x":5.5,"y":0.5,"width":3,"height":3});
+  startEndEnd.termGroupsSchedule.set("0, , , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , 1, 2");
+  startEndEnd.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  startEndEnd.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndEnd.thinStarColorSchedule.set("#5050ff");
+  startEndEnd.fatStarColorSchedule.set("#0e0");
+  startEndEnd.fourierLineWidthSchedule.set(0.06);
+  startEndEnd.referenceLineWidthSchedule.set(0);
+  startEndEnd.userEditableDescription = "start end end";
+  scratch32.replaceableComponents!.push(startEndEnd);
+→ → end start end
+  [added]
+  const endStartEnd = new StarCircuit({ description: "end start end" });
+  endStartEnd.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  endStartEnd.fourierRectSchedule.set({"x":0.5,"y":4.5,"width":3,"height":3});
+  endStartEnd.termGroupsSchedule.set(", 1, , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, , 2");
+  endStartEnd.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  endStartEnd.thinStarColorSchedule.set("#5050ff");
+  endStartEnd.fatStarColorSchedule.set("rgb(128, 0, 255)");
+  endStartEnd.fourierLineWidthSchedule.set(0.06);
+  endStartEnd.referenceLineWidthSchedule.set(0);
+  endStartEnd.userEditableDescription = "end start end";
+  scratch32.replaceableComponents!.push(endStartEnd);
+→ → start start end
+  [added]
+  const startStartEnd = new StarCircuit({ description: "start start end" });
+  startStartEnd.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  startStartEnd.fourierRectSchedule.set({"x":4.5,"y":4.5,"width":3,"height":3});
+  startStartEnd.termGroupsSchedule.set("0, 1, , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , , 2");
+  startStartEnd.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  startStartEnd.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartEnd.thinStarColorSchedule.set("#5050ff");
+  startStartEnd.fatStarColorSchedule.set("rgb(128, 0, 255)");
+  startStartEnd.fourierLineWidthSchedule.set(0.06);
+  startStartEnd.referenceLineWidthSchedule.set(0);
+  startStartEnd.userEditableDescription = "start start end";
+  scratch32.replaceableComponents!.push(startStartEnd);
+→ → end end start
+  [added]
+  const endEndStart = new StarCircuit({ description: "end end start" });
+  endEndStart.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  endEndStart.fourierRectSchedule.set({"x":1.5,"y":8.5,"width":3,"height":3});
+  endEndStart.termGroupsSchedule.set(", , 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, 1,");
+  endEndStart.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  endEndStart.thinStarColorSchedule.set("#FFFF00");
+  endEndStart.fatStarColorSchedule.set("#0e0");
+  endEndStart.fourierLineWidthSchedule.set(0.06);
+  endEndStart.referenceLineWidthSchedule.set(0);
+  endEndStart.userEditableDescription = "end end start";
+  scratch32.replaceableComponents!.push(endEndStart);
+→ → start end start
+  [added]
+  const startEndStart = new StarCircuit({ description: "start end start" });
+  startEndStart.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  startEndStart.fourierRectSchedule.set({"x":5.5,"y":8.5,"width":3,"height":3});
+  startEndStart.termGroupsSchedule.set("0, , 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , 1,");
+  startEndStart.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  startEndStart.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndStart.thinStarColorSchedule.set("#FFFF00");
+  startEndStart.fatStarColorSchedule.set("#0e0");
+  startEndStart.fourierLineWidthSchedule.set(0.06);
+  startEndStart.referenceLineWidthSchedule.set(0);
+  startEndStart.userEditableDescription = "start end start";
+  scratch32.replaceableComponents!.push(startEndStart);
+→ → end start start
+  [added]
+  const endStartStart = new StarCircuit({ description: "end start start" });
+  endStartStart.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  endStartStart.fourierRectSchedule.set({"x":0.5,"y":12.5,"width":3,"height":3});
+  endStartStart.termGroupsSchedule.set(", 1, 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, ,");
+  endStartStart.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  endStartStart.thinStarColorSchedule.set("#FFFF00");
+  endStartStart.fatStarColorSchedule.set("rgb(128, 0, 255)");
+  endStartStart.fourierLineWidthSchedule.set(0.06);
+  endStartStart.referenceLineWidthSchedule.set(0);
+  endStartStart.userEditableDescription = "end start start";
+  scratch32.replaceableComponents!.push(endStartStart);
+→ → start start start
+  [added]
+  const startStartStart = new StarCircuit({ description: "start start start" });
+  startStartStart.circuitSchedule.set("0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0");
+  startStartStart.fourierRectSchedule.set({"x":4.5,"y":12.5,"width":3,"height":3});
+  startStartStart.termGroupsSchedule.set("0, 1, 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , ,");
+  startStartStart.stepSchedule.set([{"time":0,"value":0},{"time":70000,"value":21}]);
+  startStartStart.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartStart.thinStarColorSchedule.set("#FFFF00");
+  startStartStart.fatStarColorSchedule.set("rgb(128, 0, 255)");
+  startStartStart.fourierLineWidthSchedule.set(0.06);
+  startStartStart.referenceLineWidthSchedule.set(0);
+  startStartStart.userEditableDescription = "start start start";
+  scratch32.replaceableComponents!.push(startStartStart);

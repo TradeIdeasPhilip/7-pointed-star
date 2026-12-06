@@ -570,6 +570,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -673,6 +678,11 @@
                 }
               },
               {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
+              },
+              {
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
@@ -774,6 +784,11 @@
                   "width": 4.45,
                   "height": 4.45
                 }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 1
               },
               {
                 "description": "Reference Rect",

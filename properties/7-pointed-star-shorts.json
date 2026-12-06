@@ -16595,6 +16595,616 @@
             "lengthMs": 87472.5
           }
         ]
+      },
+      {
+        "description": "Scratch 32",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 70000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Night Sky",
+            "schedules": [
+              {
+                "description": "Top Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": " #191970"
+                  },
+                  {
+                    "time": 57185.5,
+                    "value": "color-mix(in srgb, black 63.53944444444445%,  #191970)"
+                  },
+                  {
+                    "time": 57675,
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "description": "Bottom Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "hsl(240deg 64% 41%)"
+                  },
+                  {
+                    "time": 57185.5,
+                    "value": "color-mix(in srgb, midnightblue 63.53944444444445%, hsl(240deg 64% 41%))"
+                  },
+                  {
+                    "time": 57675,
+                    "value": "hsl(240deg 64% 9%)"
+                  }
+                ]
+              },
+              {
+                "description": "Number of Stars",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 12445,
+                    "value": 50
+                  },
+                  {
+                    "time": 13046.399999999907,
+                    "value": 150
+                  }
+                ]
+              },
+              {
+                "description": "Star Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 15843.5,
+                    "value": 0.5
+                  },
+                  {
+                    "time": 16414.899999999907,
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "keyframes": [
+                  {
+                    "time": 20046.899999999907,
+                    "value": "Second star to the right, and straight on till morning"
+                  },
+                  {
+                    "time": 20046.899999999907,
+                    "value": "Something different"
+                  }
+                ]
+              }
+            ],
+            "userEditableDescription": "Night Sky"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.5,
+                  "y": 0.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", , , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, 1, 2"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#5050ff"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end end end"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 5.5,
+                  "y": 0.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, , , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , 1, 2"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#5050ff"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start end end"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 4.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", 1, , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, , 2"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#5050ff"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(128, 0, 255)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end start end"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4.5,
+                  "y": 4.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, 1, , 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , , 2"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#5050ff"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(128, 0, 255)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start start end"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.5,
+                  "y": 8.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", , 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, 1,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#FFFF00"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end end start"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 5.5,
+                  "y": 8.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, , 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , 1,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#FFFF00"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start end start"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 12.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", 1, 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, 0, ,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#FFFF00"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(128, 0, 255)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end start start"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,4,6,2,0,6,3,1,6,5,1,4,2,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4.5,
+                  "y": 12.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8 9, 10 11, 12 13, 14 15, 16 17, 18-20, 21-24, 25-31, 32-46, 47-1023, , ,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 70000,
+                    "value": 21
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#FFFF00"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(128, 0, 255)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start start start"
+          }
+        ],
+        "soundClips": [
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-06 13-40-37.663.wav",
+            "startMsIntoScene": 250,
+            "startMsIntoClip": 5813.680931,
+            "lengthMs": 64320
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-06 13-45-15.709.wav",
+            "startMsIntoScene": 65437.024959,
+            "startMsIntoClip": 450.26259,
+            "lengthMs": 3221.333333
+          }
+        ]
       }
     ],
     "soundClips": [
