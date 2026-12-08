@@ -105,6 +105,19 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    For a zoom, the easing could read the keyframes' two values instead, and need no parameter:  `a · (b/a)^t` is fixed by `a` and `b`.
    Maybe not always the right model, but maybe a common one.
 
+## Performance
+
+44. **The timeline reads every audio sample on every frame.**  Found 2026-12-07 with Chrome's profiler, at the top level of the Shorts video.
+   `_drawWaveform()` in `dev/timeline-display.ts` finds each pixel column's min and max by reading every sample under it.
+   And the animation loop calls `showFrame()` on every tick, even when paused, which redraws the whole timeline (`setPlayMs()` → `_draw()`).
+   The Shorts video has 118 sound clips, about 45 minutes of audio, and at the top level it's all on screen.  Each frame took about 123 ms, 96% of it in `_drawWaveform()`:  about 8 frames a second.
+   Inside one scene it's smaller, but still 21% of the CPU, more than the Star Circuit animation (16%).
+   Zooming out isn't the problem, and limiting it isn't the fix.  The cost should follow the pixels, not the length of the audio.
+   The usual fix (Audacity, every DAW):  once per AudioBuffer, the min and max of each 256 samples, kept in a `WeakMap` (about 4 MB for this video).
+   A column reads that summary in its middle and raw samples only at its two ends, so it's still exact.  Estimated:  a millisecond or two a frame, at any zoom.
+   Smaller, later:  redraw the timeline only when something changed.  Harder, because it counts on the redraws to show values that arrive later, like a waveform that finishes decoding.
+   The trace:  `temporary-for-claude/Trace-20261207T190605.json.gz`, not in git.
+
 ## Transcripts
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.

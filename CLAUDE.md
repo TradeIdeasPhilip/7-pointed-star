@@ -32,6 +32,7 @@ npm run find-vertex-types  # How common each vertex pairing is, and pairs of cir
 npm run pick-circuits   # Some circuits picked at random, the same ones each time.  About 25 seconds.
 npm run fourier-analysis  # Research:  symmetries of the named circuits, then groups of 3 or 4 sampled circuits that start with the same frequencies.  About 1.5 minutes.  Also saved to data/fourier-analysis.txt (tee), to copy from without the terminal's wrapping.
 npm run sample-circuits  # 10,000 random circuits and their top 40 terms → data/circuit-sample.json (gitignored).  About 35 seconds.
+npm run lazy-circuits   # Every lazy circuit (two parts, the third still), three lists of 92, top 40 terms → data/lazy-circuits.json (gitignored).  About a second.
 ```
 
 No test runner, no linter.  TypeScript errors surface in the IDE and on `npm run build`.
@@ -221,6 +222,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   A line width of 0 turns that part off, at no cost, unless Fill Color is set.  (The canvas ignores a `lineWidth` of 0, so it's handled in `setLineWidth()`.)
   Zoom (added 2026-12-05, default 1) scales the Fourier about the star's center, folded into the fit matrix.  The line width stays the same, so no Slide and no line width schedule to keep in step, as Scratch 27 needed.
   Only the Fourier, and nothing clips it.
+- `src/lazy-star-circuit.ts`:  a prototype, Lazy Star Circuit, a subclass of Star Circuit (its `registryKey` is typed `string` for this).  Registered as "Lazy Star Circuit".
+  Two of the three parts travel, and the third stays still:  drawn whole, behind everything, the fill included, in both rectangles.  The simpler 5 and 6 pointed stars sometimes worked better.
+  Every property is Star Circuit's, so a copied layout can change its registry key and keep its colors and rectangles.  Only Circuit changes:  15 vertices, no names.
+  `parseLazyCircuit7()` works out which part is left out, and Checks says so, or says what's wrong.  The reference image is a copy of `drawRoundedCircuit()` for 2 pairs at each vertex:  no pairing numbers.
+  The circuits:  `npm run lazy-circuits`.
 - `src/script-panel.ts`:  quick and dirty panels:  plain buttons that run a script on one scene, HyperCard style.  `addScriptPanel(scene, { title, status, buttons })`.
   Shown with that scene's properties, and only that scene's:  a pasted copy doesn't get the panel.  A button may throw; the message goes on the result line.
   After a button, `refreshGUI("properties")`:  it saves, redraws, keeps the selection, and makes one undo step.  So buttons change values only, never add or remove components.
@@ -287,6 +293,9 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Each has its `index` in search order (a stable ID), its vertices (they paste into the Circuit field), its pairing numbers, its total amplitude, and its top 40 terms as `[frequency, share]`.
   JSON goes to stdout and progress to stderr:  `scripts/` has no Node types, so no `node:fs`.  The npm script writes to a temporary file first, so a crash keeps the last good one.
   A first step toward `enumerate-all-circuits.md`.  Read it with a dynamic `import()`, never a static one:  `data/` isn't in git, so `tsc` would fail on GitHub.
+- `scripts/lazy-circuits.ts`:  every lazy circuit (Lazy Star Circuit), in three lists by the part left out, like `sample-circuits.ts` but all of them:  92 each, after rotations and mirror images.
+  Records have `fixed`, `index`, `circuit` (15 vertices), `total` and `terms`, no pairings.  The three graphs are isomorphic:  vertex v → 2v mod 7 turns circle + fat star into fat star + thin star, and so on around.
+  That's how the list without the circle is made, since the search needs an edge from 0 to 1.  The same 1052 circuits from 0 to 1, 152 without rotations, 92 without mirror images too, for each.
 - The library loads in plain Node since 0.8.4, so `scripts/` needs no browser shim.  (`scripts/node-dom.ts` was one, until then.)
   `src/star-path.ts` runs in Node too, so it imports types with `type`.  Node only strips types, so a plain import of a type fails there.
 - `public/images/`:  pictures, like `homer-simpson-mathologer.jpg`.  Refer to one as `"./images/name.jpg"`, as the library's README says for sound files.

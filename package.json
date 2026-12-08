@@ -12,7 +12,8 @@
     "find-vertex-types": "node scripts/find-vertex-types.ts",
     "pick-circuits": "node scripts/pick-circuits.ts",
     "fourier-analysis": "mkdir -p data && set -o pipefail && node scripts/fourier-analysis.ts | tee data/fourier-analysis.txt",
-    "sample-circuits": "mkdir -p data && node scripts/sample-circuits.ts > data/circuit-sample.json.tmp && mv data/circuit-sample.json.tmp data/circuit-sample.json"
+    "sample-circuits": "mkdir -p data && node scripts/sample-circuits.ts > data/circuit-sample.json.tmp && mv data/circuit-sample.json.tmp data/circuit-sample.json",
+    "lazy-circuits": "mkdir -p data && node scripts/lazy-circuits.ts > data/lazy-circuits.json.tmp && mv data/lazy-circuits.json.tmp data/lazy-circuits.json"
   },
   "dependencies": {
     "canvas-recorder-lib": "^0.8.8",

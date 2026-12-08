@@ -56,7 +56,8 @@ export class StarCircuit
   extends DurationAgnosticComponent
   implements SteppedFourier, HasEditorMessages
 {
-  readonly registryKey = "Star Circuit";
+  /** Typed `string`, not the literal, so a subclass can have its own, like Lazy Star Circuit. */
+  readonly registryKey: string = "Star Circuit";
   /** A name from the suggestions, or the vertices in order. */
   readonly circuitSchedule = new StringScheduleInfo("Circuit", "Every kind A");
   /** The finished Fourier curve fits inside this, centered, keeping its shape.  Earlier steps can wander outside it. */

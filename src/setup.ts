@@ -16,6 +16,7 @@ import "./tunneled-path.ts";
 import "./circuit-grid.ts";
 import "./colorful-star.ts";
 import "./freaky-dots.ts";
+import "./lazy-star-circuit.ts";
 import "./night-sky.ts";
 import "./puzzle-pieces.ts";
 import "./radial-warps.ts";
