@@ -93,6 +93,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Our panels, their priorities and the reasons:  the top of `development-plans/editor-panels.md`.
 - `src/setup.ts`:  everything the videos set up when they load, only imports:  components, Fourier sources and console commands.  Like `main.C` in a C++ project.
   Both videos import it, so any video can insert or paste any component, and the console commands work in both.  Add each new component, source or command here.  It was `all-components.ts`.
+- `.vscode/components.code-snippets`:  type `newComponent` in a `.ts` file for a new registered component (2026-12-06):  a DurationAgnosticComponent, children allowed, one number schedule, `show()`, the registry entry.
+  Type the registry key once, and the class name follows.  The key goes to `super({ registryKey, description })`, as the library's README says, so a subclass can pass its own.  Update it when the library's conventions change.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.

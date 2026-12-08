@@ -1,0 +1,83 @@
+{
+  // VS Code snippets for this project.  Type the prefix in any .ts file, then Tab from field to field.
+  //
+  // newComponent:  a component registered for the Visual Editor.
+  //   1. The registry key, like "Glowing Dots".  A new file's name suggests one (glowing-dots.ts).
+  //      The class name follows it:  GlowingDots.
+  //   2. The sample property's name, in camelCase.  Its label in the editor follows it:  sampleProperty → "Sample Property".
+  //   3. One sentence about what it draws, for the class's comment and the registry's description.
+  //   Then the cursor lands in show().
+  // The imports come with it.  In a file that already has some of them, delete the duplicates.
+  // Types are imported with `type`, so Node can load the file too, for a quick test without the browser.
+  // After a change to the library's conventions, update this to match.
+  "New registered component": {
+    "scope": "typescript",
+    "prefix": "newComponent",
+    "description": "A component registered for the Visual Editor:  one number schedule, children allowed.",
+    "body": [
+      "import {",
+      "  componentRegistry,",
+      "  type ComponentOptions,",
+      "  DurationAgnosticComponent,",
+      "  NumberScheduleInfo,",
+      "  type ShowOptions,",
+      "  type TimedKeyframe,",
+      "} from \"canvas-recorder-lib\";",
+      "",
+      "/**",
+      " * ${3:What it draws.}",
+      " *",
+      " * In the component registry as \"${1:${TM_FILENAME_BASE/(^|-)([a-z0-9])/${1:+ }${2:/upcase}/g}}\".",
+      " */",
+      "export class ${1/(.*)/${1:/pascalcase}/} extends DurationAgnosticComponent {",
+      "  /** Set by the base class, from the constructor's options.  `declare`, because a real field would overwrite it. */",
+      "  declare readonly registryKey: string;",
+      "  /** What it means, its units, and what values make sense. */",
+      "  readonly ${2:sampleProperty}Schedule = new NumberScheduleInfo(\"${2/^(.)|([A-Z])/${1:/upcase}${2:+ }$2/g}\", 1);",
+      "",
+      "  // Uncomment to keep the Visual Editor from adding children.  Fixed children still work.",
+      "  // override readonly replaceableComponents = undefined;",
+      "",
+      "  constructor(",
+      "    initialValues: ComponentOptions & {",
+      "      $2?: number | readonly TimedKeyframe<number>[];",
+      "      /** How long to ask the parent for.  0 by default:  nothing on the timeline, and the parent sets the length. */",
+      "      minDuration?: number;",
+      "    } = {},",
+      "  ) {",
+      "    // A subclass with its own registry entry passes its own key.",
+      "    // The default name is the key, as in the library:  then the editor may show a name made from what's inside.",
+      "    const registryKey = initialValues.registryKey ?? \"$1\";",
+      "    super({",
+      "      registryKey,",
+      "      description: initialValues.description ?? registryKey,",
+      "    });",
+      "    if (initialValues.$2 !== undefined)",
+      "      this.$2Schedule.set(initialValues.$2);",
+      "    this.minDurationScalar.value = initialValues.minDuration ?? 0;",
+      "    this.schedules.push(this.$2Schedule);",
+      "  }",
+      "",
+      "  override show(options: ShowOptions): void {",
+      "    const { context, timeInMs } = options;",
+      "    const $2 = this.$2Schedule.at(timeInMs);",
+      "    $0",
+      "    // The children, on top.  Move this to the start of show() to draw them underneath.",
+      "    super.show(options);",
+      "  }",
+      "}",
+      "",
+      "// MARK: Registry",
+      "",
+      "// Registered when this file is imported:  add  import \"./$TM_FILENAME\";  to setup.ts.",
+      "componentRegistry.set(\"$1\", {",
+      "  create() {",
+      "    return new ${1/(.*)/${1:/pascalcase}/}();",
+      "  },",
+      "  description: \"$3\",",
+      "  howToGenerate: { type: \"class\", class: ${1/(.*)/${1:/pascalcase}/} },",
+      "});",
+      "",
+    ],
+  },
+}
