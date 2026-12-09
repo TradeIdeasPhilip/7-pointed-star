@@ -19,9 +19,7 @@
  */
 
 import {
-  easeIn,
   interpolateColor,
-  Keyframe,
   orderTerms,
   parseTermGroups,
   TimedKeyframe,
@@ -42,6 +40,24 @@ const work = 0.8;
 const pause = 0.2;
 /** After the last step, in the same units. */
 const pauseAtEnd = 0.2;
+/** Fill Color, as an alpha from 0 to 100 on the Circle Color.  Most of the time. */
+const fillAlpha = 25;
+/** Fill Color while this circuit waits and the other one moves. */
+const waitingAlpha = 50;
+
+/**
+ * Add alpha to the base color to make it more transparent.
+ *
+ * If baseColor is already partially transparent, this will make it more transparent.
+ * @param baseColor Mix this with transparent.
+ * @param alpha 0 - 100 (to match the way it's written in css and our dialog boxes)
+ * 0 means to return transparent.
+ * 100 means to return the baseColor.
+ * @returns the new color
+ */
+function addAlpha(baseColor: string, alpha: number) {
+  return interpolateColor(alpha / 100, "transparent", baseColor);
+}
 
 // MARK: Timing
 
@@ -163,7 +179,7 @@ function scratch30() {
       `Steps:  ${counts.join(" and ")}.  The one with fewer ends sooner.`,
     );
   }
-  const table: object[] = [];
+  const table: { step: number; skip?: string }[] = [];
   const plan = initializedArray(stepCount, (step) =>
     stepTimings(
       step,
@@ -212,35 +228,44 @@ function scratch30() {
     starCircuit.stepSchedule.set(keyframes),
   );
 
-  starCircuits.forEach((starCircuit) => {
-    const newSchedule = starCircuit.stepSchedule.schedule.map(
-      (stepKeyframe, index, array):TimedKeyframe<string> => {
-        const next = array.at(index + 1);
-        const changeInProgress =
-          next !== undefined && stepKeyframe.value != next.value;
-        /**
-         * Add alpha to the base color to make it more transparent.
-         *
-         * If baseColor is already partially transparent, this will make it more transparent.
-         * @param baseColor Mix this with transparent.
-         * @param alpha 0 - 100 (to match the way it's written in css and our dialog boxes)
-         * 0 means to return transparent.
-         * 100 means to return the baseColor.
-         * @returns the new color
-         */
-        function addAlpha(baseColor: string, alpha = 33) {
-          return interpolateColor( alpha / 100, "transparent", baseColor);
-        }
-        const fillColor = changeInProgress
-          ? addAlpha(starCircuit.circleColorSchedule.at(0),50)
-          : addAlpha(starCircuit.circleColorSchedule.at(0),25);
-        return { time: stepKeyframe.time, value: fillColor, easeAfter: (t) => (t < 1 ? 0 : 1) };
-      },
-    );
+  // MARK: Fill Color
+  // Note:  When I originally did this for scratch30, the colors became more
+  // opaque when each one was running.
+  // I've changed this starting with scratch 34.
+  // Now a circuit only flashes when it is paused but its partner is moving.
+
+  /** Every Step keyframe time, from both.  Between two of these, each Step is one straight line:  moving the whole time, or still. */
+  const times = [...new Set(steps.flat().map(({ time }) => time))].sort(
+    (a, b) => a - b,
+  );
+  /** `moving[circuit][i]`:  does that circuit's Step change between `times[i]` and `times[i + 1]`? */
+  const moving = starCircuits.map(({ stepSchedule }) =>
+    times
+      .slice(0, -1)
+      .map((time, i) => stepSchedule.at(time) != stepSchedule.at(times[i + 1])),
+  );
+  starCircuits.forEach((starCircuit, index) => {
+    const baseColor = starCircuit.circleColorSchedule.at(0);
+    const newSchedule: TimedKeyframe<string>[] = [];
+    times.forEach((time, i) => {
+      // Waiting:  this one is still while the other one moves.  Nothing moves after the last time.
+      const waiting =
+        moving[index][i] === false &&
+        moving.some((other, otherIndex) => otherIndex != index && other[i]);
+      const value = addAlpha(baseColor, waiting ? waitingAlpha : fillAlpha);
+      // A keyframe only where the color changes.
+      if (newSchedule.at(-1)?.value !== value) {
+        newSchedule.push({ time, value, easeAfter: (t) => (t < 1 ? 0 : 1) });
+      }
+    });
     // Do this at the end just in case of an exception.
     // I'd hate to set the schedule to the empty list, which would cause problems later.
     // This is a simple transaction, an all or nothing change.
-    starCircuit.fillColorSchedule.schedule.splice(0, Number.MAX_SAFE_INTEGER, ...newSchedule)
+    starCircuit.fillColorSchedule.schedule.splice(
+      0,
+      Number.MAX_SAFE_INTEGER,
+      ...newSchedule,
+    );
   });
 
   if (!saveOutsideChanges()) {

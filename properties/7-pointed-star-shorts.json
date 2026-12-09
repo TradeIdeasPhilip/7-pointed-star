@@ -17694,6 +17694,896 @@
             "lengthMs": 83970.6
           }
         ]
+      },
+      {
+        "description": "Scratch 34",
+        "components": [
+          {
+            "registryKey": "Static Image",
+            "schedules": [
+              {
+                "description": "URL",
+                "type": "string",
+                "value": "./images/wood-grain.jpg"
+              },
+              {
+                "description": "Dest Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": -1,
+                  "width": 9,
+                  "height": 9
+                }
+              }
+            ]
+          },
+          {
+            "registryKey": "Static Image",
+            "schedules": [
+              {
+                "description": "URL",
+                "type": "string",
+                "value": "./images/wood-grain.jpg"
+              },
+              {
+                "description": "Dest Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 8,
+                  "width": 9,
+                  "height": 9
+                }
+              }
+            ]
+          },
+          {
+            "registryKey": "Rectangle",
+            "schedules": [
+              {
+                "description": "Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0%)"
+              },
+              {
+                "description": "Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 0.5,
+                  "width": 9,
+                  "height": 6.75
+                }
+              }
+            ],
+            "userEditableDescription": "Top Rectangle"
+          },
+          {
+            "registryKey": "Rectangle",
+            "schedules": [
+              {
+                "description": "Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0%)"
+              },
+              {
+                "description": "Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 8.5,
+                  "width": 9,
+                  "height": 6.75
+                }
+              }
+            ],
+            "userEditableDescription": "Bottom Rectangle"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,2,6,3,4,6,0,2,4,1,6,5,3,1,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.375,
+                  "y": 0.75,
+                  "width": 6.25,
+                  "height": 6.25
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 85,
+                  "y": 1,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9 10, 11 12, 13 14, 15 16, 17-19, 20-24, 25-30, 31-37, 38-49, 50-73, 74-137, 138-702, 703-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2999,
+                    "value": 1
+                  },
+                  {
+                    "time": 3749,
+                    "value": 1
+                  },
+                  {
+                    "time": 6748,
+                    "value": 2
+                  },
+                  {
+                    "time": 8024,
+                    "value": 2
+                  },
+                  {
+                    "time": 10467,
+                    "value": 3
+                  },
+                  {
+                    "time": 11247,
+                    "value": 3
+                  },
+                  {
+                    "time": 14247,
+                    "value": 4
+                  },
+                  {
+                    "time": 15542,
+                    "value": 4
+                  },
+                  {
+                    "time": 17584,
+                    "value": 5
+                  },
+                  {
+                    "time": 18764,
+                    "value": 5
+                  },
+                  {
+                    "time": 21764,
+                    "value": 6
+                  },
+                  {
+                    "time": 22516,
+                    "value": 6
+                  },
+                  {
+                    "time": 25515,
+                    "value": 7
+                  },
+                  {
+                    "time": 27059,
+                    "value": 7
+                  },
+                  {
+                    "time": 29176,
+                    "value": 8
+                  },
+                  {
+                    "time": 30014,
+                    "value": 8
+                  },
+                  {
+                    "time": 33014,
+                    "value": 9
+                  },
+                  {
+                    "time": 33763,
+                    "value": 9
+                  },
+                  {
+                    "time": 36763,
+                    "value": 10
+                  },
+                  {
+                    "time": 37513,
+                    "value": 10
+                  },
+                  {
+                    "time": 40512,
+                    "value": 11
+                  },
+                  {
+                    "time": 41262,
+                    "value": 11
+                  },
+                  {
+                    "time": 44261,
+                    "value": 12
+                  },
+                  {
+                    "time": 45011,
+                    "value": 12
+                  },
+                  {
+                    "time": 48010,
+                    "value": 13
+                  },
+                  {
+                    "time": 48760,
+                    "value": 13
+                  },
+                  {
+                    "time": 51759,
+                    "value": 14
+                  },
+                  {
+                    "time": 52509,
+                    "value": 14
+                  },
+                  {
+                    "time": 55508,
+                    "value": 15
+                  },
+                  {
+                    "time": 56258,
+                    "value": 15
+                  },
+                  {
+                    "time": 59257,
+                    "value": 16
+                  },
+                  {
+                    "time": 60007,
+                    "value": 16
+                  },
+                  {
+                    "time": 63006,
+                    "value": 17
+                  },
+                  {
+                    "time": 63756,
+                    "value": 17
+                  },
+                  {
+                    "time": 66756,
+                    "value": 18
+                  },
+                  {
+                    "time": 67505,
+                    "value": 18
+                  },
+                  {
+                    "time": 70505,
+                    "value": 19
+                  },
+                  {
+                    "time": 71254,
+                    "value": 19
+                  },
+                  {
+                    "time": 74254,
+                    "value": 20
+                  },
+                  {
+                    "time": 75004,
+                    "value": 20
+                  },
+                  {
+                    "time": 78003,
+                    "value": 21
+                  },
+                  {
+                    "time": 78753,
+                    "value": 21
+                  },
+                  {
+                    "time": 81752,
+                    "value": 22
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "#d8d800"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 50000,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 51000,
+                    "value": "#0e0"
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 51000,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 52000,
+                    "value": "rgb(100% 0% 0%)"
+                  }
+                ]
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 7498,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 8024,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 10467,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 10497,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 14996,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 15542,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 17584,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 17996,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 18746,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 18764,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 22513,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 22516,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 26265,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 27059,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 29176,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 29264,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 82502,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 85501,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 86251,
+                    "value": "color-mix(in srgb, #d8d800 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 89250,
+                    "value": "color-mix(in srgb, #d8d800 25%, transparent)",
+                    "easeAfter": "hold"
+                  }
+                ]
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.075
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Top"
+          },
+          {
+            "registryKey": "Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,5,0,3,2,6,0,2,4,1,5,6,3,1,6,4,3,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.375,
+                  "y": 8.75,
+                  "width": 6.25,
+                  "height": 6.25
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 90,
+                  "y": 1,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, 2, 1, 3, 7, 9, 6, 4, 8, 5,\n\n 10, 11, 12, 13 14, 15 16, 17 18, 19 20, 21-24, 25-29, 30-36, 37-49, 50-79, 80-176, 177-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2999,
+                    "value": 1
+                  },
+                  {
+                    "time": 3885,
+                    "value": 1
+                  },
+                  {
+                    "time": 6329,
+                    "value": 2
+                  },
+                  {
+                    "time": 7498,
+                    "value": 2
+                  },
+                  {
+                    "time": 10497,
+                    "value": 3
+                  },
+                  {
+                    "time": 11781,
+                    "value": 3
+                  },
+                  {
+                    "time": 13970,
+                    "value": 4
+                  },
+                  {
+                    "time": 14996,
+                    "value": 4
+                  },
+                  {
+                    "time": 17996,
+                    "value": 5
+                  },
+                  {
+                    "time": 18746,
+                    "value": 5
+                  },
+                  {
+                    "time": 21745,
+                    "value": 6
+                  },
+                  {
+                    "time": 22513,
+                    "value": 6
+                  },
+                  {
+                    "time": 25513,
+                    "value": 7
+                  },
+                  {
+                    "time": 26265,
+                    "value": 7
+                  },
+                  {
+                    "time": 29264,
+                    "value": 8
+                  },
+                  {
+                    "time": 31062,
+                    "value": 8
+                  },
+                  {
+                    "time": 32042,
+                    "value": 9
+                  },
+                  {
+                    "time": 33763,
+                    "value": 9
+                  },
+                  {
+                    "time": 36763,
+                    "value": 10
+                  },
+                  {
+                    "time": 37513,
+                    "value": 10
+                  },
+                  {
+                    "time": 40512,
+                    "value": 11
+                  },
+                  {
+                    "time": 41262,
+                    "value": 11
+                  },
+                  {
+                    "time": 44261,
+                    "value": 12
+                  },
+                  {
+                    "time": 45011,
+                    "value": 12
+                  },
+                  {
+                    "time": 48010,
+                    "value": 13
+                  },
+                  {
+                    "time": 48760,
+                    "value": 13
+                  },
+                  {
+                    "time": 51759,
+                    "value": 14
+                  },
+                  {
+                    "time": 52509,
+                    "value": 14
+                  },
+                  {
+                    "time": 55508,
+                    "value": 15
+                  },
+                  {
+                    "time": 56258,
+                    "value": 15
+                  },
+                  {
+                    "time": 59257,
+                    "value": 16
+                  },
+                  {
+                    "time": 60007,
+                    "value": 16
+                  },
+                  {
+                    "time": 63006,
+                    "value": 17
+                  },
+                  {
+                    "time": 63756,
+                    "value": 17
+                  },
+                  {
+                    "time": 66756,
+                    "value": 18
+                  },
+                  {
+                    "time": 67505,
+                    "value": 18
+                  },
+                  {
+                    "time": 70505,
+                    "value": 19
+                  },
+                  {
+                    "time": 71254,
+                    "value": 19
+                  },
+                  {
+                    "time": 74254,
+                    "value": 20
+                  },
+                  {
+                    "time": 75004,
+                    "value": 20
+                  },
+                  {
+                    "time": 78003,
+                    "value": 21
+                  },
+                  {
+                    "time": 78753,
+                    "value": 21
+                  },
+                  {
+                    "time": 81752,
+                    "value": 22
+                  },
+                  {
+                    "time": 82502,
+                    "value": 22
+                  },
+                  {
+                    "time": 85501,
+                    "value": 23
+                  },
+                  {
+                    "time": 86251,
+                    "value": 23
+                  },
+                  {
+                    "time": 89250,
+                    "value": 24
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 0, 255)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 55000,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 56000,
+                    "value": "rgb(100% 100% 100%)"
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 56000,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 57000,
+                    "value": "#00d8d8"
+                  }
+                ]
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 3749,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 3885,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 6329,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 6748,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 11247,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 11781,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 13970,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 14247,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 21745,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 21764,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 25513,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 25515,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 30014,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 31062,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 32042,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 50%, transparent)",
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 33014,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 25%, transparent)",
+                    "easeAfter": "hold"
+                  }
+                ]
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.075
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Min Duration",
+                "type": "number",
+                "value": 90000
+              }
+            ],
+            "userEditableDescription": "Bottom"
+          }
+        ],
+        "soundClips": [
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 12-49-29.657.wav",
+            "startMsIntoScene": 48729.8,
+            "startMsIntoClip": 429.09967,
+            "lengthMs": 19456
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 12-51-33.808.wav",
+            "startMsIntoScene": 26950.9,
+            "startMsIntoClip": 432.384136,
+            "lengthMs": 10919.2
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 12-52-10.923.wav",
+            "startMsIntoScene": 0,
+            "startMsIntoClip": 440.994728,
+            "lengthMs": 8750.2
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-13-21.932.wav",
+            "startMsIntoScene": 8750.2,
+            "startMsIntoClip": 437.736343,
+            "lengthMs": 8454
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-18-28.198.wav",
+            "startMsIntoScene": 17520.5,
+            "startMsIntoClip": 439.4762,
+            "lengthMs": 8062
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-21-58.747.wav",
+            "startMsIntoScene": 40138.1,
+            "startMsIntoClip": 471.001633,
+            "lengthMs": 2978.6
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-23-18.881.wav",
+            "startMsIntoScene": 43116.7,
+            "startMsIntoClip": 445.501598,
+            "lengthMs": 3495.1
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-26-19.747.wav",
+            "startMsIntoScene": 68401.5,
+            "startMsIntoClip": 794.569731,
+            "lengthMs": 18859.9
+          },
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-09 13-27-48.984.wav",
+            "startMsIntoScene": 88205.581405,
+            "startMsIntoClip": 433.184447,
+            "lengthMs": 1522.8
+          }
+        ]
       }
     ],
     "soundClips": [

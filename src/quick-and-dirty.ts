@@ -167,6 +167,23 @@ onReload.skip({ video: "any", label: "every named circuit parses" }, () => {
 
 // New scripts go here.
 
+/**
+ * Three LazyStarCircuit components.
+ * Each has the same number of steps.
+ * Interleave the steps.
+ * First the top circuit makes its first step.
+ * As soon as it stops, the second one makes its first step.
+ * As soon as that stops, the third one makes its first step.
+ * Then start doing the second step and continue until done.
+ * 
+ * This function changes the following schedules of each LazyStarCircuit component
+ * * stepSchedule
+ * * thinStarColorSchedule
+ * * fatStarColorSchedule 
+ * * circleColorSchedule
+ * 
+ * And the root element's duration is also set by this function.
+ */
 function scratch33() {
   const r = dump({
     className: DurationAgnosticComponent,
