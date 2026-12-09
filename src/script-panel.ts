@@ -25,7 +25,7 @@ export type ScriptButton<T extends Showable> = {
   readonly label: string;
   /** Shown when the mouse is over the button. */
   readonly title?: string;
-  /** A text box next to the button, whose value goes to {@link run}. */
+  /** A text box next to the button, whose value goes to {@link run}.  It keeps what you type across reloads. */
   readonly argument?: {
     readonly initial?: string;
     readonly placeholder?: string;
@@ -58,6 +58,38 @@ function messageFrom(reason: unknown): string {
 }
 
 /**
+ * A text box's value lasts across reloads, in sessionStorage, by the panel's title and the button's label.
+ * Each ⌘S in VS Code reloads the page, and typing the value again each time would get old fast.
+ * Kept with the `initial` it replaced:  when the code's `initial` changes, the code wins.
+ */
+function storageKey(title: string, label: string) {
+  return `script panel:${title}:${label}`;
+}
+
+function loadArgument(title: string, label: string, initial: string): string {
+  try {
+    const saved = JSON.parse(
+      sessionStorage.getItem(storageKey(title, label)) ?? "null",
+    ) as { initial: string; value: string } | null;
+    return saved?.initial === initial ? saved.value : initial;
+  } catch {
+    return initial;
+  }
+}
+
+function saveArgument(
+  title: string,
+  label: string,
+  initial: string,
+  value: string,
+) {
+  sessionStorage.setItem(
+    storageKey(title, label),
+    JSON.stringify({ initial, value }),
+  );
+}
+
+/**
  * One panel object for the life of `component`.  No DOM until `start()`.
  *
  * Each click rebuilds the properties, which restarts the panel.
@@ -75,7 +107,9 @@ export function scriptPanel<T extends Showable>(
   /** The last button's result. */
   let result: { readonly text: string; readonly failed: boolean } | undefined;
   /** Each button's text box value, by index. */
-  const argumentValues = buttons.map(({ argument }) => argument?.initial ?? "");
+  const argumentValues = buttons.map(({ label, argument }) =>
+    loadArgument(title, label, argument?.initial ?? ""),
+  );
 
   function showStatus() {
     if (!statusLine || !status) {
@@ -151,6 +185,12 @@ export function scriptPanel<T extends Showable>(
           input.style.cssText = "flex:1;min-width:0";
           input.addEventListener("input", () => {
             argumentValues[index] = input.value;
+            saveArgument(
+              title,
+              button.label,
+              button.argument?.initial ?? "",
+              input.value,
+            );
           });
           // Enter is the same as the button.
           input.addEventListener("keydown", (event) => {

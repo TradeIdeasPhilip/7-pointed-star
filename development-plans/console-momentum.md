@@ -3,6 +3,9 @@
 Making the JavaScript console feel like the shell, Tcl or a Lisp REPL:  less thinking, more trying.
 
 **Status (2026-12-01):**  ideas from a brainstorm.  Nothing built.
+**2026-12-08:**  the author chose idea 5, the editor as the console:  `src/quick-and-dirty.ts`, rerun by ⌘S, with `src/quick-and-dirty-support.ts`.
+"Whatever time I might have saved at the console by not reloading the entire program, I would have lost more trying to remember syntax that Visual Code would have helped me with."
+No script GUI inside the Visual Editor:  the file is the master.  `commit()` covers part of transactions:  all or nothing, nothing saved when nothing changed, and the old keyframes printed as code to paste back.
 Related:
 - [type-info-for-javascript.md](type-info-for-javascript.md):  `philDebug.globalImport()`, typed JSDoc, the up-arrow example, `getStartTime(n)`.
 - `dump()` and `Rescheduler` in `src/delayed-start-each.ts`, and [library-issues.md](library-issues.md) items 35 and 42.

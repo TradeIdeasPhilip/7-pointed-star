@@ -1,8 +1,13 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-04.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-08.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-08
+
+- `src/quick-and-dirty.ts` and `src/quick-and-dirty-support.ts`:  scripts in a file that reruns on every ⌘S, with `onReload()`, `commit()` and `addButtons()` (CLAUDE.md).
+  `dump()` takes `from`, and a script panel's text box keeps its value across reloads.
 
 ## Done 2026-12-04
 
@@ -23,6 +28,7 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 1. **Quick-script ergonomics** ([type-info-for-javascript.md](type-info-for-javascript.md)).
    Prototype `philDebug.globalImport()`, and typed JSDoc for the `philDebug` commands used most, so code copies between a `.js` file and the console.
+   Not a priority since 2026-12-08:  scripts live in `quick-and-dirty.ts` now.  Still of interest for pure console work.
 2. **Console names that last** ([console-momentum.md](console-momentum.md), "First steps").  Prototype `_`:  plain values and component addresses that survive a reload, and the selection history with it.
    Its transactions, where each retry replaces the last, need named backups a script can make.  0.8.8 has them in the Load dialog only.
 3. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
@@ -41,4 +47,5 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 ## Waiting on the library
 
 - Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
-- library-issues items 8, 13, 20, 42 and 43.
+- A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
+- library-issues items 8, 13, 20, 42, 43 and 46.

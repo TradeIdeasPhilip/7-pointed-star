@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.8 now (installed 2026-12-04).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.9 now (installed 2026-12-08).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -48,6 +48,8 @@ Also in 0.8.8, things this project asked for (the author will try them in the ne
   Console transactions still need a way for a script to make and find one:  `console-momentum.md`.
 * Glitch-free paths:  one warning for the worst path so far, not a stream, from zooming in on a Fourier (Scratch 27).  `philDebug.glitchWarnings`:  "new high", "all" or "off".
 * A Path component, with many colors along the path (`strokeColors()`).  Not used here yet.
+Fixed in 0.8.9, and removed:  44, the timeline reading every audio sample on every frame, which made the top of the Shorts video crawl.
+Waveforms read a min / max summary now, so the cost follows the pixels (library commit 085e920).  The author's quick test passed.
 
 What's next for our panels:  the top of `editor-panels.md`.
 The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the same thing.
@@ -77,11 +79,12 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    The author likes `assertMin` and `assertMax` as a pattern:  a script aimed at one layout fails loudly on the wrong chapter.
    Not ready yet.  Use it in a few more scripts first.  The test:  can it replace `find()` in `eight-pack.ts` and `four-plus-four.ts`?  What's left:
    * **Where to start.**  It always starts at what's chosen in the Edit list.  A button's script gets its scene as an argument, so it needs an optional starting node.
-     Until then, "works on the console and in code" doesn't cover panels.
+     Done here 2026-12-08:  `from`.  The scripts in `quick-and-dirty.ts` need it:  they run on every reload, whatever chapter is chosen.
    * **Where each match is.**  It returns the components, but not their parents or their time.
      `staggeredWithin()` sets keyframes in the chapter's time, and can't check that a Star Circuit isn't inside something that shifts time.
    * **The names you see.**  The console matches the JavaScript class name, `"StarCircuit"`.  The Insert menu says "Star Circuit", the `registryKey`.  Maybe match either.
    * **The error says why.**  "Not enough results." goes on a button's result line without the counts, which only went to `console.error()`.
+     Done here 2026-12-08:  "Not enough results:  found 2, wanted at least 3."
    * **Two jobs.**  With no arguments it prints a summary; with any, it searches.  Maybe two functions in the library.
    * It uses `Map.getOrInsertComputed()`, which is very new.  Check that every browser the library supports has it.
      The library uses it too (Multi Text's formats).  Chrome 158 has it; the headless Chrome 138 used for tests doesn't, so tests add a stand-in.
@@ -104,19 +107,17 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    A design question they raise:  the author had assumed an easing always goes from 0 to 1, with one parameter for the shape of the curve.
    For a zoom, the easing could read the keyframes' two values instead, and need no parameter:  `a · (b/a)^t` is fixed by `a` and `b`.
    Maybe not always the right model, but maybe a common one.
-
-## Performance
-
-44. **The timeline reads every audio sample on every frame.**  Found 2026-12-07 with Chrome's profiler, at the top level of the Shorts video.
-   `_drawWaveform()` in `dev/timeline-display.ts` finds each pixel column's min and max by reading every sample under it.
-   And the animation loop calls `showFrame()` on every tick, even when paused, which redraws the whole timeline (`setPlayMs()` → `_draw()`).
-   The Shorts video has 118 sound clips, about 45 minutes of audio, and at the top level it's all on screen.  Each frame took about 123 ms, 96% of it in `_drawWaveform()`:  about 8 frames a second.
-   Inside one scene it's smaller, but still 21% of the CPU, more than the Star Circuit animation (16%).
-   Zooming out isn't the problem, and limiting it isn't the fix.  The cost should follow the pixels, not the length of the audio.
-   The usual fix (Audacity, every DAW):  once per AudioBuffer, the min and max of each 256 samples, kept in a `WeakMap` (about 4 MB for this video).
-   A column reads that summary in its middle and raw samples only at its two ends, so it's still exact.  Estimated:  a millisecond or two a frame, at any zoom.
-   Smaller, later:  redraw the timeline only when something changed.  Harder, because it counts on the redraws to show values that arrive later, like a waveform that finishes decoding.
-   The trace:  `temporary-for-claude/Trace-20261207T190605.json.gz`, not in git.
+45. **A script can't tell when the Visual Editor is ready, or show a place in it.**  Wanted 2026-12-08, for `src/quick-and-dirty.ts`, whose scripts run on every reload.
+   `canvasRecorder.start()` resolves before the saved state is in.  `initFromDB()` puts it back later, then `restorePlace()` puts back the chapter and the playhead, in a `.then()` nothing outside can wait on.
+   A script that changes something sooner loses the change, or holds components the restore rebuilds (item 42).
+   The author's idea:  "a simple promise that will resolve to the visual editor after it has been initialized."  After `restorePlace()`, maybe resolving to the `VisualEditorAPI`.
+   Then, on that object, a way to show a place:  choose a chapter, select a component, scroll its properties to one schedule.  `findChapter()` already finds a chapter by its path.
+   Then a script can open the editor where its results are, and the GUI needn't save that place itself.
+   The stopgap here:  `editorReady()` in `src/quick-and-dirty-support.ts` waits for the "Loading…" sign (`#canvasLoading`) to be hidden, then 100 ms more.  Delete it when this exists.
+46. **A save turns any easing it doesn't know into "hold", without a word.**  `easeName()` in `src/snapshot.ts` names `ease`, `easeIn` and `easeOut`, and calls every other function "hold".
+   So a keyframe given `easeAndBack`, which the library exports, or a script's own function, animates until the next reload, then holds.
+   Found reading the code on 2026-12-08, while writing `commit()`.  Not seen in the browser.  `commit()` refuses such an easing, and says why.
+   Related:  item 43, and the library's `easing-functions.md`.  Easings with parameters will need a save format anyway.
 
 ## Transcripts
 

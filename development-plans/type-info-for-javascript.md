@@ -81,6 +81,9 @@ In practice I hit the up arrow on the console to repeat this step until I had th
 
 (2026-12-01) What came out of this example:  transactions, so each retry replaces the last, and `_`, names that survive a reload.  See [console-momentum.md](console-momentum.md).
 
+(2026-12-08) The author chose TypeScript files instead:  `src/quick-and-dirty.ts` reruns its scripts on every ⌘S, with VS Code's help as you type.
+`globalImport()` is still of interest for pure console work, but not a priority.
+
 ## Global Import
 
 Old idea.

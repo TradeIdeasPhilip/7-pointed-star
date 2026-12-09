@@ -48,3 +48,8 @@ import "./scratch-27.ts";
 import "./scratch-28.ts";
 import "./scratch-30.ts";
 import "./temp-console.ts";
+
+// MARK: Quick and dirty
+
+// Last, so its scripts can use everything above.  Runs on every reload.
+import "./quick-and-dirty.ts";

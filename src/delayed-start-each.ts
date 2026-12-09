@@ -26,6 +26,11 @@ type ShowableClass<T extends Showable> = abstract new (...args: never) => T;
 
 type DumpFilters = {
   /**
+   * Where to start:  level 0.  By default, the chapter chosen in the Edit list.
+   * A script in `quick-and-dirty.ts` passes the chapter it was given, so it doesn't depend on what's chosen.
+   */
+  from?: Showable;
+  /**
    * Throw an exception if the number of results is less than this.
    * Defaults to allow anything.
    */
@@ -70,7 +75,7 @@ export function dump<T extends Showable>(
 ): T[];
 export function dump(filters?: DumpFilters): Showable[];
 export function dump(filters?: DumpFilters): Showable[] {
-  const top = root();
+  const top = filters?.from ?? root();
   if (!filters) {
     // Print help on the console.
     // This tool is aimed heavily at the console.
@@ -138,11 +143,15 @@ export function dump(filters?: DumpFilters): Showable[] {
     dfs(top, 0);
     if (filters.assertMin !== undefined && result.length < filters.assertMin) {
       console.error(filters, result);
-      throw new Error("Not enough results.");
+      throw new Error(
+        `Not enough results:  found ${result.length}, wanted at least ${filters.assertMin}.`,
+      );
     }
     if (filters.assertMax !== undefined && result.length > filters.assertMax) {
       console.error(filters, result);
-      throw new Error("Too many results.");
+      throw new Error(
+        `Too many results:  found ${result.length}, wanted at most ${filters.assertMax}.`,
+      );
     }
     return result;
   }

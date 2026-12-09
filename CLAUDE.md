@@ -96,6 +96,16 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Both videos import it, so any video can insert or paste any component, and the console commands work in both.  Add each new component, source or command here.  It was `all-components.ts`.
 - `.vscode/components.code-snippets`:  type `newComponent` in a `.ts` file for a new registered component (2026-12-06):  a DurationAgnosticComponent, children allowed, one number schedule, `show()`, the registry entry.
   Type the registry key once, and the class name follows.  The key goes to `super({ registryKey, description })`, as the library's README says, so a subclass can pass its own.  Update it when the library's conventions change.
+- `src/quick-and-dirty.ts`:  the author's scratch file for quick and dirty scripts (2026-12-08).  The file is the master:  edit, ⌘S, and the page reloads and runs them again.  No GUI for scripts:  VS Code is the editor.
+  `setup.ts` imports it last, in both videos.  It starts with the imports, short checklists, and examples kept as `onReload.skip(…)`, so VS Code still type-checks them.
+  Three ways to run a script:  on every reload (`onReload()`), from the console (`philDebug.qd_name`), or from a button (`addButtons()`).  Clean it up after the muse is done:  a script that earns a place gets its own file.
+- `src/quick-and-dirty-support.ts`:  the tools for that file.  Small on purpose; grow them after real use.
+  `onReload({ video, chapter?, label? }, script)`:  after every reload, once the Visual Editor is ready.  `video` is required, "main", "shorts" or "any":  both videos have "Scratch 1" to "Scratch 13", and a script for one must never change the other.
+  `editorReady()` is a stopgap until the library says when it's ready (library-issues item 45):  it waits for the "Loading…" sign to go, then 100 ms.
+  `chapter(name)`, by the name in the Edit list, anywhere in the video.  `wholeVideo()`.  `addButtons({ video, chapter }, …)`, a script panel on a chapter, by name.
+  `commit(change(schedule, keyframes), …)`:  checks everything, then changes everything, all or nothing.  A table of problems, then a throw.
+  The checks:  the schedule is in the video now (item 42), not twice, not empty, finite times in order, the right kind of value (no NaN), and an easing a save keeps (item 46).
+  Keyframes already the same aren't touched, and with nothing new nothing is saved, so a script on every reload doesn't fill the Load history.  It prints the old and new keyframes as code (`keyframesToCode()`), and exports `hold`, so a paste puts them back.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.
@@ -231,6 +241,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Shown with that scene's properties, and only that scene's:  a pasted copy doesn't get the panel.  A button may throw; the message goes on the result line.
   After a button, `refreshGUI("properties")`:  it saves, redraws, keeps the selection, and makes one undo step.  So buttons change values only, never add or remove components.
   That rebuild restarts the panel, so the result line and the text boxes' values live in the panel object.
+  A text box also keeps its value across reloads, in sessionStorage, until the code's `initial` changes (2026-12-08):  every ⌘S reloads the page.
 - `src/eight-pack.ts`:  eight copies of one circuit, like ✶37.  Each holds its first, second and third term groups for the end, or not:  2 × 2 × 2.
   Bright or dark circle, fat star and thin star show the three choices.  Empty term groups keep them in step, so all eight share one plain Step.
   `fillEightPack()` builds one in a scene (Scratch 4 in the Shorts), and `addEightPackPanel()` gives it buttons:  Set Term Groups, Set Steps, Set Circuit.
@@ -257,6 +268,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The same frequency works as in Scratch 28.  Any other step starts and ends together.  One `console.table()`, a row for each step where both add one term.  Skip is blank, or why that step keeps the normal timing:  "😀" (step 0, only a circle, where it was a bit distracting), "0" (a frequency or amplitude of 0) or "+/-" (opposite directions).
 - `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.
   `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.
+  `from` starts somewhere else, like the chapter a script in `quick-and-dirty.ts` was given.  An assertion's error has the counts.
   The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
   A prototype for the library (`library-issues.md`, item 35).
   In code, pass the class, `dump({ className: StarCircuit })`, and the result is typed.  On the console, its name as a string.
@@ -307,6 +319,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   - `todo.md`:  what's left that this project can do by itself, easiest first, each item linking to its plan.  Start here.
   - `library-issues.md`:  problems found in canvas-recorder-lib.  Add to it; don't stop to fix the library unless it's urgent.
   - `console-momentum.md`:  making the console feel like the shell or a Lisp REPL.  Transactions (each retry replaces the last), `_` (names that survive a reload), a panel that shows them.  Ideas only.
+    2026-12-08:  the author chose idea 5, the editor as the console:  `src/quick-and-dirty.ts`.
   - `enumerate-all-circuits.md`:  options for computing every circuit's Fourier terms and storing them to search.  Not started.
   - `3d-euler-circuits.md`:  the author's idea for a 3D reference image.  Far in the future.
   - `3d-projection.md`:  projecting paths and wireframes as vectors, never a rendered texture.  Camera, clipping, hidden parts, surfaces, and a flat earth that rolls up into a globe.  Discussion only, no code yet.
