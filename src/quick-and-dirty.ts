@@ -32,7 +32,6 @@ import {
   zip,
 } from "phil-lib/misc";
 import { root } from "./console-support";
-import { dump } from "./delayed-start-each";
 import { NAMED_CIRCUITS_7, parseCircuit7 } from "./euler-circuits";
 import {
   addButtons,
@@ -40,6 +39,7 @@ import {
   change,
   chapter,
   commit,
+  dump,
   hold,
   keyframesToCode,
   onReload,

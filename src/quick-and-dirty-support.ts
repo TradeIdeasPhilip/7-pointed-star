@@ -5,6 +5,8 @@
  * * {@link chapter}:  a chapter by the name the Edit list shows, anywhere in this video.
  * * {@link change} and {@link commit}:  check every new schedule, then change them all, save once, and print before and after.
  * * {@link addButtons}:  buttons, each with an optional text box, with one chapter's properties.
+ * * {@link dump}:  search a chapter by level, Name and class.  `philDebug.ve_dump()` on the console.
+ * * {@link withSchedule} and {@link dumpSchedules}:  the components {@link dump} finds that have a schedule, by its name and type.
  *
  * Small on purpose.  Grow them after real use, not before.
  * @module
@@ -18,8 +20,8 @@ import {
   type TimedKeyframe,
 } from "canvas-recorder-lib";
 import { easeName } from "canvas-recorder-lib/src/snapshot";
-import { philDebug } from "canvas-recorder-lib/src/utility";
-import { saveOutsideChanges } from "./console-support";
+import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
+import { root, saveOutsideChanges } from "./console-support";
 import { scriptPanel, type ScriptPanelOptions } from "./script-panel";
 
 // MARK: Videos
@@ -460,3 +462,217 @@ export function commit(...changes: Change[]): string {
   }
   return summary;
 }
+
+// MARK: dumpSchedules
+
+/**
+ * A component's schedule, found by its description and type.
+ * @param name The schedule's `description`, the name it's saved under.
+ * @param type `"number"`, `"color"`, …  Picks the result's type:  `"number"` gives a `TimedKeyframe<number>[]` schedule.
+ * @returns The first match, or `undefined`.
+ */
+function getSchedule<T extends ScheduleInfo["type"]>(
+  showable: Showable,
+  name: string,
+  type: T,
+) {
+  // A generic T doesn't narrow on its own, so the predicate says what the test checks.
+  return showable.schedules?.find(
+    (schedule): schedule is Extract<ScheduleInfo, { type: T }> =>
+      schedule.description == name && schedule.type == type,
+  );
+}
+
+/**
+ * Every component {@link dump} finds that has this schedule, and the schedule.
+ * @param name The schedule's `description`.
+ * @param type `"number"`, `"color"`, …  Picks the schedule's type, as in {@link getSchedule}.
+ * @param filters Passed to {@link dump} as is.  `{}`, the default, is the whole chosen chapter, the chapter itself included.
+ * A script passes `from`, the chapter it was given, so it doesn't depend on what's chosen.
+ */
+export function withSchedule<T extends ScheduleInfo["type"]>(
+  name: string,
+  type: T,
+  filters: DumpFilters = {},
+) {
+  return dump(filters).flatMap((child) => {
+    const schedule = getSchedule(child, name, type);
+    return schedule ? [{ child, schedule }] : [];
+  });
+}
+philDebug.withSchedule = withSchedule;
+
+/**
+ * For the console:  one ready-to-paste {@link withSchedule} line for each kind of schedule {@link dump} finds, with how many there are.
+ * @param filters Passed to {@link dump} as is, and repeated in each line.
+ * `from` can't be pasted, so it's left out of the lines, and a class becomes its name.
+ */
+function dumpSchedules(filters: DumpFilters = {}) {
+  const counts = new ArrayMap<{ description: string; type: string }, number>(
+    (a, b) => a.description == b.description && a.type == b.type,
+  );
+  dump(filters).forEach((child) => {
+    child.schedules?.forEach(({ description, type }) => {
+      const key = { description, type };
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    });
+  });
+  const { from: _from, ...forPasting } = filters;
+  const filtersText =
+    Object.keys(forPasting).length == 0
+      ? ""
+      : `, ${JSON.stringify(forPasting, (_key, value) =>
+          typeof value == "function" ? value.name : value,
+        )}`;
+  const samples = counts
+    .entries()
+    .map(
+      ([{ description, type }, count]) =>
+        `philDebug.withSchedule(${JSON.stringify(description)}, ${JSON.stringify(type)}${filtersText}); // ${count}`,
+    )
+    .toArray()
+    .join("\n");
+  console.log(samples);
+}
+philDebug.dumpSchedules = dumpSchedules;
+
+// MARK: dump()
+
+/** A class of components.  `abstract`, so an abstract base class works too, like `DurationAgnosticComponent`. */
+type ShowableClass<T extends Showable> = abstract new (...args: never) => T;
+
+export type DumpFilters = {
+  /**
+   * Where to start:  level 0.  By default, the chapter chosen in the Edit list.
+   * A script in `quick-and-dirty.ts` passes the chapter it was given, so it doesn't depend on what's chosen.
+   */
+  from?: Showable;
+  /**
+   * Throw an exception if the number of results is less than this.
+   * Defaults to allow anything.
+   */
+  assertMin?: number;
+  /**
+   * Throw an exception if the number of results is greater than this.
+   * Defaults to allow anything.
+   */
+  assertMax?: number;
+  /**
+   * 0 matches the root of the tree.
+   * 1 is the root's direct descendants.
+   * `undefined` matches anything.
+   */
+  level?: number;
+  /**
+   * This corresponds to the "Name" field on the GUI and the `Showable.userEditableDescription` field in the code.
+   * `undefined` matches anything.
+   */
+  name?: string;
+  /**
+   * We focus on the name of the class because this is aimed at the console, and the class definitions are not usually available.
+   * A string matches the class's name exactly.
+   *
+   * In code, pass the class itself:  `dump({ className: StarCircuit })`.
+   * That matches with `instanceof`, so subclasses count, and the result is typed:  `StarCircuit[]`.
+   */
+  className?: string | ShowableClass<Showable>;
+};
+
+/**
+ * Search for components in the current chapter.
+ * @param filters What to search for.
+ * The filters are and'ed together.
+ * `{}` Requests the entire tree.
+ * @returns A list of matches.
+ * If called with no arguments it will dump useful status on the console.
+ * @throws If a requested assertion fails, or the Visual Editor isn't open.
+ */
+export function dump<T extends Showable>(
+  filters: DumpFilters & { readonly className: ShowableClass<T> },
+): T[];
+export function dump(filters?: DumpFilters): Showable[];
+export function dump(filters?: DumpFilters): Showable[] {
+  const top = filters?.from ?? root();
+  if (!filters) {
+    // Print help on the console.
+    // This tool is aimed heavily at the console.
+    const functionName = "philDebug.ve_dump";
+    let message = "";
+    message += `${functionName}(); // for a summary.\n`;
+    message += `${functionName}({}); // for all nodes.\n`;
+    const byLevel = new Map<number, Showable[]>();
+    const byName = new Map<string, Showable[]>();
+    const byClassName = new Map<string, Showable[]>();
+    function dfs(node: Showable, level: number) {
+      const name = node.userEditableDescription ?? "";
+      const className = node.constructor.name;
+      byLevel.getOrInsertComputed(level, () => []).push(node);
+      byName.getOrInsertComputed(name, () => []).push(node);
+      byClassName.getOrInsertComputed(className, () => []).push(node);
+      node.children?.forEach(({ child }) => {
+        dfs(child, level + 1);
+      });
+    }
+    dfs(top, 0);
+    // JSON.stringify() quotes the strings, so each line can be pasted back in.
+    byLevel.forEach((matches, level) => {
+      message += `${functionName}({level: ${level}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
+    });
+    byName.forEach((matches, name) => {
+      message += `${functionName}({name: ${JSON.stringify(name)}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
+    });
+    byClassName.forEach((matches, className) => {
+      message += `${functionName}({className: ${JSON.stringify(className)}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
+    });
+    console.log(message);
+    return [];
+  } else {
+    const result = new Array<Showable>();
+    const filterLevel = filters.level;
+    const filterName = filters.name;
+    const filterClass = filters.className;
+    function classMatches(node: Showable) {
+      if (filterClass === undefined) {
+        return true;
+      } else if (typeof filterClass === "string") {
+        return filterClass === node.constructor.name;
+      } else {
+        return node instanceof filterClass;
+      }
+    }
+    function dfs(node: Showable, level: number) {
+      // Test node.
+      if (
+        (filterLevel === level || filterLevel === undefined) &&
+        (filterName === undefined ||
+          filterName === (node.userEditableDescription ?? "")) &&
+        classMatches(node)
+      ) {
+        result.push(node);
+      }
+      // Test node's children.
+      if (filterLevel === undefined || filterLevel > level) {
+        node.children?.forEach(({ child }) => {
+          dfs(child, level + 1);
+        });
+      }
+    }
+    dfs(top, 0);
+    if (filters.assertMin !== undefined && result.length < filters.assertMin) {
+      console.error(filters, result);
+      throw new Error(
+        `Not enough results:  found ${result.length}, wanted at least ${filters.assertMin}.`,
+      );
+    }
+    if (filters.assertMax !== undefined && result.length > filters.assertMax) {
+      console.error(filters, result);
+      throw new Error(
+        `Too many results:  found ${result.length}, wanted at most ${filters.assertMax}.`,
+      );
+    }
+    return result;
+  }
+}
+
+// TODO Move this into the library as philDebug.VisualEditor.dump.
+philDebug.ve_dump = dump;

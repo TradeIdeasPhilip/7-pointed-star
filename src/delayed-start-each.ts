@@ -1,6 +1,6 @@
 /**
  * Quick and dirty console commands, promoted to code.
- * * `philDebug.ve_dump()`:  search the chosen chapter's components.  With no arguments, a summary of ready-to-paste searches.
+ * `dump()`, `philDebug.ve_dump()`, was here.  It's in `quick-and-dirty-support.ts` now.
  * * `philDebug.staggeredWithin(numberOfSteps)`:  the chapter's Star Circuits start one after another, then finish together.
  * @module
  */
@@ -14,151 +14,11 @@ import {
 } from "canvas-recorder-lib";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
+import { dump } from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
 import { only, makeLinear, sum, assertClass } from "phil-lib/misc";
 import { ZoomIntoCircle } from "./text-warps";
 import { zipper } from "canvas-recorder-lib/src/zipper";
-
-// MARK: dump()
-
-/** A class of components.  `abstract`, so an abstract base class works too, like `DurationAgnosticComponent`. */
-type ShowableClass<T extends Showable> = abstract new (...args: never) => T;
-
-type DumpFilters = {
-  /**
-   * Where to start:  level 0.  By default, the chapter chosen in the Edit list.
-   * A script in `quick-and-dirty.ts` passes the chapter it was given, so it doesn't depend on what's chosen.
-   */
-  from?: Showable;
-  /**
-   * Throw an exception if the number of results is less than this.
-   * Defaults to allow anything.
-   */
-  assertMin?: number;
-  /**
-   * Throw an exception if the number of results is greater than this.
-   * Defaults to allow anything.
-   */
-  assertMax?: number;
-  /**
-   * 0 matches the root of the tree.
-   * 1 is the root's direct descendants.
-   * `undefined` matches anything.
-   */
-  level?: number;
-  /**
-   * This corresponds to the "Name" field on the GUI and the `Showable.userEditableDescription` field in the code.
-   * `undefined` matches anything.
-   */
-  name?: string;
-  /**
-   * We focus on the name of the class because this is aimed at the console, and the class definitions are not usually available.
-   * A string matches the class's name exactly.
-   *
-   * In code, pass the class itself:  `dump({ className: StarCircuit })`.
-   * That matches with `instanceof`, so subclasses count, and the result is typed:  `StarCircuit[]`.
-   */
-  className?: string | ShowableClass<Showable>;
-};
-
-/**
- * Search for components in the current chapter.
- * @param filters What to search for.
- * The filters are and'ed together.
- * `{}` Requests the entire tree.
- * @returns A list of matches.
- * If called with no arguments it will dump useful status on the console.
- * @throws If a requested assertion fails, or the Visual Editor isn't open.
- */
-export function dump<T extends Showable>(
-  filters: DumpFilters & { readonly className: ShowableClass<T> },
-): T[];
-export function dump(filters?: DumpFilters): Showable[];
-export function dump(filters?: DumpFilters): Showable[] {
-  const top = filters?.from ?? root();
-  if (!filters) {
-    // Print help on the console.
-    // This tool is aimed heavily at the console.
-    const functionName = "philDebug.ve_dump";
-    let message = "";
-    message += `${functionName}(); // for a summary.\n`;
-    message += `${functionName}({}); // for all nodes.\n`;
-    const byLevel = new Map<number, Showable[]>();
-    const byName = new Map<string, Showable[]>();
-    const byClassName = new Map<string, Showable[]>();
-    function dfs(node: Showable, level: number) {
-      const name = node.userEditableDescription ?? "";
-      const className = node.constructor.name;
-      byLevel.getOrInsertComputed(level, () => []).push(node);
-      byName.getOrInsertComputed(name, () => []).push(node);
-      byClassName.getOrInsertComputed(className, () => []).push(node);
-      node.children?.forEach(({ child }) => {
-        dfs(child, level + 1);
-      });
-    }
-    dfs(top, 0);
-    // JSON.stringify() quotes the strings, so each line can be pasted back in.
-    byLevel.forEach((matches, level) => {
-      message += `${functionName}({level: ${level}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
-    });
-    byName.forEach((matches, name) => {
-      message += `${functionName}({name: ${JSON.stringify(name)}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
-    });
-    byClassName.forEach((matches, className) => {
-      message += `${functionName}({className: ${JSON.stringify(className)}, assertMin: ${matches.length}, assertMax: ${matches.length}});\n`;
-    });
-    console.log(message);
-    return [];
-  } else {
-    const result = new Array<Showable>();
-    const filterLevel = filters.level;
-    const filterName = filters.name;
-    const filterClass = filters.className;
-    function classMatches(node: Showable) {
-      if (filterClass === undefined) {
-        return true;
-      } else if (typeof filterClass === "string") {
-        return filterClass === node.constructor.name;
-      } else {
-        return node instanceof filterClass;
-      }
-    }
-    function dfs(node: Showable, level: number) {
-      // Test node.
-      if (
-        (filterLevel === level || filterLevel === undefined) &&
-        (filterName === undefined ||
-          filterName === (node.userEditableDescription ?? "")) &&
-        classMatches(node)
-      ) {
-        result.push(node);
-      }
-      // Test node's children.
-      if (filterLevel === undefined || filterLevel > level) {
-        node.children?.forEach(({ child }) => {
-          dfs(child, level + 1);
-        });
-      }
-    }
-    dfs(top, 0);
-    if (filters.assertMin !== undefined && result.length < filters.assertMin) {
-      console.error(filters, result);
-      throw new Error(
-        `Not enough results:  found ${result.length}, wanted at least ${filters.assertMin}.`,
-      );
-    }
-    if (filters.assertMax !== undefined && result.length > filters.assertMax) {
-      console.error(filters, result);
-      throw new Error(
-        `Too many results:  found ${result.length}, wanted at most ${filters.assertMax}.`,
-      );
-    }
-    return result;
-  }
-}
-
-// TODO Move this into the library as philDebug.VisualEditor.dump.
-philDebug.ve_dump = dump;
 
 // MARK: staggeredWithin()
 

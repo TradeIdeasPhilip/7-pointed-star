@@ -106,6 +106,13 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `commit(change(schedule, keyframes), …)`:  checks everything, then changes everything, all or nothing.  A table of problems, then a throw.
   The checks:  the schedule is in the video now (item 42), not twice, not empty, finite times in order, the right kind of value (no NaN), and an easing a save keeps (item 46).
   Keyframes already the same aren't touched, and with nothing new nothing is saved, so a script on every reload doesn't fill the Load history.  It prints the old and new keyframes as code (`keyframesToCode()`), and exports `hold`, so a paste puts them back.
+  `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.  Moved here from `delayed-start-each.ts` (2026-12-10).
+  `from` starts somewhere else, like the chapter a script was given.  An assertion's error has the counts.
+  The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
+  A prototype for the library (`library-issues.md`, item 35).
+  In code, pass the class, `dump({ className: StarCircuit })`, and the result is typed.  On the console, its name as a string.
+  `withSchedule(name, type, filters = {})` (`philDebug.withSchedule`):  the components `dump(filters)` finds with that schedule, each with the schedule, typed by `type`.
+  `dumpSchedules(filters = {})` (`philDebug.dumpSchedules`) prints a ready-to-paste `withSchedule()` line for each kind of schedule, with counts.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.
@@ -255,7 +262,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The Star Circuit's Step is the master.  `philDebug.scratch27(lineWidthAtZoom1 = 0.075)` gives the Slide's 𝓐 two rows for each hold in Step (two or more keyframes in a row with the same value), at its start and end.
   A function, not a class like `Rescheduler`:  one setting, so nothing to keep between runs.
   Only 𝓐's times change; its values are the author's.  Missing rows are added at zoom 1.  Extra rows, and a zoom that changes while Step moves, are console warnings.
-  Fourier Line Width is rewritten each time:  `lineWidthAtZoom1` (0.075) / 𝓐 at each of 𝓐's rows.  Any chapter with one Slide and one Star Circuit.  It imports `dump()` from `delayed-start-each.ts`.
+  Fourier Line Width is rewritten each time:  `lineWidthAtZoom1` (0.075) / 𝓐 at each of 𝓐's rows.  Any chapter with one Slide and one Star Circuit.  It imports `dump()` from `quick-and-dirty-support.ts`.
 - `src/scratch-28.ts`:  `philDebug.scratch28()`, for Scratch 28 in the Shorts:  three Star Circuits from `npm run fourier-analysis` ("Shared frequencies") that draw the same frequency at the same time.
   The file is the master for their Circuit, Term Groups and Step, and the chapter's Min Duration (`duration`, 90 s).  Edits to those in the GUI are overwritten.
   In each shared step, each circuit gets a head start, so all three new terms point the same way.  Less than one turn of the term:  `1/|f|` of the sweep, whose length comes from `getFrameRules()` (`r = 0.2 / |f|`).
@@ -266,12 +273,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In a step where each adds one term, turning the same way, the one farther from 0 takes the whole step, and the other runs faster, starting later and ending sooner, in phase.
   A step turns its term `|f| + 0.4` times (the sweep's margins), so 2 against 3 runs 2.4 / 3.4 of the step, not 2/3.  Within 1° in the real animation.
   The same frequency works as in Scratch 28.  Any other step starts and ends together.  One `console.table()`, a row for each step where both add one term.  Skip is blank, or why that step keeps the normal timing:  "😀" (step 0, only a circle, where it was a bit distracting), "0" (a frequency or amplitude of 0) or "+/-" (opposite directions).
-- `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.
-  `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.
-  `from` starts somewhere else, like the chapter a script in `quick-and-dirty.ts` was given.  An assertion's error has the counts.
-  The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
-  A prototype for the library (`library-issues.md`, item 35).
-  In code, pass the class, `dump({ className: StarCircuit })`, and the result is typed.  On the console, its name as a string.
+- `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.  `dump()` was here until 2026-12-10.
   `staggeredWithin(numberOfSteps, staggerInSteps = 0.1)` (`philDebug.staggeredWithin`) rewrites every Star Circuit's Step.
   Each of the first `numberOfSteps` steps is staggered:  the circuits start it one after another, and all finish it, plus one more delay, before any starts the next.
   Then the rest run together to the end of the chapter.  Every step takes the same time.  The delay is a fraction of a step.

@@ -35,7 +35,7 @@ import {
 } from "phil-lib/misc";
 import { coloredSource } from "./colored-fourier";
 import { root, saveOutsideChanges } from "./console-support";
-import { dump } from "./delayed-start-each";
+import { dump } from "./quick-and-dirty-support";
 import { parseCircuit7 } from "./euler-circuits";
 import { StarCircuit } from "./star-circuit";
 

@@ -27,7 +27,7 @@
 import { SlideComponent, TimedKeyframe } from "canvas-recorder-lib";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { saveOutsideChanges } from "./console-support";
-import { dump } from "./delayed-start-each";
+import { dump } from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
 
 // MARK: Pure
