@@ -1,8 +1,13 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-08.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-11.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-11
+
+- `src/fourier-sounds.ts`:  sounds for Star Circuits, a box of crayons, with up and down voices for terms that turn opposite ways.  CC0 samples in `public/sounds/`.
+  Examples in `quick-and-dirty.ts`, all skipped:  Scratch 35 first, then 36, then 37 once Scratch 33 is pasted into it.
 
 ## Done 2026-12-08
 
@@ -49,3 +54,4 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 - Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
 - A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
 - library-issues items 8, 13, 20, 42, 43 and 46.
+- Stereo, and a typed way for a script to provide a sound:  library-issues items 47 and 48.

@@ -1,0 +1,1042 @@
+/**
+ * Sounds for Star Circuits:  a box of crayons.  A prototype, quick and dirty on purpose.
+ *
+ * Sound is added after the fact, by a script, never by the components.  The usual way, in `quick-and-dirty.ts`:
+ * ```ts
+ * onReload({ video: "shorts", chapter: "Scratch 35" }, async (scene) => {
+ *   const top = only(dump({ from: scene, name: "Top Fourier", className: StarCircuit }));
+ *   console.log(await fourierSounds(top, onTurns(arpeggio(SAMPLES.marimba)), "marimba"));
+ * });
+ * ```
+ * On the console, with a Star Circuit selected:  `philDebug.qd_sounds.events()`, `philDebug.qd_sounds.play(philDebug.qd_sounds.kit.bells)`,
+ * `philDebug.qd_sounds.clear()`.
+ *
+ * **When.**  Each term a step adds turns `|f|` times during that step.
+ * A front sweeps along the curve's `t`, from `-r` to `1 + r` as the step goes from 0 to 1, with `r = 0.2 / |f|` for the step's first term (`getFrameRules()` in `colored-fourier.ts`).
+ * Turn `k` ends when the front reaches `t = k / |f|`.  That's when a hit plays:  the end of each turn, "the end of the slot".
+ * The times come from Step itself, so the sounds speed up and slow down with its easing, as the picture does.  Phase is ignored.  Frequency 0 is skipped.
+ *
+ * **Which way.**  f > 0 turns clockwise on screen, the same way as 0 → 1 (y points down).
+ * {@link settings}`.downWhen` picks the terms that get a voice's "down" version.  The author's choice:  f > 0 goes down.
+ *
+ * **Generated sounds** live only in memory.  {@link render} hands the samples to the library's soundtrack, `philDebug.soundtrack.provide()`, under a made-up URL:
+ * `generated:<name>?<hash of the samples>`.  The same sound gets the same URL, so a script that runs on every reload saves nothing new.
+ * After a reload the soundtrack tries to fetch that URL itself, and shows ⚠ until the script runs again (library-issues item 48).
+ * So a script that makes sounds belongs in `onReload()`.  When you're done with it, {@link clearSounds}.
+ *
+ * **Mono.**  Everything in the library is mono, live and saved (library-issues item 47), so there's no panning yet.
+ *
+ * **Samples** are in `public/sounds/`, CC0, from VCSL.  See `public/sounds/README.md` for each one's source, pitch and on-screen credit.
+ *
+ * **Later crayons,** not built:
+ * - The star as a timbre:  a `PeriodicWave` made from the circuit's own terms.
+ * - For the lowest frequencies, follow the term itself, phase included:  pan by x and filter by y.  Waits on stereo, item 47.
+ * @module
+ */
+
+import {
+  displayName,
+  type NumberScheduleInfo,
+  orderTerms,
+  parseTermGroups,
+  type Showable,
+  type SoundClip,
+} from "canvas-recorder-lib";
+import {
+  SAMPLE_RATE,
+  type Soundtrack,
+} from "canvas-recorder-lib/dev/soundtrack";
+import { philDebug } from "canvas-recorder-lib/src/utility";
+import { initializedArray, sum } from "phil-lib/misc";
+import { root, saveOutsideChanges } from "./console-support";
+import { StarCircuit } from "./star-circuit";
+
+// MARK: Settings
+
+/**
+ * Change these freely.  `philDebug.qd_sounds.settings` on the console is this same object.
+ */
+export const settings = {
+  /**
+   * A term with all of the amplitude would play at this volume.  Each term gets this × √share.
+   * The mixer adds every clip, the voiceover included, and clips at ±1.
+   */
+  masterGain: 0.5,
+  /** Terms with less of the total amplitude than this make no sound.  0.001 is 0.1%. */
+  minShare: 0.001,
+  /** {@link auto} hums instead of hitting when a term turns faster than this, in turns per second. */
+  humFromTurnsPerSecond: 15,
+  /** The hum is the turn rate, this many octaves up.  Phones play almost nothing below about 150 Hz. */
+  humOctaves: 2,
+  /**
+   * A hit dies away with a time constant of this share of the time to the next hit, so fast hits don't smear.
+   * ⅓ leaves 5% when the next one starts.  The last hit of each term rings out.
+   */
+  decayShare: 1 / 3,
+  /** How long a render runs past the end of the last step, so the long sounds can ring. */
+  tailMs: 4000,
+  /** Which terms get the "down" version of a voice with a direction. */
+  downWhen: (frequency: number) => frequency > 0,
+};
+
+/** The samples in `public/sounds/`.  Pitches are what they sound, measured.  See `public/sounds/README.md`. */
+export const SAMPLES = {
+  bassDrum: "./sounds/bass-drum.flac",
+  crashCymbal: "./sounds/crash-cymbal.flac",
+  fingerCymbals: "./sounds/finger-cymbals.flac",
+  /** C6, 1046.5 Hz. */
+  glockenspiel: "./sounds/glockenspiel-c6.flac",
+  gong: "./sounds/gong.flac",
+  /** C5, 523.25 Hz. */
+  marimba: "./sounds/marimba-c5.flac",
+  triangle: "./sounds/triangle.flac",
+  /** A5, 880 Hz. */
+  tubularBell: "./sounds/tubular-bell-a5.flac",
+  woodblock: "./sounds/woodblock.flac",
+} as const;
+
+// MARK: When the terms turn
+
+/** One term that one step adds, and when it turns. */
+export type TermEvent = {
+  /** Which step adds it.  0 is the step from a dot to the first group. */
+  readonly step: number;
+  /** Its number in Term Groups:  0 is the largest. */
+  readonly rank: number;
+  readonly frequency: number;
+  /** Its share of the total amplitude, 0 to 1, as in the step panel. */
+  readonly share: number;
+  readonly phase: number;
+  /** `|frequency|`:  how many times it turns in its step. */
+  readonly turns: number;
+  /** Play the "down" version of a voice with a direction.  See {@link settings}`.downWhen`. */
+  readonly down: boolean;
+  /** When the step starts and ends, in the circuit's own ms.  The turns are a little inside that. */
+  readonly stepStartMs: number;
+  readonly stepEndMs: number;
+  /**
+   * When the term is `x` turns in, in the circuit's own ms.
+   * 0 is the start of its first turn, and {@link turns} is the end of its last.  Fractions work.
+   */
+  msAtTurn(x: number): number;
+};
+
+/**
+ * When Step first passes `value` on its way up:  the first rising stretch between two keyframes that crosses it.
+ * Bisection, so any easing works, as long as it doesn't go back on itself.
+ * @param leaving At a value Step holds for a while, the moment it leaves, not the moment it arrives.  For the start of a step.
+ * @returns undefined if Step never gets there going up.
+ */
+function whenStepReaches(
+  schedule: NumberScheduleInfo,
+  value: number,
+  leaving = false,
+): number | undefined {
+  const keyframes = [...schedule.schedule].sort((a, b) => a.time - b.time);
+  for (let i = 0; i + 1 < keyframes.length; i++) {
+    const from = keyframes[i]!;
+    const to = keyframes[i + 1]!;
+    if (!(to.time > from.time && to.value > from.value)) {
+      continue;
+    }
+    const inside = leaving
+      ? from.value <= value && value < to.value
+      : from.value < value && value <= to.value;
+    if (!inside) {
+      continue;
+    }
+    if (from.value == value) {
+      return from.time;
+    }
+    if (to.value == value) {
+      return to.time;
+    }
+    let low = from.time;
+    let high = to.time;
+    for (let j = 0; j < 50; j++) {
+      const middle = (low + high) / 2;
+      if (schedule.at(middle) >= value) {
+        high = middle;
+      } else {
+        low = middle;
+      }
+    }
+    return high;
+  }
+  return undefined;
+}
+
+/**
+ * Every term the circuit's steps add, with when it turns.  In the order Step adds them.
+ * Uses Circuit and Term Groups at 0 ms.  Skips frequency 0, and steps Step never takes.
+ * @throws If the circuit doesn't parse.
+ */
+export function termEvents(circuit: StarCircuit): TermEvent[] {
+  const terms = circuit.fourierTermsAt(0);
+  if (typeof terms == "string") {
+    throw new Error(`${displayName(circuit)}:  ${terms}`);
+  }
+  const total = sum(terms.map((term) => term.amplitude));
+  const { terms: ordered, keyframes } = orderTerms(
+    terms,
+    parseTermGroups(circuit.termGroupsSchedule.at(0), terms.length).groups,
+  );
+  const stepSchedule = circuit.stepSchedule;
+  const result: TermEvent[] = [];
+  for (let step = 0; step + 1 < keyframes.length; step++) {
+    const added = ordered.slice(keyframes[step], keyframes[step + 1]);
+    if (added.length == 0) {
+      continue;
+    }
+    const stepStartMs = whenStepReaches(stepSchedule, step, true);
+    const stepEndMs = whenStepReaches(stepSchedule, step + 1);
+    if (stepStartMs === undefined || stepEndMs === undefined) {
+      continue;
+    }
+    // As in getFrameRules():  the step's first term sets how wide the front is.
+    const r = 0.2 / (Math.abs(added[0].frequency) || 1);
+    for (const term of added) {
+      const turns = Math.abs(term.frequency);
+      if (turns == 0) {
+        continue;
+      }
+      result.push({
+        step,
+        // orderTerms() returns the same objects, only reordered.
+        rank: terms.indexOf(term),
+        frequency: term.frequency,
+        share: term.amplitude / total,
+        phase: term.phase,
+        turns,
+        down: settings.downWhen(term.frequency),
+        stepStartMs,
+        stepEndMs,
+        msAtTurn(x) {
+          // Always strictly between step and step + 1, so a hold at either end can't confuse it.
+          const progress = (x / turns + r) / (1 + 2 * r);
+          return whenStepReaches(stepSchedule, step + progress) ?? stepEndMs;
+        },
+      });
+    }
+  }
+  return result;
+}
+
+/** One row of `philDebug.qd_sounds.events()`. */
+function eventRow(event: TermEvent) {
+  const start = event.msAtTurn(0);
+  const end = event.msAtTurn(event.turns);
+  return {
+    step: event.step,
+    rank: event.rank,
+    frequency: event.frequency,
+    share: Number(event.share.toFixed(4)),
+    "start ms": Math.round(start),
+    "end ms": Math.round(end),
+    "turns / s": Number(((event.turns / (end - start)) * 1000).toFixed(1)),
+    direction: event.down ? "down" : "up",
+  };
+}
+
+// MARK: Clips
+
+/** Every clip these scripts add starts its notes with this, so {@link clearSounds} can find it. */
+const MARKER = "♪ fourier-sounds";
+
+function noteFor(label: string) {
+  return `${MARKER} ${label}`;
+}
+
+function isOurs(clip: SoundClip, label?: string) {
+  return label === undefined
+    ? (clip.notes?.startsWith(MARKER) ?? false)
+    : clip.notes === noteFor(label);
+}
+
+/** For comparing clips, whatever order their keys were saved in. */
+function clipKey(clip: SoundClip) {
+  return JSON.stringify([
+    clip.source,
+    clip.startMsIntoScene,
+    clip.startMsIntoClip,
+    clip.lengthMs,
+    clip.notes,
+  ]);
+}
+
+/** Tell the Visual Editor:  play the new clips, and save. */
+function soundsChanged() {
+  philDebug.VisualEditor?.refreshGUI("sound");
+  saveOutsideChanges();
+}
+
+/**
+ * Replace the clips with this label on `owner`.  Other clips, the voiceover included, stay.
+ * When nothing changed, nothing is saved, so a script that runs on every reload doesn't fill the Load history.
+ * @returns true if something changed, and was saved.
+ */
+export function setSounds(
+  owner: Showable,
+  label: string,
+  clips: readonly SoundClip[],
+): boolean {
+  const existing = owner.soundClips ?? [];
+  const fresh = clips.map((clip) => ({ ...clip, notes: noteFor(label) }));
+  const before = existing.filter((clip) => isOurs(clip, label)).map(clipKey);
+  if (JSON.stringify(before) == JSON.stringify(fresh.map(clipKey))) {
+    return false;
+  }
+  const kept = existing.filter((clip) => !isOurs(clip, label));
+  owner.soundClips ??= [];
+  // In place, as the library does:  the editor may be holding this array.
+  owner.soundClips.splice(0, Infinity, ...kept, ...fresh);
+  soundsChanged();
+  return true;
+}
+
+/**
+ * Remove every clip these scripts added, anywhere under `from`.  Hand-placed clips and the voiceover stay.
+ * @param from By default, the chapter chosen in the Edit list.
+ * @returns How many clips it removed.
+ */
+export function clearSounds(from: Showable = root()): number {
+  let count = 0;
+  function walk(item: Showable) {
+    const clips = item.soundClips;
+    if (clips) {
+      const kept = clips.filter((clip) => !isOurs(clip));
+      if (kept.length != clips.length) {
+        count += clips.length - kept.length;
+        clips.splice(0, Infinity, ...kept);
+      }
+    }
+    item.children?.forEach(({ child }) => walk(child));
+  }
+  walk(from);
+  if (count > 0) {
+    soundsChanged();
+  }
+  console.log(
+    `clearSounds():  removed ${count} clips from ${displayName(from)}.`,
+  );
+  return count;
+}
+
+// MARK: Rendering
+
+/** The live soundtrack, which plays the clips.  Its `provide()` is how a generated sound gets in. */
+function soundtrack(): Soundtrack {
+  const result: Soundtrack | undefined = philDebug.soundtrack;
+  if (!result) {
+    throw new Error("No soundtrack yet:  open the Visual Editor first.");
+  }
+  return result;
+}
+
+/** FNV-1a over the samples' bits.  The same sound always gets the same hash, so the same URL. */
+function hashSamples(samples: Float32Array): string {
+  const words = new Uint32Array(
+    samples.buffer,
+    samples.byteOffset,
+    samples.length,
+  );
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < words.length; i++) {
+    hash ^= words[i];
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Where an {@link Instrument} plays, and how. */
+export type RenderTarget = {
+  readonly context: BaseAudioContext;
+  /** Connect everything here. */
+  readonly out: AudioNode;
+  /** Multiplies every voice's pitch.  2 is an octave up.  See {@link octave}. */
+  readonly pitch: number;
+  /** Multiplies every voice's volume.  See {@link louder}. */
+  readonly volume: number;
+};
+
+/**
+ * Make a sound offline, faster than real time:  mono, at the library's sample rate.
+ * @param draw Sets up the nodes.  Times are seconds from the start of the sound.
+ * @returns The samples, and the URL to give the soundtrack:  `generated:<name>?<hash>`.
+ */
+export async function render(
+  name: string,
+  lengthMs: number,
+  draw: (context: BaseAudioContext, out: AudioNode) => void | Promise<void>,
+): Promise<{ url: string; buffer: AudioBuffer }> {
+  const context = new OfflineAudioContext({
+    numberOfChannels: 1,
+    length: Math.max(1, Math.ceil((lengthMs / 1000) * SAMPLE_RATE)),
+    sampleRate: SAMPLE_RATE,
+  });
+  const out = context.createGain();
+  out.connect(context.destination);
+  await draw(context, out);
+  const buffer = await context.startRendering();
+  const samples = buffer.getChannelData(0);
+  let peak = 0;
+  for (const sample of samples) {
+    peak = Math.max(peak, Math.abs(sample));
+  }
+  if (peak > 1) {
+    console.warn(
+      `render("${name}"):  the peak is ${peak.toFixed(2)}, over 1, so it will clip.  Lower settings.masterGain.`,
+    );
+  }
+  return { url: `generated:${name}?${hashSamples(samples)}`, buffer };
+}
+
+/** Decoded samples, by URL.  Kept for the life of the page. */
+const decodedSamples = new Map<string, Promise<AudioBuffer>>();
+let decoder: OfflineAudioContext | undefined;
+
+/** Read and decode a sound file once, at the library's sample rate. */
+export function loadSample(url: string): Promise<AudioBuffer> {
+  return decodedSamples.getOrInsertComputed(url, async () => {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`${url}:  ${response.status} ${response.statusText}`);
+    }
+    decoder ??= new OfflineAudioContext({
+      length: 1,
+      sampleRate: SAMPLE_RATE,
+    });
+    return decoder.decodeAudioData(await response.arrayBuffer());
+  });
+}
+
+/** Two seconds of white noise, the same every time, so the same settings make the same samples (and the same URL). */
+let noise: AudioBuffer | undefined;
+function noiseBuffer(): AudioBuffer {
+  if (!noise) {
+    noise = new AudioBuffer({
+      length: 2 * SAMPLE_RATE,
+      sampleRate: SAMPLE_RATE,
+    });
+    const data = noise.getChannelData(0);
+    // mulberry32
+    let seed = 0x7f4a7c15;
+    for (let i = 0; i < data.length; i++) {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      data[i] = (((t ^ (t >>> 14)) >>> 0) / 4294967296) * 2 - 1;
+    }
+  }
+  return noise;
+}
+
+// MARK: Voices
+
+/** One sound, for one turn. */
+export type Hit = {
+  readonly context: BaseAudioContext;
+  readonly out: AudioNode;
+  /**
+   * Seconds into the sound, at a fraction of this turn.  `at(0)` is where the turn starts, `at(1)` where it ends.
+   * A hit plays at `at(1)`.  A sound that moves across the turn, like {@link glide}, follows `at()`, so it keeps up with Step's easing.
+   */
+  readonly at: (fraction: number) => number;
+  /** 0 to 1. */
+  readonly gain: number;
+  /** Seconds, a time constant:  how fast it must die away.  `Infinity` lets it ring. */
+  readonly decay: number;
+  /** Multiplies the voice's own pitch.  2 is an octave up. */
+  readonly pitch: number;
+  /** The "down" version, for a voice with a direction. */
+  readonly down: boolean;
+};
+
+/** Makes one {@link Hit}.  Voices without a direction ignore `down`. */
+export type Voice = (hit: Hit) => void | Promise<void>;
+
+/** A gain node that jumps to `gain` at `start`, then dies away with time constant `decay`.  Connected to `out`. */
+function envelope(
+  context: BaseAudioContext,
+  out: AudioNode,
+  start: number,
+  gain: number,
+  decay: number,
+  attack = 0.002,
+): GainNode {
+  const node = context.createGain();
+  node.gain.setValueAtTime(0, start);
+  node.gain.linearRampToValueAtTime(gain, start + attack);
+  if (Number.isFinite(decay)) {
+    node.gain.setTargetAtTime(0, start + attack, decay);
+  }
+  node.connect(out);
+  return node;
+}
+
+/** `count + 1` fractions of a turn, 0 to 1, and when each comes. */
+function turnPoints(at: Hit["at"], count = 24) {
+  return initializedArray(count + 1, (i) => {
+    const fraction = i / count;
+    return { fraction, time: at(fraction) };
+  });
+}
+
+/** Any sound file, once per turn.  `pitch` retunes it, and changes its length too. */
+export function sample(url: string): Voice {
+  return async ({ context, out, at, gain, decay, pitch }) => {
+    const buffer = await loadSample(url);
+    const start = at(1);
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = pitch;
+    source.connect(envelope(context, out, start, gain, decay, 0.001));
+    source.start(start);
+  };
+}
+
+/**
+ * ↕ Four notes of a sound file, one per quarter turn, the last on the turn's end.
+ * Up:  1-3-5-8.  Down:  8-5-3-1.  Probably the best-sounding of the up and down voices.
+ * @param semitones Above the file's own pitch, in the order "up" plays them.
+ */
+export function arpeggio(
+  url: string,
+  semitones: readonly number[] = [0, 4, 7, 12],
+): Voice {
+  return async ({ context, out, at, gain, decay, pitch, down }) => {
+    const buffer = await loadSample(url);
+    const notes = down ? [...semitones].reverse() : semitones;
+    notes.forEach((step, index) => {
+      const start = at((index + 1) / notes.length);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = pitch * 2 ** (step / 12);
+      source.connect(envelope(context, out, start, gain, decay, 0.001));
+      source.start(start);
+    });
+  };
+}
+
+/** The partials of a struck bell:  frequency ratio, level, how long it rings (a share of the fundamental's). */
+const BELL_PARTIALS = [
+  [1, 1, 1],
+  [2.76, 0.5, 0.5],
+  [5.4, 0.25, 0.3],
+  [8.93, 0.12, 0.2],
+] as const;
+
+/** A synthesized bell:  four inharmonic partials, the higher ones dying sooner. */
+export function bell(baseHz = 523.25, ringSeconds = 1.2): Voice {
+  const totalLevel = sum(BELL_PARTIALS.map(([, level]) => level));
+  return ({ context, out, at, gain, decay, pitch }) => {
+    const start = at(1);
+    for (const [ratio, level, ringShare] of BELL_PARTIALS) {
+      const tau = Math.min(ringSeconds * ringShare, decay);
+      const oscillator = context.createOscillator();
+      oscillator.frequency.value = baseHz * pitch * ratio;
+      oscillator.connect(
+        envelope(context, out, start, (gain * level) / totalLevel, tau),
+      );
+      oscillator.start(start);
+      oscillator.stop(start + tau * 8 + 0.01);
+    }
+  };
+}
+
+/** A synthesized drum:  a sine whose pitch drops fast. */
+export function drum(baseHz = 150, ringSeconds = 0.2): Voice {
+  return ({ context, out, at, gain, decay, pitch }) => {
+    const start = at(1);
+    const tau = Math.min(ringSeconds, decay);
+    const oscillator = context.createOscillator();
+    oscillator.frequency.setValueAtTime(baseHz * pitch * 2.5, start);
+    oscillator.frequency.exponentialRampToValueAtTime(
+      baseHz * pitch,
+      start + 0.05,
+    );
+    oscillator.connect(envelope(context, out, start, gain, tau));
+    oscillator.start(start);
+    oscillator.stop(start + tau * 8 + 0.01);
+  };
+}
+
+/** The 808's cymbal:  six square waves at inharmonic frequencies, only their highest parts kept. */
+const CYMBAL_808_HZ = [205.3, 304.4, 369.6, 522.7, 540, 800];
+
+/** A synthesized cymbal, the 808's recipe. */
+export function cymbal808(ringSeconds = 0.8, level = 3): Voice {
+  return ({ context, out, at, gain, decay, pitch }) => {
+    const start = at(1);
+    const tau = Math.min(ringSeconds, decay);
+    const bandpass = context.createBiquadFilter();
+    bandpass.type = "bandpass";
+    bandpass.frequency.value = 10000;
+    const highpass = context.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = 7000;
+    bandpass
+      .connect(highpass)
+      .connect(envelope(context, out, start, gain * level, tau, 0.001));
+    for (const hz of CYMBAL_808_HZ) {
+      const oscillator = context.createOscillator();
+      oscillator.type = "square";
+      oscillator.frequency.value = hz * pitch;
+      const mix = context.createGain();
+      mix.gain.value = 1 / CYMBAL_808_HZ.length;
+      oscillator.connect(mix).connect(bandpass);
+      oscillator.start(start);
+      oscillator.stop(start + tau * 8 + 0.01);
+    }
+  };
+}
+
+/**
+ * ↕ An 8-bit arpeggio at the turn's end:  four quick square-wave notes, up or down.
+ * A "power up" and a "power down", the era's recipe, copied from no game.
+ */
+export function chip(baseHz = 1046.5, noteSeconds = 0.045): Voice {
+  return ({ context, out, at, gain, pitch, down }) => {
+    const start = at(1);
+    const steps = down ? [12, 7, 4, 0] : [0, 4, 7, 12];
+    const oscillator = context.createOscillator();
+    oscillator.type = "square";
+    steps.forEach((step, index) =>
+      oscillator.frequency.setValueAtTime(
+        baseHz * pitch * 2 ** (step / 12),
+        start + index * noteSeconds,
+      ),
+    );
+    // Square waves are loud.
+    const level = gain * 0.35;
+    const lastNote = start + (steps.length - 1) * noteSeconds;
+    const node = context.createGain();
+    node.gain.setValueAtTime(level, start);
+    node.gain.setValueAtTime(level, lastNote);
+    node.gain.setTargetAtTime(0, lastNote, noteSeconds);
+    oscillator.connect(node).connect(out);
+    oscillator.start(start);
+    oscillator.stop(lastNote + noteSeconds * 8);
+  };
+}
+
+/**
+ * Get louder across the turn, and stop just after its end.  For the voices that move across the whole turn.
+ * @returns A gain node connected to `out`.
+ */
+function swell({ context, out, at, gain }: Hit): GainNode {
+  const node = context.createGain();
+  node.gain.setValueAtTime(0, at(0));
+  node.gain.linearRampToValueAtTime(gain * 0.3, at(0.15));
+  node.gain.linearRampToValueAtTime(gain, at(1));
+  node.gain.linearRampToValueAtTime(0, at(1) + 0.04);
+  node.connect(out);
+  return node;
+}
+
+/** ↕ A swoop across each turn:  an octave up or down, landing on the turn's end. */
+export function glide(baseHz = 440, type: OscillatorType = "triangle"): Voice {
+  return (hit) => {
+    const { context, pitch, down } = hit;
+    const hz = (fraction: number) =>
+      baseHz * pitch * 2 ** (down ? 1 - fraction : fraction);
+    const oscillator = context.createOscillator();
+    oscillator.type = type;
+    const [first, ...rest] = turnPoints(hit.at);
+    oscillator.frequency.setValueAtTime(hz(first.fraction), first.time);
+    for (const { fraction, time } of rest) {
+      oscillator.frequency.exponentialRampToValueAtTime(hz(fraction), time);
+    }
+    oscillator.connect(swell(hit));
+    oscillator.start(first.time);
+    oscillator.stop(hit.at(1) + 0.05);
+  };
+}
+
+/** ↕ Noise through a band-pass that sweeps up or down across the turn:  a "riser" and a "downer". */
+export function whoosh(lowHz = 300, highHz = 4000, level = 2): Voice {
+  return (hit) => {
+    const { context, pitch, down } = hit;
+    const hz = (fraction: number) =>
+      lowHz * pitch * (highHz / lowHz) ** (down ? 1 - fraction : fraction);
+    const source = context.createBufferSource();
+    source.buffer = noiseBuffer();
+    source.loop = true;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 3;
+    const [first, ...rest] = turnPoints(hit.at);
+    filter.frequency.setValueAtTime(hz(first.fraction), first.time);
+    for (const { fraction, time } of rest) {
+      filter.frequency.exponentialRampToValueAtTime(hz(fraction), time);
+    }
+    const makeup = context.createGain();
+    makeup.gain.value = level;
+    source.connect(filter).connect(makeup).connect(swell(hit));
+    source.start(first.time);
+    source.stop(hit.at(1) + 0.05);
+  };
+}
+
+/**
+ * ↕ The endless staircase:  each turn, every partial moves an octave, up or down.
+ * At the end of a turn the sound is where it started, like the circle, yet the direction is never in doubt.
+ * @param spread The width of the loudness bell, in octaves.
+ */
+export function shepard(centerHz = 500, octaves = 8, spread = 1.5): Voice {
+  return ({ context, out, at, gain, pitch, down }) => {
+    const lowest = centerHz * pitch * 2 ** (-octaves / 2);
+    const points = turnPoints(at);
+    const start = at(0);
+    const end = at(1);
+    for (let k = 0; k < octaves; k++) {
+      const position = (fraction: number) =>
+        k + (down ? 1 - fraction : fraction);
+      const hz = (fraction: number) => lowest * 2 ** position(fraction);
+      // About 3.8 when added up over every partial.
+      const level = (fraction: number) =>
+        (gain / 3.8) *
+        Math.exp(-0.5 * ((position(fraction) - octaves / 2) / spread) ** 2);
+      const oscillator = context.createOscillator();
+      const node = context.createGain();
+      oscillator.frequency.setValueAtTime(hz(0), start);
+      node.gain.setValueAtTime(0, start);
+      node.gain.linearRampToValueAtTime(level(0), start + 0.01);
+      for (const { fraction, time } of points.slice(1)) {
+        oscillator.frequency.exponentialRampToValueAtTime(hz(fraction), time);
+        node.gain.linearRampToValueAtTime(level(fraction), time);
+      }
+      node.gain.linearRampToValueAtTime(0, end + 0.01);
+      oscillator.connect(node).connect(out);
+      oscillator.start(start);
+      oscillator.stop(end + 0.02);
+    }
+  };
+}
+
+// MARK: Instruments
+
+/** Everything one term does.  Usually {@link onTurns} with a voice, or a chooser that picks one. */
+export type Instrument = (
+  event: TermEvent,
+  target: RenderTarget,
+) => void | Promise<void>;
+
+/** A term's volume:  {@link settings}`.masterGain` × √share × the target's volume. */
+function volumeOf(event: TermEvent, target: RenderTarget) {
+  return settings.masterGain * Math.sqrt(event.share) * target.volume;
+}
+
+/** The voice once per turn.  Each hit dies away before the next one, and the last one rings. */
+export function onTurns(voice: Voice): Instrument {
+  return async (event, target) => {
+    const gain = volumeOf(event, target);
+    for (let k = 1; k <= event.turns; k++) {
+      const at = (fraction: number) => event.msAtTurn(k - 1 + fraction) / 1000;
+      const spacing = at(1) - at(0);
+      await voice({
+        context: target.context,
+        out: target.out,
+        at,
+        gain,
+        decay: k == event.turns ? Infinity : spacing * settings.decayShare,
+        pitch: target.pitch,
+        down: event.down,
+      });
+    }
+  };
+}
+
+/**
+ * A sine at the speed the term turns, {@link settings}`.humOctaves` up, for its whole step.
+ * It glides with Step's easing.  Where hits come too fast to count, this is what they'd blur into.
+ */
+export const hum: Instrument = (event, target) => {
+  const { context, out } = target;
+  const count = Math.min(64, Math.max(16, event.turns * 4));
+  const times = initializedArray(
+    count + 1,
+    (i) => event.msAtTurn((event.turns * i) / count) / 1000,
+  );
+  const hzAt = (i: number) => {
+    const before = times[Math.max(0, i - 1)];
+    const after = times[Math.min(count, i + 1)];
+    const turns =
+      (event.turns * (Math.min(count, i + 1) - Math.max(0, i - 1))) / count;
+    const rate = turns / Math.max(after - before, 1e-4);
+    return Math.min(
+      20000,
+      Math.max(20, rate * 2 ** settings.humOctaves * target.pitch),
+    );
+  };
+  const oscillator = context.createOscillator();
+  oscillator.frequency.setValueAtTime(hzAt(0), times[0]);
+  for (let i = 1; i <= count; i++) {
+    oscillator.frequency.linearRampToValueAtTime(hzAt(i), times[i]);
+  }
+  const gain = volumeOf(event, target);
+  const start = times[0];
+  const end = times[count];
+  const node = context.createGain();
+  node.gain.setValueAtTime(0, start);
+  node.gain.linearRampToValueAtTime(gain, Math.min(start + 0.05, end));
+  node.gain.setValueAtTime(gain, Math.max(end - 0.05, start));
+  node.gain.linearRampToValueAtTime(0, end);
+  oscillator.connect(node).connect(out);
+  oscillator.start(start);
+  oscillator.stop(end + 0.01);
+};
+
+/** A sine at `baseHz × |f|`, the harmonic series, for the whole step.  Terms above 12 kHz are left out. */
+export function tone(baseHz = 110): Instrument {
+  return (event, target) => {
+    const hz = baseHz * event.turns * target.pitch;
+    if (hz > 12000) {
+      return;
+    }
+    const { context, out } = target;
+    const start = event.msAtTurn(0) / 1000;
+    const end = event.msAtTurn(event.turns) / 1000;
+    const gain = volumeOf(event, target);
+    const oscillator = context.createOscillator();
+    oscillator.frequency.value = hz;
+    const node = context.createGain();
+    node.gain.setValueAtTime(0, start);
+    node.gain.linearRampToValueAtTime(gain, Math.min(start + 0.05, end));
+    node.gain.setValueAtTime(gain, Math.max(end - 0.05, start));
+    node.gain.linearRampToValueAtTime(0, end);
+    oscillator.connect(node).connect(out);
+    oscillator.start(start);
+    oscillator.stop(end + 0.01);
+  };
+}
+
+/** Nothing at all.  For a chooser's empty slots. */
+export const silent: Instrument = () => {};
+
+/**
+ * Pick by the term's frequency:  the first band whose limit is at least `|f|`.
+ * `byFrequency([[1, cymbal], [5, bells], [30, marimba]], hum)`.
+ */
+export function byFrequency(
+  bands: readonly (readonly [
+    maxAbsFrequency: number,
+    instrument: Instrument,
+  ])[],
+  otherwise: Instrument = silent,
+): Instrument {
+  return (event, target) =>
+    (bands.find(([max]) => event.turns <= max)?.[1] ?? otherwise)(
+      event,
+      target,
+    );
+}
+
+/** Pick by step number, going around the list again after the end. */
+export function byStep(instruments: readonly Instrument[]): Instrument {
+  return (event, target) =>
+    instruments[event.step % instruments.length](event, target);
+}
+
+/** `first` for steps 0 to n - 1, `rest` after that. */
+export function firstSteps(
+  n: number,
+  first: Instrument,
+  rest: Instrument = silent,
+): Instrument {
+  return (event, target) => (event.step < n ? first : rest)(event, target);
+}
+
+/** `first` for the n largest terms, whenever they come, `rest` for the others. */
+export function firstRanks(
+  n: number,
+  first: Instrument,
+  rest: Instrument = silent,
+): Instrument {
+  return (event, target) => (event.rank < n ? first : rest)(event, target);
+}
+
+/** `slow` for terms you could count, `fast` (a hum) for the ones that turn faster than {@link settings}`.humFromTurnsPerSecond`. */
+export function auto(slow: Instrument, fast: Instrument = hum): Instrument {
+  return (event, target) => {
+    const seconds = (event.msAtTurn(event.turns) - event.msAtTurn(0)) / 1000;
+    const rate = event.turns / Math.max(seconds, 1e-3);
+    return (rate < settings.humFromTurnsPerSecond ? slow : fast)(event, target);
+  };
+}
+
+/** Several instruments at once. */
+export function both(...instruments: Instrument[]): Instrument {
+  return async (event, target) => {
+    for (const instrument of instruments) {
+      await instrument(event, target);
+    }
+  };
+}
+
+/** `n` octaves up, or down for a negative `n`.  Fractions work:  1/12 is a semitone. */
+export function octave(n: number, instrument: Instrument): Instrument {
+  return (event, target) =>
+    instrument(event, { ...target, pitch: target.pitch * 2 ** n });
+}
+
+/** Louder, or softer below 1. */
+export function louder(factor: number, instrument: Instrument): Instrument {
+  return (event, target) =>
+    instrument(event, { ...target, volume: target.volume * factor });
+}
+
+/** Ready-made instruments, to try first.  Also on the console:  `philDebug.qd_sounds.kit`. */
+export const kit = {
+  /** ↕ Marimba, four notes per turn. */
+  marimbaUpDown: onTurns(arpeggio(SAMPLES.marimba)),
+  /** ↕ Glockenspiel, four notes per turn. */
+  glockenspielUpDown: onTurns(arpeggio(SAMPLES.glockenspiel)),
+  /** ↕ */
+  glide: onTurns(glide()),
+  /** ↕ */
+  whoosh: onTurns(whoosh()),
+  /** ↕ */
+  chip: onTurns(chip()),
+  /** ↕ */
+  shepard: onTurns(shepard()),
+  marimba: auto(onTurns(sample(SAMPLES.marimba))),
+  glockenspiel: auto(onTurns(sample(SAMPLES.glockenspiel))),
+  tubularBell: auto(onTurns(sample(SAMPLES.tubularBell))),
+  bells: auto(onTurns(bell())),
+  drums: auto(onTurns(drum())),
+  woodblock: auto(onTurns(sample(SAMPLES.woodblock))),
+  /** The crash for frequency 1, a triangle up to 4, a woodblock up to 12, then a hum. */
+  percussion: byFrequency(
+    [
+      [1, onTurns(sample(SAMPLES.crashCymbal))],
+      [4, onTurns(sample(SAMPLES.triangle))],
+      [12, onTurns(sample(SAMPLES.woodblock))],
+    ],
+    hum,
+  ),
+  hum,
+  harmonics: tone(),
+};
+
+// MARK: The top level
+
+/**
+ * Make one circuit's sound, and put it on the circuit as one clip.
+ * Run it again with the same label to replace it.  The same sound saves nothing.
+ * @param label Names the clip, among the circuit's other sounds.  A second label adds a second layer.
+ * @returns A line for the console.
+ */
+export async function fourierSounds(
+  circuit: StarCircuit,
+  instrument: Instrument,
+  label: string,
+): Promise<string> {
+  const name = `${displayName(circuit)}, ${label}`;
+  const events = termEvents(circuit).filter(
+    (event) => event.share >= settings.minShare,
+  );
+  if (events.length == 0) {
+    setSounds(circuit, label, []);
+    return `${name}:  no terms to play.`;
+  }
+  const lengthMs =
+    Math.max(...events.map((event) => event.stepEndMs)) + settings.tailMs;
+  const { url, buffer } = await render(name, lengthMs, async (context, out) => {
+    for (const event of events) {
+      await instrument(event, { context, out, pitch: 1, volume: 1 });
+    }
+  });
+  const changed = setSounds(circuit, label, [
+    { source: url, startMsIntoScene: 0 },
+  ]);
+  // After the clip is in place, so the timeline redraws with it.  Every time, even when nothing changed:
+  // after a reload, the clip came back from the saved state, but its sound didn't.
+  soundtrack().provide(url, buffer);
+  return `${name}:  ${events.length} terms, ${(lengthMs / 1000).toFixed(1)} s, ${changed ? "new, saved" : "the same as before"}.`;
+}
+
+/**
+ * The plain way:  one clip per turn, straight from a file, at full volume, no pitch.  Fine for a few hits.
+ * @returns A line for the console.
+ */
+export function sampleClips(
+  circuit: StarCircuit,
+  url: string,
+  label: string,
+): string {
+  const clips = termEvents(circuit)
+    .filter((event) => event.share >= settings.minShare)
+    .flatMap((event) =>
+      initializedArray(event.turns, (k) => ({
+        source: url,
+        startMsIntoScene: Math.round(event.msAtTurn(k + 1) * 1000) / 1000,
+      })),
+    );
+  if (clips.length > 50) {
+    console.warn(
+      `sampleClips():  ${clips.length} clips.  For this many, fourierSounds() makes one.`,
+    );
+  }
+  const changed = setSounds(circuit, label, clips);
+  return `${displayName(circuit)}, ${label}:  ${clips.length} clips, ${changed ? "new, saved" : "the same as before"}.`;
+}
+
+// MARK: Console
+
+/** The Star Circuit chosen in the Visual Editor, for the console. */
+function selectedStarCircuit(): StarCircuit {
+  const selected: Showable | null | undefined =
+    philDebug.VisualEditor?.selectedComponent;
+  if (selected instanceof StarCircuit) {
+    return selected;
+  }
+  throw new Error(
+    `Select a Star Circuit or a Lazy Star Circuit first.  The selection is ${selected ? displayName(selected) : "nothing"}.`,
+  );
+}
+
+philDebug.qd_sounds = {
+  settings,
+  SAMPLES,
+  kit,
+  /** A table of the selected circuit's terms, and when they turn. */
+  events(circuit: StarCircuit = selectedStarCircuit()) {
+    console.table(termEvents(circuit).map(eventRow));
+  },
+  /** Try an instrument on the selected circuit, as the "console" layer.  `play(kit.chip)`. */
+  play(
+    instrument: Instrument = kit.marimbaUpDown,
+    circuit: StarCircuit = selectedStarCircuit(),
+    label = "console",
+  ) {
+    fourierSounds(circuit, instrument, label).then(console.log, console.error);
+  },
+  /** Remove every sound these scripts added to the chapter chosen in the Edit list. */
+  clear: clearSounds,
+  voices: {
+    sample,
+    arpeggio,
+    bell,
+    drum,
+    cymbal808,
+    chip,
+    glide,
+    whoosh,
+    shepard,
+  },
+  instruments: {
+    onTurns,
+    hum,
+    tone,
+    silent,
+    byFrequency,
+    byStep,
+    firstSteps,
+    firstRanks,
+    auto,
+    both,
+    octave,
+    louder,
+  },
+};

@@ -113,6 +113,16 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In code, pass the class, `dump({ className: StarCircuit })`, and the result is typed.  On the console, its name as a string.
   `withSchedule(name, type, filters = {})` (`philDebug.withSchedule`):  the components `dump(filters)` finds with that schedule, each with the schedule, typed by `type`.
   `dumpSchedules(filters = {})` (`philDebug.dumpSchedules`) prints a ready-to-paste `withSchedule()` line for each kind of schedule, with counts.
+- `src/fourier-sounds.ts`:  a prototype, a box of crayons (2026-12-11).  Sound for Star Circuits, added by scripts after the fact, never by the components.  `quick-and-dirty.ts` imports it.
+  `termEvents(circuit)`:  each term each step adds, with `msAtTurn(x)`, the time `x` turns in.  Turn `k` ends when the sweep's front reaches `t = k/|f|` (`getFrameRules()`), found by bisecting Step, so sounds follow Step's easing.
+  Phase is ignored, frequency 0 skipped.  Checked headless against `ColoredAnimations.frameAt()`.  Works on Lazy Star Circuits too.
+  Voices make one sound per turn, at its end:  `sample()`, `bell`, `drum`, `cymbal808`.  ↕ voices have an up and a down version:  `arpeggio()`, `glide`, `whoosh`, `chip`, `shepard`.
+  `settings.downWhen`, f > 0 by the author's choice, picks "down".  f > 0 turns clockwise on screen, the way 0 → 1 goes.
+  Instruments pick voices:  `onTurns()`, `hum`, `tone()`, and choosers `byFrequency`, `byStep`, `firstSteps`, `firstRanks`, `auto`, `both`, `octave`, `louder`.  `kit` has ready-made ones.
+  `fourierSounds(circuit, instrument, label)` renders one mono clip offline (`OfflineAudioContext`) and hands it to the soundtrack with `philDebug.soundtrack.provide()`.
+  Its URL is `generated:<name>?<hash of the samples>`, so the same sound saves nothing, and a script can run on every reload.  It must:  the sound lives only in memory, and the clip shows ⚠ until the script runs (library-issues item 48).
+  Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover.  `philDebug.qd_sounds` on the console:  `events()`, `play()`, `clear()`, `kit`, `settings`.
+  Everything is mono (item 47), so no panning yet.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.
@@ -314,6 +324,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `src/star-path.ts` runs in Node too, so it imports types with `type`.  Node only strips types, so a plain import of a type fails there.
 - `public/images/`:  pictures, like `homer-simpson-mathologer.jpg`.  Refer to one as `"./images/name.jpg"`, as the library's README says for sound files.
   With `base: "./"`, that works in `npm run dev` and on GitHub Pages.  A Static Image's URL field takes the same string.
+- `public/sounds/`:  CC0 samples from VCSL, mono 48 kHz FLAC, trimmed so each hit starts within 2 ms.  `SAMPLES` in `fourier-sounds.ts` names them.  Its `README.md` has each file's source, pitch and a short on-screen credit.
+  Everything in `public/` is published, in git and on GitHub Pages, so only CC0 or freely redistributable files go there.  The author always credits sources:  the README, and a line on screen.
 - `properties/`:  the editor's saved state, written there so it's in git.  See `properties/README.md`.
   `7-pointed-star-transcripts.json` is a copy of the voiceover transcripts, for review.  Fix words in the editor (✎ on a sound clip), never in the file.
   YouTube and QuickTime ignore the subtitle track inside the MP4.  The Save dialog's Save .vtt… (library 0.8.5) writes the file to upload:  YouTube Studio → Subtitles → Upload file → With timing.

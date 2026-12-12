@@ -30,3 +30,10 @@ There is a lot of overlap.
 In particular, this project added the ability to use multiple colors in a single Fourier decomposition.
 
 When things settle down this can become a standard component in the library.
+
+## Sounds
+
+The sound samples in [public/sounds/](public/sounds/) come from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL), by Versilian Studios, under CC0.
+Thank you!
+[Its README](public/sounds/README.md) lists each file, where it came from, and a short credit for the screen.
+The other sounds are synthesized with the Web Audio API, in [src/fourier-sounds.ts](src/fourier-sounds.ts).

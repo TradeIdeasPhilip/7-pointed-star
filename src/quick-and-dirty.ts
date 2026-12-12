@@ -48,6 +48,33 @@ import {
 import { StarCircuit } from "./star-circuit";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
+import {
+  arpeggio,
+  auto,
+  bell,
+  both,
+  byFrequency,
+  byStep,
+  chip,
+  clearSounds,
+  firstRanks,
+  firstSteps,
+  fourierSounds,
+  glide,
+  hum,
+  kit,
+  louder,
+  octave,
+  onTurns,
+  sample,
+  SAMPLES,
+  settings,
+  shepard,
+  silent,
+  termEvents,
+  tone,
+  whoosh,
+} from "./fourier-sounds";
 
 // MARK: Checklists
 
@@ -73,6 +100,13 @@ import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
 //   1. A new file, then the newComponent snippet.
 //   2. Add its import to setup.ts.
 //   3. Insert it from the Visual Editor.
+//
+// A sound (fourier-sounds.ts)
+//   1. Pick an instrument:  kit.marimbaUpDown, or build one:  firstRanks(2, onTurns(arpeggio(SAMPLES.marimba)), kit.bells).
+//   2. await fourierSounds(circuit, instrument, "a label"), in onReload():  the sound lives in memory, so every reload makes it again.
+//      The same sound saves nothing.  A second label adds a second layer.
+//   3. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.
+//   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one.
 //
 // Starting values
 //   A schedule's 🖥️ → 📋 button copies its keyframes as code:  paste after `const steps = `.
@@ -163,6 +197,89 @@ onReload.skip({ video: "any", label: "every named circuit parses" }, () => {
   }
 });
 
+// MARK: Example:  sounds
+
+/**
+ * Scratch 35, the first test:  three Lazy Star Circuits on one circuit, each adding its terms in a different order.
+ * Its two largest terms are a matched pair, +4 and -4, so they get the up and down sounds:  four notes per turn, down or up.
+ * The other terms get marimba hits, or a hum where they turn too fast to count.
+ * Top is an octave up and Bottom an octave down, like their places on screen.
+ * 
+ * Philip says these are very happy sounds and this made me smile.
+ */
+onReload(
+  { video: "shorts", chapter: "Scratch 35", label: "sounds" },
+  async (scene) => {
+    const instrument = firstRanks(
+      2,
+      onTurns(arpeggio(SAMPLES.marimba)),
+      kit.marimba,
+    );
+    const places = [
+      ["Top Fourier", 1],
+      ["Middle Fourier", 0],
+      ["Bottom Fourier", -1],
+    ] as const;
+    for (const [name, octaves] of places) {
+      const [circuit] = dump({
+        from: scene,
+        name,
+        className: LazyStarCircuit,
+        assertMin: 1,
+        assertMax: 1,
+      });
+      console.log(
+        await fourierSounds(circuit, octave(octaves, instrument), "scratch 35"),
+      );
+    }
+  },
+);
+
+/**
+ * Scratch 36, the author's copy of Scratch 28:  three circuits that share frequencies, each with its own instrument.
+ * Where they share a frequency, their rhythms line up.
+ */
+onReload.skip(
+  { video: "shorts", chapter: "Scratch 36", label: "sounds" },
+  async (scene) => {
+    const instruments = [
+      ["Top Fourier", kit.bells],
+      ["Middle Fourier", kit.marimba],
+      ["Bottom Fourier", auto(onTurns(chip()))],
+    ] as const;
+    for (const [name, instrument] of instruments) {
+      const [circuit] = dump({
+        from: scene,
+        name,
+        className: StarCircuit,
+        assertMin: 1,
+        assertMax: 1,
+      });
+      console.log(await fourierSounds(circuit, instrument, "scratch 36"));
+    }
+  },
+);
+
+/**
+ * Scratch 37, after pasting Scratch 33 into it:  three Lazy Star Circuits that take turns (`scratch33()`, below).
+ * Call and response:  only one moves at a time, so each has its own voice.
+ */
+onReload.skip(
+  { video: "shorts", chapter: "Scratch 37", label: "sounds" },
+  async (scene) => {
+    const circuits = dump({
+      from: scene,
+      className: LazyStarCircuit,
+      assertMin: 3,
+      assertMax: 3,
+    });
+    const instruments = [kit.glockenspiel, kit.marimba, kit.tubularBell];
+    for (const [circuit, instrument] of zip(circuits, instruments)) {
+      console.log(await fourierSounds(circuit, instrument, "scratch 37"));
+    }
+  },
+);
+
 // MARK: Scripts
 
 // New scripts go here.
@@ -175,13 +292,13 @@ onReload.skip({ video: "any", label: "every named circuit parses" }, () => {
  * As soon as it stops, the second one makes its first step.
  * As soon as that stops, the third one makes its first step.
  * Then start doing the second step and continue until done.
- * 
+ *
  * This function changes the following schedules of each LazyStarCircuit component
  * * stepSchedule
  * * thinStarColorSchedule
- * * fatStarColorSchedule 
+ * * fatStarColorSchedule
  * * circleColorSchedule
- * 
+ *
  * And the root element's duration is also set by this function.
  */
 function scratch33() {
@@ -209,7 +326,12 @@ function scratch33() {
   //d[2].fillColorSchedule.set(myRainbow.cssBlue);
   const duration = 84_000;
   r.minDurationScalar.value = duration;
-  const allChanges= d.map((star) => {return {keyframes: new Array<TimedKeyframe<number>>(), schedule:star.stepSchedule}});
+  const allChanges = d.map((star) => {
+    return {
+      keyframes: new Array<TimedKeyframe<number>>(),
+      schedule: star.stepSchedule,
+    };
+  });
   const totalStepCount = stepCount * d.length;
   let totalStepsTaken = 0;
   for (let i = 0; i < stepCount; i++) {
@@ -221,6 +343,6 @@ function scratch33() {
       change.keyframes.push({ time: endTime, value: i + 1 });
     });
   }
-  commit(...allChanges)
+  commit(...allChanges);
 }
 philDebug.scratch33 = scratch33;

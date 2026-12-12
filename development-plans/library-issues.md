@@ -119,6 +119,24 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    Found reading the code on 2026-12-08, while writing `commit()`.  Not seen in the browser.  `commit()` refuses such an easing, and says why.
    Related:  item 43, and the library's `easing-functions.md`.  Easings with parameters will need a save format anyway.
 
+## Sound
+
+47. **Everything is mono, and a clip has no volume or pan.**  Recorded 2026-12-11, for `src/fourier-sounds.ts`.  On purpose so far (`dev/audio-builder.ts` says why), and no rush.  The author calls this a good test case for stereo.
+   - Live:  each clip plays through its own `AudioBufferSourceNode`, but the buffer is the decoded copy, which `#decode()` in `dev/soundtrack.ts` has averaged to one channel.
+   - Saved:  `AudioBuilder` makes one channel.  The encoder would take more:  it reads the buffer's `numberOfChannels`.
+   - `Soundtrack.provide()` asks for mono, and the waveforms read one channel.
+   - So stereo would touch decoding, `AudioBuilder`, `provide()`, the waveforms, and maybe a pan and a gain on `SoundClip` (today `{ source, startMsIntoScene, startMsIntoClip?, lengthMs?, notes? }`).
+     Live and saved have to change together, or the preview and the file would sound different.
+   - **The test case:**  a low-frequency term panned by its x, as it turns.  Stereo samples would also stop being averaged, which halves a sound panned hard to one side.
+   - Meanwhile, volume and pitch are baked into the samples a script renders, and `sampleClips()` plays every hit at full volume.
+48. **A sound a script makes can only get in through the console object, and shows ⚠ after every reload until the script runs.**  Recorded 2026-12-11.
+   - `fourierSounds()` renders a buffer and calls `philDebug.soundtrack.provide("generated:<name>?<hash>", buffer)`.  That works:  the editor plays it, draws its waveform, and the Save dialog mixes it in.
+   - But `Soundtrack` is reached through `philDebug`, typed `any`, with `provide()` documented for files the page just wrote.
+   - **After a reload,** the clip comes back from the saved state.  The soundtrack tries to fetch `generated:…` itself, fails, and marks the clip ⚠ until the script provides it again.
+     If the script is skipped, the ⚠ stays, and a Save would leave that sound out.  `clearSounds()` removes such clips.
+   - Wanted:  a typed export, and a way to say "a script will provide this URL", such as a scheme the soundtrack waits for instead of fetching, shown as "waiting for a script" rather than ⚠.
+   - Why not blob URLs:  a new one on every reload would save a new state each time, filling the Load history and `properties/`.
+
 ## Transcripts
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
