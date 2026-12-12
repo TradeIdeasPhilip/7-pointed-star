@@ -101,6 +101,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Three ways to run a script:  on every reload (`onReload()`), from the console (`philDebug.qd_name`), or from a button (`addButtons()`).  Clean it up after the muse is done:  a script that earns a place gets its own file.
 - `src/quick-and-dirty-support.ts`:  the tools for that file.  Small on purpose; grow them after real use.
   `onReload({ video, chapter?, label? }, script)`:  after every reload, once the Visual Editor is ready.  `video` is required, "main", "shorts" or "any":  both videos have "Scratch 1" to "Scratch 13", and a script for one must never change the other.
+  A save waits for every `onReload` script (up to 30 s), so a sound a script makes gets in:  it wraps `philDebug.soundtrack.ready()`, since `getFramePromises()` comes after the sound is mixed (library-issues item 48).
   `editorReady()` is a stopgap until the library says when it's ready (library-issues item 45):  it waits for the "Loading…" sign to go, then 100 ms.
   `chapter(name)`, by the name in the Edit list, anywhere in the video.  `wholeVideo()`.  `addButtons({ video, chapter }, …)`, a script panel on a chapter, by name.
   `commit(change(schedule, keyframes), …)`:  checks everything, then changes everything, all or nothing.  A table of problems, then a throw.

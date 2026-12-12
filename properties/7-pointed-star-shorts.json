@@ -18879,7 +18879,7 @@
             "userEditableDescription": "Top Fourier",
             "soundClips": [
               {
-                "source": "generated:Top Fourier, scratch 35?169c4d54",
+                "source": "generated:Top Fourier, scratch 35?aaec36e1",
                 "startMsIntoScene": 0,
                 "notes": "♪ fourier-sounds scratch 35"
               }
@@ -19088,7 +19088,7 @@
             "userEditableDescription": "Middle Fourier",
             "soundClips": [
               {
-                "source": "generated:Middle Fourier, scratch 35?efc4e8c2",
+                "source": "generated:Middle Fourier, scratch 35?fb6401d5",
                 "startMsIntoScene": 0,
                 "notes": "♪ fourier-sounds scratch 35"
               }
@@ -19306,7 +19306,7 @@
             "userEditableDescription": "Bottom Fourier",
             "soundClips": [
               {
-                "source": "generated:Bottom Fourier, scratch 35?7d4d5cc9",
+                "source": "generated:Bottom Fourier, scratch 35?2698362a",
                 "startMsIntoScene": 0,
                 "notes": "♪ fourier-sounds scratch 35"
               }
@@ -19904,7 +19904,14 @@
                 "value": 0.075
               }
             ],
-            "userEditableDescription": "Top Fourier"
+            "userEditableDescription": "Top Fourier",
+            "soundClips": [
+              {
+                "source": "generated:Top Fourier, scratch 36?a74d36c6",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 36"
+              }
+            ]
           },
           {
             "registryKey": "Star Circuit",
@@ -20293,7 +20300,14 @@
                 "value": 0.075
               }
             ],
-            "userEditableDescription": "Middle Fourier"
+            "userEditableDescription": "Middle Fourier",
+            "soundClips": [
+              {
+                "source": "generated:Middle Fourier, scratch 36?dd2511fd",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 36"
+              }
+            ]
           },
           {
             "registryKey": "Star Circuit",
@@ -20687,12 +20701,26 @@
                 "value": 0.075
               }
             ],
-            "userEditableDescription": "Bottom Fourier"
+            "userEditableDescription": "Bottom Fourier",
+            "soundClips": [
+              {
+                "source": "generated:Bottom Fourier, scratch 36?700790ed",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 36"
+              }
+            ]
           }
         ]
       },
       {
         "description": "Scratch 37",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 85000
+          }
+        ],
         "components": [
           {
             "registryKey": "Night Sky"
@@ -20846,6 +20874,13 @@
                 "description": "Fill Color",
                 "type": "color",
                 "value": "rgb(100% 0% 0% / 30%)"
+              }
+            ],
+            "soundClips": [
+              {
+                "source": "generated:Lazy Star Circuit, scratch 37?7ff27cab",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 37"
               }
             ]
           },
@@ -21004,6 +21039,13 @@
                 "type": "color",
                 "value": "rgb(0% 93.33% 0% / 30%)"
               }
+            ],
+            "soundClips": [
+              {
+                "source": "generated:Lazy Star Circuit, scratch 37?d8345f8a",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 37"
+              }
             ]
           },
           {
@@ -21160,6 +21202,13 @@
                 "description": "Fill Color",
                 "type": "color",
                 "value": "rgb(12.55% 25.1% 100% / 30%)"
+              }
+            ],
+            "soundClips": [
+              {
+                "source": "generated:Lazy Star Circuit, scratch 37?09cc2e6b",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds scratch 37"
               }
             ]
           }

@@ -19,6 +19,7 @@ import {
   type Showable,
   type TimedKeyframe,
 } from "canvas-recorder-lib";
+import type { Soundtrack } from "canvas-recorder-lib/dev/soundtrack";
 import { easeName } from "canvas-recorder-lib/src/snapshot";
 import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
@@ -141,17 +142,22 @@ export type ReloadScript = (where: Showable) => unknown;
 
 /** The scripts run one at a time, in order. */
 let queue: Promise<void> = Promise.resolve();
+/** Scripts queued or running.  A save waits while this is above 0. */
+let unfinished = 0;
 
 /**
  * Run `script` after every reload, once the Visual Editor is ready.  For info dumps, tests, and scripts that are the master of what they commit.
  *
  * Each script runs in its own console group.  An error is logged there, and the rest still run.  A script may be `async`.
+ * A save waits for them all to finish:  see {@link saveWaitsForScripts}.
  * `onReload.skip(…)` keeps a script, still type-checked, without running it.
  */
 export function onReload(target: Target, script: ReloadScript): void {
   if (!forThisVideo(target)) {
     return;
   }
+  void editorReady().then(saveWaitsForScripts);
+  unfinished++;
   queue = queue.then(async () => {
     await editorReady();
     console.group(`▶ ${describe(target)}`);
@@ -161,8 +167,57 @@ export function onReload(target: Target, script: ReloadScript): void {
       console.error(reason);
     } finally {
       console.groupEnd();
+      unfinished--;
     }
   });
+}
+
+// MARK: Saving waits
+
+/** How long a save waits for the scripts before it goes ahead anyway. */
+const SAVE_WAIT_MS = 30_000;
+
+let saveWaits = false;
+
+/**
+ * Make a save wait until every {@link onReload} script has finished.
+ *
+ * A script can make something the save needs, like a sound that lives only in memory (`fourier-sounds.ts`).
+ * Without this, a save soon after a reload stops with "Can't play generated:…".
+ *
+ * Not `getFramePromises()`:  the save mixes the whole soundtrack before it draws the first frame, so a frame's promise comes too late for sound.
+ * Instead this wraps the soundtrack's `ready()`, the first thing both saves await, after the file picker:  the video, and just the sound.
+ * A workaround, in library-issues item 48.
+ *
+ * A script must never await `soundtrack.ready()` itself:  it would wait for itself, until {@link SAVE_WAIT_MS}.
+ * After that the save goes ahead with a warning, and the library's own check stops it if a sound is still missing.
+ */
+function saveWaitsForScripts(): void {
+  const soundtrack: Soundtrack | undefined = philDebug.soundtrack;
+  if (saveWaits || !soundtrack) {
+    return;
+  }
+  saveWaits = true;
+  const ready = soundtrack.ready.bind(soundtrack);
+  soundtrack.ready = async () => {
+    if (unfinished > 0) {
+      console.info(
+        `The save waits for ${unfinished} onReload script${unfinished == 1 ? "" : "s"}.`,
+      );
+      const timedOut = await Promise.race([
+        queue.then(() => false),
+        new Promise<boolean>((resolve) =>
+          setTimeout(() => resolve(true), SAVE_WAIT_MS),
+        ),
+      ]);
+      if (timedOut) {
+        console.warn(
+          `The save stopped waiting for the onReload scripts after ${SAVE_WAIT_MS / 1000} s.  ${unfinished} still running.`,
+        );
+      }
+    }
+    return ready();
+  };
 }
 
 /** Keep a script, type-checked, without running it.  Like commenting it out, but VS Code still checks it. */

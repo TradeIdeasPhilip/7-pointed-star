@@ -133,8 +133,11 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - `fourierSounds()` renders a buffer and calls `philDebug.soundtrack.provide("generated:<name>?<hash>", buffer)`.  That works:  the editor plays it, draws its waveform, and the Save dialog mixes it in.
    - But `Soundtrack` is reached through `philDebug`, typed `any`, with `provide()` documented for files the page just wrote.
    - **After a reload,** the clip comes back from the saved state.  The soundtrack tries to fetch `generated:…` itself, fails, and marks the clip ⚠ until the script provides it again.
-     If the script is skipped, the ⚠ stays, and a Save would leave that sound out.  `clearSounds()` removes such clips.
+     If the script is skipped, the ⚠ stays, and a Save stops:  "Can't play generated:…".  `clearSounds()` removes such clips.
+   - **A save doesn't wait for the script,** so a save soon after a reload stops the same way.  `getFramePromises()` can't help:  the save mixes the soundtrack before it draws the first frame.
+     Workaround (2026-12-12):  `quick-and-dirty-support.ts` wraps `philDebug.soundtrack.ready()`, the first thing a save awaits, so it waits for the `onReload` scripts.
    - Wanted:  a typed export, and a way to say "a script will provide this URL", such as a scheme the soundtrack waits for instead of fetching, shown as "waiting for a script" rather than ⚠.
+     `ready()` would wait for it too, and the workaround could go.
    - Why not blob URLs:  a new one on every reload would save a new state each time, filling the Load history and `properties/`.
 
 ## Transcripts

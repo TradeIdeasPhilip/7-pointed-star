@@ -2470,7 +2470,7 @@ Current:    72000
   topFourier9.fourierLineWidthSchedule.set(0.1);
   topFourier9.referenceLineWidthSchedule.set(0);
   topFourier9.userEditableDescription = "Top Fourier";
-  topFourier9.soundClips = [{"source":"generated:Top Fourier, scratch 35?169c4d54","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
+  topFourier9.soundClips = [{"source":"generated:Top Fourier, scratch 35?aaec36e1","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
   scratch35.replaceableComponents!.push(topFourier9);
 → → Middle Fourier
   [added]
@@ -2487,7 +2487,7 @@ Current:    72000
   middleFourier8.fourierLineWidthSchedule.set(0.1);
   middleFourier8.referenceLineWidthSchedule.set(0);
   middleFourier8.userEditableDescription = "Middle Fourier";
-  middleFourier8.soundClips = [{"source":"generated:Middle Fourier, scratch 35?efc4e8c2","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
+  middleFourier8.soundClips = [{"source":"generated:Middle Fourier, scratch 35?fb6401d5","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
   scratch35.replaceableComponents!.push(middleFourier8);
 → → Bottom Fourier
   [added]
@@ -2505,7 +2505,7 @@ Current:    72000
   bottomFourier9.fourierLineWidthSchedule.set(0.1);
   bottomFourier9.referenceLineWidthSchedule.set(0);
   bottomFourier9.userEditableDescription = "Bottom Fourier";
-  bottomFourier9.soundClips = [{"source":"generated:Bottom Fourier, scratch 35?7d4d5cc9","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
+  bottomFourier9.soundClips = [{"source":"generated:Bottom Fourier, scratch 35?2698362a","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 35"}];
   scratch35.replaceableComponents!.push(bottomFourier9);
 → → Multi Text #1
   [added]
@@ -2574,6 +2574,7 @@ Current:    90000
   topFourier10.fatStarColorSchedule.set([{"time":40000,"value":"rgb(32, 64, 255)"},{"time":45000,"value":"rgb(128, 0, 255)"}]);
   topFourier10.fourierLineWidthSchedule.set(0.075);
   topFourier10.userEditableDescription = "Top Fourier";
+  topFourier10.soundClips = [{"source":"generated:Top Fourier, scratch 36?a74d36c6","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 36"}];
   scratch36.replaceableComponents!.push(topFourier10);
 → → Middle Fourier
   [added]
@@ -2588,6 +2589,7 @@ Current:    90000
   middleFourier9.fatStarColorSchedule.set([{"time":30000,"value":"rgb(255, 0, 0)"},{"time":35000,"value":"#d8d800"},{"time":40000,"value":"rgb(255, 128, 0)"}]);
   middleFourier9.fourierLineWidthSchedule.set(0.075);
   middleFourier9.userEditableDescription = "Middle Fourier";
+  middleFourier9.soundClips = [{"source":"generated:Middle Fourier, scratch 36?dd2511fd","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 36"}];
   scratch36.replaceableComponents!.push(middleFourier9);
 → → Bottom Fourier
   [added]
@@ -2603,8 +2605,12 @@ Current:    90000
   bottomFourier10.fatStarColorSchedule.set([{"time":45000,"value":"#0e0"},{"time":50000,"value":"#00d8d8"}]);
   bottomFourier10.fourierLineWidthSchedule.set(0.075);
   bottomFourier10.userEditableDescription = "Bottom Fourier";
+  bottomFourier10.soundClips = [{"source":"generated:Bottom Fourier, scratch 36?700790ed","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 36"}];
   scratch36.replaceableComponents!.push(bottomFourier10);
 → Scratch 37
+→ → Min Duration
+TypeScript: 5000
+Current:    85000
 → → Background
   [deleted]
 → → Night Sky
@@ -2622,6 +2628,7 @@ Current:    90000
   lazyStarCircuit4.thinStarColorSchedule.set("rgb(255, 0, 0)");
   lazyStarCircuit4.fatStarColorSchedule.set("#0e0");
   lazyStarCircuit4.fillColorSchedule.set("rgb(100% 0% 0% / 30%)");
+  lazyStarCircuit4.soundClips = [{"source":"generated:Lazy Star Circuit, scratch 37?7ff27cab","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 37"}];
   scratch37.replaceableComponents!.push(lazyStarCircuit4);
 → → Lazy Star Circuit #2
   [added]
@@ -2635,6 +2642,7 @@ Current:    90000
   lazyStarCircuit5.thinStarColorSchedule.set("rgb(255, 0, 0)");
   lazyStarCircuit5.fatStarColorSchedule.set("#0e0");
   lazyStarCircuit5.fillColorSchedule.set("rgb(0% 93.33% 0% / 30%)");
+  lazyStarCircuit5.soundClips = [{"source":"generated:Lazy Star Circuit, scratch 37?d8345f8a","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 37"}];
   scratch37.replaceableComponents!.push(lazyStarCircuit5);
 → → Lazy Star Circuit #3
   [added]
@@ -2648,4 +2656,5 @@ Current:    90000
   lazyStarCircuit6.thinStarColorSchedule.set("rgb(255, 0, 0)");
   lazyStarCircuit6.fatStarColorSchedule.set("#0e0");
   lazyStarCircuit6.fillColorSchedule.set("rgb(12.55% 25.1% 100% / 30%)");
+  lazyStarCircuit6.soundClips = [{"source":"generated:Lazy Star Circuit, scratch 37?09cc2e6b","startMsIntoScene":0,"notes":"♪ fourier-sounds scratch 37"}];
   scratch37.replaceableComponents!.push(lazyStarCircuit6);

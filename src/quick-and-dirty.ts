@@ -239,7 +239,7 @@ onReload(
  * Scratch 36, the author's copy of Scratch 28:  three circuits that share frequencies, each with its own instrument.
  * Where they share a frequency, their rhythms line up.
  */
-onReload.skip(
+onReload(
   { video: "shorts", chapter: "Scratch 36", label: "sounds" },
   async (scene) => {
     const instruments = [
@@ -264,7 +264,7 @@ onReload.skip(
  * Scratch 37, after pasting Scratch 33 into it:  three Lazy Star Circuits that take turns (`scratch33()`, below).
  * Call and response:  only one moves at a time, so each has its own voice.
  */
-onReload.skip(
+onReload(
   { video: "shorts", chapter: "Scratch 37", label: "sounds" },
   async (scene) => {
     const circuits = dump({
