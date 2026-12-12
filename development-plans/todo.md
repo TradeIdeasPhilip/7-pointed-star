@@ -59,4 +59,4 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 - Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
 - A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
 - library-issues items 8, 13, 20, 42, 43 and 46.
-- Stereo, and a typed way for a script to provide a sound:  library-issues items 47 and 48.
+- Stereo, a typed way for a script to provide a sound, and a new clip on the timeline right away:  library-issues items 47, 48, 49 and 50.

@@ -142,6 +142,19 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - Wanted:  a typed export, and a way to say "a script will provide this URL", such as a scheme the soundtrack waits for instead of fetching, shown as "waiting for a script" rather than ⚠.
      `ready()` would wait for it too, and the workaround could go.
    - Why not blob URLs:  a new one on every reload would save a new state each time, filling the Load history and `properties/`.
+   - **Console noise:**  every reload logs Chrome's "Fetch API cannot load generated:…  URL scheme "generated" is not supported." once per clip, before the script provides it.
+     Harmless, and the same fix ends it:  the soundtrack wouldn't fetch a URL a script will provide.
+49. **A clip a script adds doesn't show on the timeline until you change chapters.**  Recorded 2026-12-12, from `fourierSounds()` in Scratch 35.  No workaround here:  nothing public rebuilds the timeline.
+   - `refreshGUI("sound")` only calls `soundtrack.request()`, and `"properties"` only `markDirty()` and `updateScheduleEditor()` (`visualEditorAPI` in `dev/canvas-recorder.ts`).
+     Neither calls `refreshTimeline()`, so the timeline keeps its old blocks.  Choosing another chapter and coming back calls `_updateTimeline()`, and the clip appears.
+   - The library's own Sound Clips section does it right:  its `afterStructureChange()` calls `refreshTimeline()` after `soundtrack.request()`.
+   - **The fix:**  `refreshGUI("sound")` calls `refreshTimeline()` too.  `"structure"` probably should as well.  Its doc says `"sound"` "rebuilds the sound from its clips", and the timeline is part of that.
+   - A clip already on the timeline is fine:  `provide()` calls `onDecoded`, which redraws, and the block reads its length live.  So after a reload, the ⚠ turns into a waveform as soon as the script finishes.
+50. **One unreadable sound stops every save, even of a chapter that doesn't use it.**  Recorded 2026-12-12:  Scratch 35's sound script was skipped, so its three clips stayed ⚠, and Scratch 36 couldn't be saved.
+   - "Recording failed: Error: 3 sound files couldn't be read.  The first:  Can't play "generated:Top Fourier, scratch 35?202447c8":  Failed to fetch."
+   - `assertSoundFilesLoaded()` uses `soundtrack.failures()`, which covers every clip in the whole video (`root: () => toShow`).  The save only mixes `saveStartMs` to `saveEndMs`.
+   - **The fix:**  only check the clips that overlap the part being saved, as `mix()` uses.  Save just the sound has the same check.
+   - Meanwhile:  keep every sound script on while its clips are saved, or `clearSounds()` before skipping it.  The checklist in `quick-and-dirty.ts` says so.
 
 ## Transcripts
 

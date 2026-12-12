@@ -925,12 +925,16 @@ export const kit = {
  * Make one circuit's sound, and put it on the circuit as one clip.
  * Run it again with the same label to replace it.  The same sound saves nothing.
  * @param label Names the clip, among the circuit's other sounds.  A second label adds a second layer.
+ * @param offsetMs Move the whole sound, without changing the animation.  Negative is earlier:  the clip starts that far into its sound,
+ * as the GUI's Start Into Clip does.  Positive is later:  the clip starts that far into the scene.
+ * For example, -250 so one circuit's hits come before another's louder ones, instead of on top of them.
  * @returns A line for the console.
  */
 export async function fourierSounds(
   circuit: StarCircuit,
   instrument: Instrument,
   label: string,
+  offsetMs = 0,
 ): Promise<string> {
   const name = `${displayName(circuit)}, ${label}`;
   const events = termEvents(circuit).filter(
@@ -947,9 +951,11 @@ export async function fourierSounds(
       await instrument(event, { context, out, pitch: 1, volume: 1 });
     }
   });
-  const changed = setSounds(circuit, label, [
-    { source: url, startMsIntoScene: 0 },
-  ]);
+  const clip: SoundClip =
+    offsetMs < 0
+      ? { source: url, startMsIntoScene: 0, startMsIntoClip: -offsetMs }
+      : { source: url, startMsIntoScene: offsetMs };
+  const changed = setSounds(circuit, label, [clip]);
   // After the clip is in place, so the timeline redraws with it.  Every time, even when nothing changed:
   // after a reload, the clip came back from the saved state, but its sound didn't.
   soundtrack().provide(url, buffer);

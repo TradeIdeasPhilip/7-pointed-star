@@ -106,6 +106,7 @@ import {
 //   2. await fourierSounds(circuit, instrument, "a label"), in onReload():  the sound lives in memory, so every reload makes it again.
 //      The same sound saves nothing.  A second label adds a second layer.
 //   3. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.
+//      Never skip the script and keep its clips:  they show ⚠, and every save stops, in any chapter (library-issues item 50).
 //   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one.
 //
 // Starting values
@@ -204,8 +205,10 @@ onReload.skip({ video: "any", label: "every named circuit parses" }, () => {
  * Its two largest terms are a matched pair, +4 and -4, so they get the up and down sounds:  four notes per turn, down or up.
  * The other terms get marimba hits, or a hum where they turn too fast to count.
  * Top is an octave up and Bottom an octave down, like their places on screen.
- * 
+ *
  * Philip says these are very happy sounds and this made me smile.
+ *
+ * Keep this on while Scratch 35 has its sounds:  a skipped sound script stops every save, in any chapter (library-issues item 50).
  */
 onReload(
   { video: "shorts", chapter: "Scratch 35", label: "sounds" },
@@ -242,12 +245,13 @@ onReload(
 onReload(
   { video: "shorts", chapter: "Scratch 36", label: "sounds" },
   async (scene) => {
+    /** Name, instrument, and offset in ms:  Top's woodblock 250 ms early, so the louder sounds don't cover it. */
     const instruments = [
-      ["Top Fourier", kit.bells],
-      ["Middle Fourier", kit.marimba],
-      ["Bottom Fourier", auto(onTurns(chip()))],
+      ["Top Fourier", kit.woodblock, -250],
+      ["Middle Fourier", kit.marimba, 0],
+      ["Bottom Fourier", auto(onTurns(chip())), 0],
     ] as const;
-    for (const [name, instrument] of instruments) {
+    for (const [name, instrument, offsetMs] of instruments) {
       const [circuit] = dump({
         from: scene,
         name,
@@ -255,7 +259,9 @@ onReload(
         assertMin: 1,
         assertMax: 1,
       });
-      console.log(await fourierSounds(circuit, instrument, "scratch 36"));
+      console.log(
+        await fourierSounds(circuit, instrument, "scratch 36", offsetMs),
+      );
     }
   },
 );

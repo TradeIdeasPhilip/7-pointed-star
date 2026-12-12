@@ -122,6 +122,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Instruments pick voices:  `onTurns()`, `hum`, `tone()`, and choosers `byFrequency`, `byStep`, `firstSteps`, `firstRanks`, `auto`, `both`, `octave`, `louder`.  `kit` has ready-made ones.
   `fourierSounds(circuit, instrument, label)` renders one mono clip offline (`OfflineAudioContext`) and hands it to the soundtrack with `philDebug.soundtrack.provide()`.
   Its URL is `generated:<name>?<hash of the samples>`, so the same sound saves nothing, and a script can run on every reload.  It must:  the sound lives only in memory, and the clip shows ⚠ until the script runs (library-issues item 48).
+  While any clip shows ⚠, no chapter can be saved (item 50).  So keep a sound's script on, or `clearSounds()` before skipping it.
   Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover.  `philDebug.qd_sounds` on the console:  `events()`, `play()`, `clear()`, `kit`, `settings`.
   Everything is mono (item 47), so no panning yet.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
@@ -279,7 +280,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In each shared step, each circuit gets a head start, so all three new terms point the same way.  Less than one turn of the term:  `1/|f|` of the sweep, whose length comes from `getFrameRules()` (`r = 0.2 / |f|`).
   Measured with `frameAt()`:  within 3°, where starting together was off by 123° on average.  Step has no easing:  the circuits must sweep at the same speed.
   Each step is `work`, then `pause` (80% and 20%), plus the head starts.  `pauseAfterShared` replaces the analysis's two empty term groups.
-  `philDebug.scratch31()`, in the same file, does the same for Scratch 31, with four circuits.  Each function holds its own circuits and passes them to `common()`.
+  `philDebug.scratch31()`, in the same file, does the same for Scratch 31, with four circuits, and `philDebug.scratch36()` for Scratch 36, with the search's Group 3.  Each function holds its own circuits and passes them to `common()`.
 - `src/scratch-30.ts`:  `philDebug.scratch30()`, for Scratch 30 in the Shorts:  two Star Circuits whose new terms turn together when their frequencies differ.  It writes only Step.
   In a step where each adds one term, turning the same way, the one farther from 0 takes the whole step, and the other runs faster, starting later and ending sooner, in phase.
   A step turns its term `|f| + 0.4` times (the sweep's margins), so 2 against 3 runs 2.4 / 3.4 of the step, not 2/3.  Within 1° in the real animation.

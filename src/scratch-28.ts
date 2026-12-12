@@ -247,6 +247,53 @@ function scratch28() {
 
 philDebug.scratch28 = scratch28;
 
+// MARK: scratch36()
+
+/**
+ * Scratch 36 in the Shorts:  the same as {@link scratch28}, with Group 3 of the same search.
+ * @throws If the chosen chapter doesn't have exactly three Star Circuits.
+ */
+function scratch36() {
+  /*
+  Group 3:  score 53%, 33 shared steps, Step 0 to 39.
+    Shared frequencies:  -5, -7, -3, 7, 5, -2, -6, 4, -8, 6, 2, 9, 3, 8, -4, -1, -10, 1, 11, -9, 12, -11, 10, 13, -13, -12, -25, 14, 18, 16, -15, -14, 24
+    #2458346 backward, 87% in sync
+      Circuit:  0 3 6 4 5 3 1 6 2 0 5 2 3 4 0 6 5 1 4 2 1 0
+      Term Groups:  9, 6, 0, 4, 5, 10, 2, 8, 1, 16, 3, 7, 12, 19, 14, 23, 15, 18, 11, 21, 13, 24, 17, 20, 25, 30, 22, 29, 32, 27, 26, 31, 28, , , 33-39, 40-99, 100-299, 300-1022
+    #2308128 backward, 86% in sync
+      Circuit:  0 4 2 0 3 6 2 5 6 4 1 3 4 5 0 6 1 5 3 2 1 0
+      Term Groups:  0, 1, 8, 5, 2, 11, 9, 3, 26, 20, 14, 10, 7, 4, 12, 16, 18, 6, 22, 15, 19, 13, 17, 23, 27, 21, 25, 24, 29, 33, 30, 28, 32, , , 31 34-39, 40-99, 100-299, 300-1023
+    #1127846 forward, 86% in sync
+      Circuit:  0 1 2 0 5 3 1 5 6 2 3 6 1 4 0 6 4 5 2 4 3 0
+      Term Groups:  1, 4, 5, 3, 7, 2, 16, 10, 12, 0, 21, 17, 14, 15, 8, 6, 9, 24, 11, 13, 18, 19, 22, 23, 20, 32, 31, 29, 25, 26, 27, 28, 30, , , 33-39, 40-99, 100-299, 300-1023
+  */
+
+  /** The empty term groups are gone:  {@link pauseAfterShared} does their job. */
+  const circuits: readonly Instructions[] = [
+    {
+      notes: "#2458346 backward",
+      circuit: "0 3 6 4 5 3 1 6 2 0 5 2 3 4 0 6 5 1 4 2 1 0",
+      termGroups:
+        "9, 6, 0, 4, 5, 10, 2, 8, 1, 16, 3, 7, 12, 19, 14, 23, 15, 18, 11, 21, 13, 24, 17, 20, 25, 30, 22, 29, 32, 27, 26, 31, 28, 33-39, 40-99, 100-299, 300-1022",
+    },
+    {
+      notes: "#2308128 backward",
+      circuit: "0 4 2 0 3 6 2 5 6 4 1 3 4 5 0 6 1 5 3 2 1 0",
+      termGroups:
+        "0, 1, 8, 5, 2, 11, 9, 3, 26, 20, 14, 10, 7, 4, 12, 16, 18, 6, 22, 15, 19, 13, 17, 23, 27, 21, 25, 24, 29, 33, 30, 28, 32, 31 34-39, 40-99, 100-299, 300-1023",
+    },
+    {
+      notes: "#1127846 forward",
+      circuit: "0 1 2 0 5 3 1 5 6 2 3 6 1 4 0 6 4 5 2 4 3 0",
+      termGroups:
+        "1, 4, 5, 3, 7, 2, 16, 10, 12, 0, 21, 17, 14, 15, 8, 6, 9, 24, 11, 13, 18, 19, 22, 23, 20, 32, 31, 29, 25, 26, 27, 28, 30, 33-39, 40-99, 100-299, 300-1023",
+    },
+  ];
+  return common(circuits);
+}
+
+philDebug.scratch36 = scratch36;
+
 // MARK: scratch31()
 
 /**
