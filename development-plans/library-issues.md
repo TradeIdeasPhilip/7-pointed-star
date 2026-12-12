@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.9 now (installed 2026-12-08).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.10 now (installed 2026-12-12).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -50,6 +50,9 @@ Also in 0.8.8, things this project asked for (the author will try them in the ne
 * A Path component, with many colors along the path (`strokeColors()`).  Not used here yet.
 Fixed in 0.8.9, and removed:  44, the timeline reading every audio sample on every frame, which made the top of the Shorts video crawl.
 Waveforms read a min / max summary now, so the cost follows the pixels (library commit 085e920).  The author's quick test passed.
+0.8.10 (2026-12-12):  GUI nits the author ran into here, none on this list.  Insert puts a new Multi Text at the top middle, on screen at 9 × 16 too.
+  Insert's search prefers a name match, so "multi text" picks Multi Text, not Text.  The timeline's blank strip at the bottom is taller, and a click there seeks even under a sound clip.
+  The split dialog's Keep marks (✔ and ✖) look the same in every font.
 
 What's next for our panels:  the top of `editor-panels.md`.
 The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the same thing.

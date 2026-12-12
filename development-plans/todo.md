@@ -1,8 +1,13 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-11.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-12.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-12
+
+- The library at `^0.8.10`:  GUI fixes only, no API changes.
+- A save waits for the `onReload` scripts, so a sound a script makes gets in (`quick-and-dirty-support.ts`, library-issues item 48).
 
 ## Done 2026-12-11
 

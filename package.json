@@ -16,7 +16,7 @@
     "lazy-circuits": "mkdir -p data && node scripts/lazy-circuits.ts > data/lazy-circuits.json.tmp && mv data/lazy-circuits.json.tmp data/lazy-circuits.json"
   },
   "dependencies": {
-    "canvas-recorder-lib": "^0.8.8",
+    "canvas-recorder-lib": "^0.8.10",
     "phil-lib": "^1.8.1"
   },
   "devDependencies": {
