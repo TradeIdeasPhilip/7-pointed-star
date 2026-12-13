@@ -71,6 +71,7 @@ import {
   settings,
   shepard,
   silent,
+  soundButtons,
   termEvents,
   tone,
   whoosh,
@@ -102,12 +103,15 @@ import {
 //   3. Insert it from the Visual Editor.
 //
 // A sound (fourier-sounds.ts)
+//   0. Once:  choose the voice folder (🎙 Record, Change…).  The sounds go there, with the voiceovers, as WAV files.
 //   1. Pick an instrument:  kit.marimbaUpDown, or build one:  firstRanks(2, onTurns(arpeggio(SAMPLES.marimba)), kit.bells).
-//   2. await fourierSounds(circuit, instrument, "a label"), in onReload():  the sound lives in memory, so every reload makes it again.
-//      The same sound saves nothing.  A second label adds a second layer.
-//   3. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.
-//      Never skip the script and keep its clips:  they show ⚠, and every save stops, in any chapter (library-issues item 50).
-//   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one.
+//   2. A function named for the slide, scratchNNSounds(scene, force), returning await fourierSounds(circuit, instrument, { chapter: scene, force }) for each.
+//      Then soundButtons({ video: "shorts", chapter: "Scratch NN" }, scratchNNSounds):  Make missing sounds, and Remake sounds.
+//   3. Press a button.  The first press in a session asks to write to the folder.
+//   4. A clip is placed once, then it's yours:  move, trim, copy or delete it like a voiceover.  Remake sounds after changing an instrument.
+//   5. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.  Delete the files in the Finder.
+//   After a reload the clips are ⚠ until 🔓, like the voiceovers.  Until then, nothing in the video can be saved (library-issues item 50).
+//   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one (after a button press).
 //
 // Starting values
 //   A schedule's 🖥️ → 📋 button copies its keyframes as code:  paste after `const steps = `.
@@ -207,84 +211,98 @@ onReload.skip({ video: "any", label: "every named circuit parses" }, () => {
  * Top is an octave up and Bottom an octave down, like their places on screen.
  *
  * Philip says these are very happy sounds and this made me smile.
- *
- * Keep this on while Scratch 35 has its sounds:  a skipped sound script stops every save, in any chapter (library-issues item 50).
  */
-onReload(
-  { video: "shorts", chapter: "Scratch 35", label: "sounds" },
-  async (scene) => {
-    const instrument = firstRanks(
-      2,
-      onTurns(arpeggio(SAMPLES.marimba)),
-      kit.marimba,
+async function scratch35Sounds(scene: Showable, force: boolean) {
+  const instrument = firstRanks(
+    2,
+    onTurns(arpeggio(SAMPLES.marimba)),
+    kit.marimba,
+  );
+  const places = [
+    ["Top Fourier", 1],
+    ["Middle Fourier", 0],
+    ["Bottom Fourier", -1],
+  ] as const;
+  const lines: string[] = [];
+  for (const [name, octaves] of places) {
+    const [circuit] = dump({
+      from: scene,
+      name,
+      className: LazyStarCircuit,
+      assertMin: 1,
+      assertMax: 1,
+    });
+    lines.push(
+      await fourierSounds(circuit, octave(octaves, instrument), {
+        chapter: scene,
+        force,
+      }),
     );
-    const places = [
-      ["Top Fourier", 1],
-      ["Middle Fourier", 0],
-      ["Bottom Fourier", -1],
-    ] as const;
-    for (const [name, octaves] of places) {
-      const [circuit] = dump({
-        from: scene,
-        name,
-        className: LazyStarCircuit,
-        assertMin: 1,
-        assertMax: 1,
-      });
-      console.log(
-        await fourierSounds(circuit, octave(octaves, instrument), "scratch 35"),
-      );
-    }
-  },
-);
+  }
+  return lines;
+}
+soundButtons({ video: "shorts", chapter: "Scratch 35" }, scratch35Sounds);
 
 /**
  * Scratch 36, the author's copy of Scratch 28:  three circuits that share frequencies, each with its own instrument.
  * Where they share a frequency, their rhythms line up.
  */
-onReload(
-  { video: "shorts", chapter: "Scratch 36", label: "sounds" },
-  async (scene) => {
-    /** Name, instrument, and offset in ms:  Top's woodblock 250 ms early, so the louder sounds don't cover it. */
-    const instruments = [
-      ["Top Fourier", kit.woodblock, -250],
-      ["Middle Fourier", kit.marimba, 0],
-      ["Bottom Fourier", auto(onTurns(chip())), 0],
-    ] as const;
-    for (const [name, instrument, offsetMs] of instruments) {
-      const [circuit] = dump({
-        from: scene,
-        name,
-        className: StarCircuit,
-        assertMin: 1,
-        assertMax: 1,
-      });
-      console.log(
-        await fourierSounds(circuit, instrument, "scratch 36", offsetMs),
-      );
-    }
-  },
-);
+async function scratch36Sounds(scene: Showable, force: boolean) {
+  /** Name, instrument, and where a new clip goes:  Top's woodblock 250 ms early, so the louder sounds don't cover it. */
+  const instruments = [
+    ["Top Fourier", kit.woodblock, -250],
+    ["Middle Fourier", kit.marimba, 0],
+    ["Bottom Fourier", auto(onTurns(chip())), 0],
+  ] as const;
+  const lines: string[] = [];
+  for (const [name, instrument, offsetMs] of instruments) {
+    const [circuit] = dump({
+      from: scene,
+      name,
+      className: StarCircuit,
+      assertMin: 1,
+      assertMax: 1,
+    });
+    lines.push(
+      await fourierSounds(circuit, instrument, {
+        chapter: scene,
+        force,
+        offsetMs,
+      }),
+    );
+  }
+  return lines;
+}
+soundButtons({ video: "shorts", chapter: "Scratch 36" }, scratch36Sounds);
 
 /**
  * Scratch 37, after pasting Scratch 33 into it:  three Lazy Star Circuits that take turns (`scratch33()`, below).
  * Call and response:  only one moves at a time, so each has its own voice.
+ * They all have the same name, "Lazy Star Circuit", so each sound gets a name of its own.
  */
-onReload(
-  { video: "shorts", chapter: "Scratch 37", label: "sounds" },
-  async (scene) => {
-    const circuits = dump({
-      from: scene,
-      className: LazyStarCircuit,
-      assertMin: 3,
-      assertMax: 3,
-    });
-    const instruments = [kit.glockenspiel, kit.marimba, kit.tubularBell];
-    for (const [circuit, instrument] of zip(circuits, instruments)) {
-      console.log(await fourierSounds(circuit, instrument, "scratch 37"));
-    }
-  },
-);
+async function scratch37Sounds(scene: Showable, force: boolean) {
+  const circuits = dump({
+    from: scene,
+    className: LazyStarCircuit,
+    assertMin: 3,
+    assertMax: 3,
+  });
+  const instruments = [kit.glockenspiel, kit.marimba, kit.tubularBell];
+  const lines: string[] = [];
+  for (const [index, [circuit, instrument]] of [
+    ...zip(circuits, instruments),
+  ].entries()) {
+    lines.push(
+      await fourierSounds(circuit, instrument, {
+        chapter: scene,
+        name: `Circuit ${index + 1}`,
+        force,
+      }),
+    );
+  }
+  return lines;
+}
+soundButtons({ video: "shorts", chapter: "Scratch 37" }, scratch37Sounds);
 
 // MARK: Scripts
 
@@ -306,20 +324,37 @@ onReload(
  * * circleColorSchedule
  *
  * And the root element's duration is also set by this function.
+ * 
+ * This was also used to build scratch 37.
+ * I found some odd preconditions.
+ * I had to set the circuits by hand.
+ * Then I had to create a list of steps and manually make sure that each list had the same number of steps.
+ * Then I had to `new philDebug.Rescheduler().reschedule()` on each star circuit component.
  */
 function scratch33() {
-  const r = dump({
+  /**
+   * The Visual Editor's root component.
+   * 
+   * I'm not calling root() because that does not know the type.
+   */
+  const root = dump({
     className: DurationAgnosticComponent,
     level: 0,
     assertMin: 1,
     assertMax: 1,
   })[0];
-  const d = dump({ className: LazyStarCircuit, assertMin: 3, assertMax: 3 });
+  // TODO Why is this fixed at three?
+  // It should be min=2, max=unlimited
+  const lazyStars = dump({ className: LazyStarCircuit, assertMin: 3, assertMax: 3 });
   function getStepCount(star: LazyStarCircuit) {
+    // TODO this is very wrong.
+    // It should ask the number of term groups.
     return Math.max(...star.stepSchedule.schedule.map(({ value }) => value));
   }
-  const stepCount = getStepCount(d[0]);
-  d.forEach((star) => {
+  const stepCount = getStepCount(lazyStars[0]);
+  lazyStars.forEach((star) => {
+    // TODO this should rebuild the schedules instead of trying to modify them.
+    // This is an odd precondition.
     star.thinStarColorSchedule.set(myRainbow.red);
     star.fatStarColorSchedule.set(myRainbow.green);
     star.circleColorSchedule.set(myRainbow.cssBlue);
@@ -327,18 +362,24 @@ function scratch33() {
       throw new Error("wtf");
     }
   });
+  // I used this to start the process then I manually set the alpha for
+  // each channel to 33 in the Visual Editor.
   //d[0].fillColorSchedule.set(myRainbow.red);
   //d[1].fillColorSchedule.set(myRainbow.green);
   //d[2].fillColorSchedule.set(myRainbow.cssBlue);
+  /**
+   * I chose this exact number because I originally was making the entire
+   * schedule by hand and this worked well with all round numbers.
+   */
   const duration = 84_000;
-  r.minDurationScalar.value = duration;
-  const allChanges = d.map((star) => {
+  root.minDurationScalar.value = duration;
+  const allChanges = lazyStars.map((star) => {
     return {
       keyframes: new Array<TimedKeyframe<number>>(),
       schedule: star.stepSchedule,
     };
   });
-  const totalStepCount = stepCount * d.length;
+  const totalStepCount = stepCount * lazyStars.length;
   let totalStepsTaken = 0;
   for (let i = 0; i < stepCount; i++) {
     allChanges.forEach((change) => {

@@ -101,7 +101,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Three ways to run a script:  on every reload (`onReload()`), from the console (`philDebug.qd_name`), or from a button (`addButtons()`).  Clean it up after the muse is done:  a script that earns a place gets its own file.
 - `src/quick-and-dirty-support.ts`:  the tools for that file.  Small on purpose; grow them after real use.
   `onReload({ video, chapter?, label? }, script)`:  after every reload, once the Visual Editor is ready.  `video` is required, "main", "shorts" or "any":  both videos have "Scratch 1" to "Scratch 13", and a script for one must never change the other.
-  A save waits for every `onReload` script (up to 30 s), so a sound a script makes gets in:  it wraps `philDebug.soundtrack.ready()`, since `getFramePromises()` comes after the sound is mixed (library-issues item 48).
+  A save waits for every `onReload` script (up to 30 s):  it wraps `philDebug.soundtrack.ready()`, since `getFramePromises()` comes after the sound is mixed (library-issues item 48).  Made for sounds kept in memory, which are files now.
+  `videoKey()`:  this video's `?toShow=` key, which names the voiceover and sound files.
   `editorReady()` is a stopgap until the library says when it's ready (library-issues item 45):  it waits for the "Loading…" sign to go, then 100 ms.
   `chapter(name)`, by the name in the Edit list, anywhere in the video.  `wholeVideo()`.  `addButtons({ video, chapter }, …)`, a script panel on a chapter, by name.
   `commit(change(schedule, keyframes), …)`:  checks everything, then changes everything, all or nothing.  A table of problems, then a throw.
@@ -120,10 +121,13 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Voices make one sound per turn, at its end:  `sample()`, `bell`, `drum`, `cymbal808`.  ↕ voices have an up and a down version:  `arpeggio()`, `glide`, `whoosh`, `chip`, `shepard`.
   `settings.downWhen`, f > 0 by the author's choice, picks "down".  f > 0 turns clockwise on screen, the way 0 → 1 goes.
   Instruments pick voices:  `onTurns()`, `hum`, `tone()`, and choosers `byFrequency`, `byStep`, `firstSteps`, `firstRanks`, `auto`, `both`, `octave`, `louder`.  `kit` has ready-made ones.
-  `fourierSounds(circuit, instrument, label)` renders one mono clip offline (`OfflineAudioContext`) and hands it to the soundtrack with `philDebug.soundtrack.provide()`.
-  Its URL is `generated:<name>?<hash of the samples>`, so the same sound saves nothing, and a script can run on every reload.  It must:  the sound lives only in memory, and the clip shows ⚠ until the script runs (library-issues item 48).
-  While any clip shows ⚠, no chapter can be saved (item 50).  So keep a sound's script on, or `clearSounds()` before skipping it.
-  Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover.  `philDebug.qd_sounds` on the console:  `events()`, `play()`, `clear()`, `kit`, `settings`.
+  Sounds are files in the voiceover folder (2026-12-12), 32-bit float mono WAV like a take:  `<video key> [<chapter>] <name>.wav` (`soundFileName()`).  Pass `chapter: scene`, so a copied script makes its own files.
+  `soundFile(fileName, force, make)` makes a file only if it's missing, or when forced, then `addLocalFile()` (`local:` URL) and `provide()`, so a remade file plays at once.
+  `placeSound()` places a clip once:  if the chapter has a clip of that file anywhere, it's left alone, to move, trim or copy like a voiceover.  It moved the old `generated:` clips to their files, keeping their timing.
+  `fourierSounds(circuit, instrument, { chapter, name, force, offsetMs })` is the two together, rendered offline (`OfflineAudioContext`).  Two circuits with the same name in one chapter need a `name`.
+  Writing asks permission once a session, which needs a click, so scripts run from buttons:  `soundButtons(target, scratchNNSounds)` gives Make missing sounds and Remake sounds (force).
+  The folder comes from the library's `dev/voice/folder.ts` (`rememberedFolder()`, `canWrite()`).  After a reload the clips are ⚠ until 🔓, and until then nothing in the video can be saved (item 50).
+  Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover, and leaves the files.  `philDebug.qd_sounds` on the console:  `events()`, `play()` (after a button press), `clear()`, `kit`, `settings`.
   Everything is mono (item 47), so no panning yet.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
@@ -258,6 +262,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The circuits:  `npm run lazy-circuits`.
 - `src/script-panel.ts`:  quick and dirty panels:  plain buttons that run a script on one scene, HyperCard style.  `addScriptPanel(scene, { title, status, buttons })`.
   Shown with that scene's properties, and only that scene's:  a pasted copy doesn't get the panel.  A button may throw; the message goes on the result line.
+  A button may return a promise (2026-12-12):  "working…" until it settles, and other clicks are ignored.  A result line can have several lines.
   After a button, `refreshGUI("properties")`:  it saves, redraws, keeps the selection, and makes one undo step.  So buttons change values only, never add or remove components.
   That rebuild restarts the panel, so the result line and the text boxes' values live in the panel object.
   A text box also keeps its value across reloads, in sessionStorage, until the code's `initial` changes (2026-12-08):  every ⌘S reloads the page.

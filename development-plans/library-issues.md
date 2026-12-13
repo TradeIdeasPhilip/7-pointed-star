@@ -133,6 +133,7 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - **The test case:**  a low-frequency term panned by its x, as it turns.  Stereo samples would also stop being averaged, which halves a sound panned hard to one side.
    - Meanwhile, volume and pitch are baked into the samples a script renders, and `sampleClips()` plays every hit at full volume.
 48. **A sound a script makes can only get in through the console object, and shows ⚠ after every reload until the script runs.**  Recorded 2026-12-11.
+   - **No longer hit here (2026-12-12):**  the sounds are files in the voiceover folder now, read like the voiceovers.  Still wanted for a start with no clicks, for a new user.
    - `fourierSounds()` renders a buffer and calls `philDebug.soundtrack.provide("generated:<name>?<hash>", buffer)`.  That works:  the editor plays it, draws its waveform, and the Save dialog mixes it in.
    - But `Soundtrack` is reached through `philDebug`, typed `any`, with `provide()` documented for files the page just wrote.
    - **After a reload,** the clip comes back from the saved state.  The soundtrack tries to fetch `generated:…` itself, fails, and marks the clip ⚠ until the script provides it again.
@@ -154,7 +155,11 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - "Recording failed: Error: 3 sound files couldn't be read.  The first:  Can't play "generated:Top Fourier, scratch 35?202447c8":  Failed to fetch."
    - `assertSoundFilesLoaded()` uses `soundtrack.failures()`, which covers every clip in the whole video (`root: () => toShow`).  The save only mixes `saveStartMs` to `saveEndMs`.
    - **The fix:**  only check the clips that overlap the part being saved, as `mix()` uses.  Save just the sound has the same check.
-   - Meanwhile:  keep every sound script on while its clips are saved, or `clearSounds()` before skipping it.  The checklist in `quick-and-dirty.ts` says so.
+   - Since 2026-12-12 the sounds are files, so this is the same as for the voiceovers:  until 🔓, nothing in the video can be saved.
+51. **A script that writes sound files reaches into the library's internals.**  Recorded 2026-12-12, for `soundFile()` in `src/fourier-sounds.ts`.
+   - The folder:  `rememberedFolder()` and `canWrite()` from `dev/voice/folder.ts`, by path.  Read each time, so a folder changed in the voice panel is used at once.
+   - The file:  a copy of `wavHeader()` from `dev/voice/voice-recorder.ts`, which isn't exported.
+   - Wanted:  a typed way to get the voiceover folder with permission, and `writeWav(handle, buffer)`.  Maybe `saveSound(name, buffer)`, which returns the `local:` URL and provides the buffer, like a take.
 
 ## Transcripts
 

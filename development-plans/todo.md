@@ -8,6 +8,8 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 - The library at `^0.8.10`:  GUI fixes only, no API changes.
 - A save waits for the `onReload` scripts, so a sound a script makes gets in (`quick-and-dirty-support.ts`, library-issues item 48).
+- Sounds are files in the voiceover folder, made only when missing or forced, from Make missing sounds and Remake sounds buttons.  A clip is placed once, then it's the author's to move.
+  Script buttons can be async.
 
 ## Done 2026-12-11
 
@@ -59,4 +61,4 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 - Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
 - A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
 - library-issues items 8, 13, 20, 42, 43 and 46.
-- Stereo, a typed way for a script to provide a sound, and a new clip on the timeline right away:  library-issues items 47, 48, 49 and 50.
+- Stereo, a typed way for a script to provide or save a sound, a new clip on the timeline right away, and a save that checks only its own sounds:  library-issues items 47, 48, 49, 50 and 51.

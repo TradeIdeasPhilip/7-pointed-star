@@ -44,6 +44,18 @@ export function currentVideo(): VideoName | undefined {
 }
 
 /**
+ * This video's `?toShow=` key, like "7-pointed-star-shorts".  The library names the voiceover files and `properties/` after it.
+ * @throws On the menu, where there's no video.
+ */
+export function videoKey(): string {
+  const video = currentVideo();
+  if (!video) {
+    throw new Error("No video on this page.");
+  }
+  return VIDEO_KEYS[video];
+}
+
+/**
  * Where a script belongs.  Both videos load this file, and both have chapters named "Scratch 1" to "Scratch 13",
  * so `video` is required:  a script for one video must never change the other.
  */
@@ -182,8 +194,8 @@ let saveWaits = false;
 /**
  * Make a save wait until every {@link onReload} script has finished.
  *
- * A script can make something the save needs, like a sound that lives only in memory (`fourier-sounds.ts`).
- * Without this, a save soon after a reload stops with "Can't play generated:…".
+ * A script can make or change something the save needs.  Made for sounds that lived only in memory, before 2026-12-12:
+ * without this, a save soon after a reload stopped with "Can't play generated:…".  Sounds are files now (`fourier-sounds.ts`), but any `onReload` script still counts.
  *
  * Not `getFramePromises()`:  the save mixes the whole soundtrack before it draws the first frame, so a frame's promise comes too late for sound.
  * Instead this wraps the soundtrack's `ready()`, the first thing both saves await, after the file picker:  the video, and just the sound.

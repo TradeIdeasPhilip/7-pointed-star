@@ -3,10 +3,11 @@
  *
  * Sound is added after the fact, by a script, never by the components.  The usual way, in `quick-and-dirty.ts`:
  * ```ts
- * onReload({ video: "shorts", chapter: "Scratch 35" }, async (scene) => {
- *   const top = only(dump({ from: scene, name: "Top Fourier", className: StarCircuit }));
- *   console.log(await fourierSounds(top, onTurns(arpeggio(SAMPLES.marimba)), "marimba"));
- * });
+ * async function scratch35Sounds(scene: Showable, force: boolean) {
+ *   const [top] = dump({ from: scene, name: "Top Fourier", className: StarCircuit, assertMin: 1, assertMax: 1 });
+ *   return [await fourierSounds(top, onTurns(arpeggio(SAMPLES.marimba)), { chapter: scene, force })];
+ * }
+ * soundButtons({ video: "shorts", chapter: "Scratch 35" }, scratch35Sounds);
  * ```
  * On the console, with a Star Circuit selected:  `philDebug.qd_sounds.events()`, `philDebug.qd_sounds.play(philDebug.qd_sounds.kit.bells)`,
  * `philDebug.qd_sounds.clear()`.
@@ -19,10 +20,14 @@
  * **Which way.**  f > 0 turns clockwise on screen, the same way as 0 → 1 (y points down).
  * {@link settings}`.downWhen` picks the terms that get a voice's "down" version.  The author's choice:  f > 0 goes down.
  *
- * **Generated sounds** live only in memory.  {@link render} hands the samples to the library's soundtrack, `philDebug.soundtrack.provide()`, under a made-up URL:
- * `generated:<name>?<hash of the samples>`.  The same sound gets the same URL, so a script that runs on every reload saves nothing new.
- * After a reload the soundtrack tries to fetch that URL itself, and shows ⚠ until the script runs again (library-issues item 48).
- * So a script that makes sounds belongs in `onReload()`.  When you're done with it, {@link clearSounds}.
+ * **Files.**  Each sound is a WAV file in the folder the voiceovers go to, named for the video, maybe the chapter, and the sound:
+ * `7-pointed-star-shorts Scratch 36 Top Fourier.wav` ({@link soundFileName}).  It loads after a reload like a voiceover:  ⚠ until 🔓.
+ * {@link soundFile} makes a file only if it's missing, or when forced.  So a script runs only when you want a new sound:  from a button ({@link soundButtons}).
+ * Writing asks for permission once per session, and that needs a click.
+ *
+ * **Clips.**  Making a file and placing its clip are separate.  {@link placeSound} places a clip only if the chapter has none for that file yet.
+ * After that the clip is yours, like a voiceover:  move it, trim it, copy it, delete it.  Remaking the file keeps the clips.
+ * Until 2026-12-12 the sounds lived only in memory, under `generated:` URLs (library-issues item 48).  {@link placeSound} moves such a clip to its file, keeping its timing.
  *
  * **Mono.**  Everything in the library is mono, live and saved (library-issues item 47), so there's no panning yet.
  *
@@ -46,9 +51,15 @@ import {
   SAMPLE_RATE,
   type Soundtrack,
 } from "canvas-recorder-lib/dev/soundtrack";
+import {
+  canWrite,
+  rememberedFolder,
+} from "canvas-recorder-lib/dev/voice/folder";
+import { addLocalFile } from "canvas-recorder-lib/src/local-files";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { initializedArray, sum } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
+import { addButtons, type Target, videoKey } from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
 
 // MARK: Settings
@@ -270,9 +281,72 @@ function soundsChanged() {
   saveOutsideChanges();
 }
 
+/** `from` and everything under it. */
+function allUnder(from: Showable): Showable[] {
+  const result: Showable[] = [];
+  const walk = (item: Showable) => {
+    result.push(item);
+    item.children?.forEach(({ child }) => walk(child));
+  };
+  walk(from);
+  return result;
+}
+
+/** Where {@link placeSound} puts a new clip, and where it looks for an old one. */
+export type Placement = {
+  /** Shown on the timeline, after "♪ fourier-sounds".  Usually the sound's name. */
+  readonly label: string;
+  /** Look for a clip of this file anywhere in here, not only on the owner:  it may have been moved or copied.  Usually the chapter. */
+  readonly chapter?: Showable;
+  readonly startMsIntoScene?: number;
+  readonly startMsIntoClip?: number;
+};
+
+/**
+ * Put a clip of `url` on `owner`, the first time only.
+ * If any clip in the chapter already plays this file, nothing changes:  that clip is yours to move, trim, copy or delete, like a voiceover.
+ *
+ * One exception, for sounds made before 2026-12-12:  a clip of ours on `owner` that plays a `generated:` URL gets this file instead, and keeps its timing.
+ * @returns What it did, for the console.
+ */
+export function placeSound(
+  owner: Showable,
+  url: string,
+  placement: Placement,
+): "placed" | "already placed" | "moved from memory to the file" {
+  const where = allUnder(placement.chapter ?? owner);
+  if (
+    where.some((item) => item.soundClips?.some((clip) => clip.source == url))
+  ) {
+    return "already placed";
+  }
+  const notes = noteFor(placement.label);
+  const old = owner.soundClips?.find(
+    (clip) => isOurs(clip) && clip.source.startsWith("generated:"),
+  );
+  if (old) {
+    old.source = url;
+    old.notes = notes;
+    soundsChanged();
+    return "moved from memory to the file";
+  }
+  const clip: SoundClip = {
+    source: url,
+    startMsIntoScene: placement.startMsIntoScene ?? 0,
+    notes,
+  };
+  if (placement.startMsIntoClip) {
+    clip.startMsIntoClip = placement.startMsIntoClip;
+  }
+  (owner.soundClips ??= []).push(clip);
+  soundsChanged();
+  return "placed";
+}
+
 /**
  * Replace the clips with this label on `owner`.  Other clips, the voiceover included, stay.
- * When nothing changed, nothing is saved, so a script that runs on every reload doesn't fill the Load history.
+ * For {@link sampleClips}, whose clips play the samples in `public/sounds/`.  The script is the master of their timing.
+ * When nothing changed, nothing is saved.
  * @returns true if something changed, and was saved.
  */
 export function setSounds(
@@ -296,6 +370,7 @@ export function setSounds(
 
 /**
  * Remove every clip these scripts added, anywhere under `from`.  Hand-placed clips and the voiceover stay.
+ * The files stay in the voice folder.  Delete them in the Finder.
  * @param from By default, the chapter chosen in the Edit list.
  * @returns How many clips it removed.
  */
@@ -324,28 +399,13 @@ export function clearSounds(from: Showable = root()): number {
 
 // MARK: Rendering
 
-/** The live soundtrack, which plays the clips.  Its `provide()` is how a generated sound gets in. */
+/** The live soundtrack, which plays the clips.  Its `provide()` hands it a file's samples, so it doesn't read the file back. */
 function soundtrack(): Soundtrack {
   const result: Soundtrack | undefined = philDebug.soundtrack;
   if (!result) {
     throw new Error("No soundtrack yet:  open the Visual Editor first.");
   }
   return result;
-}
-
-/** FNV-1a over the samples' bits.  The same sound always gets the same hash, so the same URL. */
-function hashSamples(samples: Float32Array): string {
-  const words = new Uint32Array(
-    samples.buffer,
-    samples.byteOffset,
-    samples.length,
-  );
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < words.length; i++) {
-    hash ^= words[i];
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 /** Where an {@link Instrument} plays, and how. */
@@ -361,14 +421,14 @@ export type RenderTarget = {
 
 /**
  * Make a sound offline, faster than real time:  mono, at the library's sample rate.
+ * @param name For a warning.
  * @param draw Sets up the nodes.  Times are seconds from the start of the sound.
- * @returns The samples, and the URL to give the soundtrack:  `generated:<name>?<hash>`.
  */
 export async function render(
   name: string,
   lengthMs: number,
   draw: (context: BaseAudioContext, out: AudioNode) => void | Promise<void>,
-): Promise<{ url: string; buffer: AudioBuffer }> {
+): Promise<AudioBuffer> {
   const context = new OfflineAudioContext({
     numberOfChannels: 1,
     length: Math.max(1, Math.ceil((lengthMs / 1000) * SAMPLE_RATE)),
@@ -388,7 +448,7 @@ export async function render(
       `render("${name}"):  the peak is ${peak.toFixed(2)}, over 1, so it will clip.  Lower settings.masterGain.`,
     );
   }
-  return { url: `generated:${name}?${hashSamples(samples)}`, buffer };
+  return buffer;
 }
 
 /** Decoded samples, by URL.  Kept for the life of the page. */
@@ -410,7 +470,7 @@ export function loadSample(url: string): Promise<AudioBuffer> {
   });
 }
 
-/** Two seconds of white noise, the same every time, so the same settings make the same samples (and the same URL). */
+/** Two seconds of white noise, the same every time, so the same settings make the same samples. */
 let noise: AudioBuffer | undefined;
 function noiseBuffer(): AudioBuffer {
   if (!noise) {
@@ -429,6 +489,138 @@ function noiseBuffer(): AudioBuffer {
     }
   }
   return noise;
+}
+
+// MARK: Files
+
+/**
+ * The folder the voiceovers go to, chosen in the voice panel (🎙 Record, Change…), with permission to write.
+ * Asking for permission needs a click, so call this first in a button's script, before anything slow.  Once allowed, it doesn't ask again this session.
+ */
+export async function soundFolder(): Promise<FileSystemDirectoryHandle> {
+  const folder = await rememberedFolder();
+  if (!folder) {
+    throw new Error(
+      "No folder for sounds yet.  Choose one in the voice panel (🎙 Record, Change…):  the sounds go with the voiceovers.",
+    );
+  }
+  let allowed = false;
+  try {
+    allowed = await canWrite(folder, true);
+  } catch {
+    // Usually "user activation is required":  not from a click.
+  }
+  if (!allowed) {
+    throw new Error(
+      `Not allowed to write to the folder "${folder.name}".  Press a sound button, and allow it.`,
+    );
+  }
+  return folder;
+}
+
+/** The parts of a sound file's name.  The video's name always comes first. */
+export type SoundFileName = {
+  /** The last part, like "Top Fourier". */
+  readonly name: string;
+  /**
+   * Usually the chapter the script was given.  Its name goes in the file's name, so a script copied to another chapter makes its own files.
+   * Leave it out for a sound that several chapters share.
+   */
+  readonly chapter?: Showable;
+};
+
+/** Like `7-pointed-star-shorts Scratch 36 Top Fourier.wav`.  No `\ / : * ? " < > |`, as the voice recorder does. */
+export function soundFileName({ name, chapter }: SoundFileName): string {
+  const parts = [videoKey(), chapter && displayName(chapter), name].filter(
+    (part) => part,
+  );
+  return `${parts.join(" ").replace(/[\\/:*?"<>|]/g, "-")}.wav`;
+}
+
+/**
+ * A sound file in the voice folder:  made by `make()` if it's missing, or if `force`.  Otherwise the file is kept, and `make()` never runs.
+ * Either way it's on the library's list of local files, so a clip can play it.  A new file goes straight to the soundtrack, so it plays at once,
+ * even one that replaced an older file of the same name.
+ * @returns Its URL, `local:<file name>`, and whether it was made just now.
+ */
+export async function soundFile(
+  fileName: string,
+  force: boolean,
+  make: () => Promise<AudioBuffer>,
+): Promise<{ url: string; made: boolean }> {
+  const folder = await soundFolder();
+  if (!force) {
+    let existing: FileSystemFileHandle | undefined;
+    try {
+      existing = await folder.getFileHandle(fileName);
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name == "NotFoundError")) {
+        throw error;
+      }
+    }
+    if (existing) {
+      const url = await addLocalFile(existing);
+      if (soundtrack().failure(url) !== undefined) {
+        // It may have been ⚠ for want of permission, which the folder has now.  The same as 🔓 does.
+        soundtrack().forgetFailures();
+      }
+      return { url, made: false };
+    }
+  }
+  const buffer = await make();
+  const handle = await folder.getFileHandle(fileName, { create: true });
+  await writeWav(handle, buffer);
+  const url = await addLocalFile(handle);
+  soundtrack().provide(url, buffer);
+  return { url, made: true };
+}
+
+/**
+ * A 32-bit float, mono WAV at the library's sample rate, like a voiceover take.
+ * The browser writes to a copy, and replaces the file only at `close()`, so a failure leaves the old file.
+ */
+async function writeWav(handle: FileSystemFileHandle, buffer: AudioBuffer) {
+  const samples = buffer.getChannelData(0);
+  const stream = await handle.createWritable();
+  try {
+    await stream.write(wavHeader(samples.length));
+    // Little-endian, as WAV wants, on every machine this runs on.
+    await stream.write(samples);
+    await stream.close();
+  } catch (error) {
+    await stream.abort().catch(() => {});
+    throw error;
+  }
+}
+
+/**
+ * The header for a 32-bit float, mono WAV file with this many samples.  58 bytes.
+ * A copy of `wavHeader()` in the library's `dev/voice/voice-recorder.ts`, which isn't exported (library-issues item 51).
+ */
+function wavHeader(frames: number): ArrayBuffer {
+  const dataBytes = frames * 4;
+  const header = new DataView(new ArrayBuffer(58));
+  const text = (at: number, value: string) =>
+    [...value].forEach((c, i) => header.setUint8(at + i, c.charCodeAt(0)));
+  text(0, "RIFF");
+  header.setUint32(4, 50 + dataBytes, true);
+  text(8, "WAVE");
+  text(12, "fmt ");
+  header.setUint32(16, 18, true);
+  // 3 is IEEE float.
+  header.setUint16(20, 3, true);
+  header.setUint16(22, 1, true);
+  header.setUint32(24, SAMPLE_RATE, true);
+  header.setUint32(28, SAMPLE_RATE * 4, true);
+  header.setUint16(32, 4, true);
+  header.setUint16(34, 32, true);
+  header.setUint16(36, 0, true);
+  text(38, "fact");
+  header.setUint32(42, 4, true);
+  header.setUint32(46, frames, true);
+  text(50, "data");
+  header.setUint32(54, dataBytes, true);
+  return header.buffer;
 }
 
 // MARK: Voices
@@ -921,45 +1113,107 @@ export const kit = {
 
 // MARK: The top level
 
+/** For {@link fourierSounds}.  Everything is optional. */
+export type FourierSoundsOptions = {
+  /**
+   * Usually the chapter the script was given.  Its name goes in the file's name ({@link SoundFileName}),
+   * and a clip of the file is looked for anywhere in it, in case it was moved.
+   */
+  readonly chapter?: Showable;
+  /** The last part of the file's name.  By default the circuit's name, like "Top Fourier". */
+  readonly name?: string;
+  /** Make the file again, even if it's there.  Its clips stay as they are. */
+  readonly force?: boolean;
+  /**
+   * Where a new clip goes, the first time only.  Negative is earlier:  the clip starts that far into its sound, as Start Into Clip does.
+   * Positive is later:  the clip starts that far into the scene.  After that, move the clip in the Visual Editor.
+   */
+  readonly offsetMs?: number;
+};
+
 /**
- * Make one circuit's sound, and put it on the circuit as one clip.
- * Run it again with the same label to replace it.  The same sound saves nothing.
- * @param label Names the clip, among the circuit's other sounds.  A second label adds a second layer.
- * @param offsetMs Move the whole sound, without changing the animation.  Negative is earlier:  the clip starts that far into its sound,
- * as the GUI's Start Into Clip does.  Positive is later:  the clip starts that far into the scene.
- * For example, -250 so one circuit's hits come before another's louder ones, instead of on top of them.
+ * One circuit's sound:  a file in the voice folder ({@link soundFile}), and a clip of it on the circuit ({@link placeSound}).
+ * An existing file is kept unless `force`, and an existing clip is never touched.
+ * Asks for permission to write the first time in a session, so run it from a button ({@link soundButtons}).
  * @returns A line for the console.
  */
 export async function fourierSounds(
   circuit: StarCircuit,
   instrument: Instrument,
-  label: string,
-  offsetMs = 0,
+  options: FourierSoundsOptions = {},
 ): Promise<string> {
-  const name = `${displayName(circuit)}, ${label}`;
+  const { chapter, force = false, offsetMs = 0 } = options;
+  const name = options.name ?? displayName(circuit);
+  if (options.name === undefined && chapter) {
+    const twins = allUnder(chapter).filter(
+      (item) => displayName(item) == name,
+    ).length;
+    if (twins > 1) {
+      throw new Error(
+        `${twins} components in ${displayName(chapter)} are named "${name}", so their files would have the same name.  Pass a name.`,
+      );
+    }
+  }
+  const fileName = soundFileName({ name, chapter });
   const events = termEvents(circuit).filter(
     (event) => event.share >= settings.minShare,
   );
   if (events.length == 0) {
-    setSounds(circuit, label, []);
-    return `${name}:  no terms to play.`;
+    return `${fileName}:  no terms to play.`;
   }
   const lengthMs =
     Math.max(...events.map((event) => event.stepEndMs)) + settings.tailMs;
-  const { url, buffer } = await render(name, lengthMs, async (context, out) => {
-    for (const event of events) {
-      await instrument(event, { context, out, pitch: 1, volume: 1 });
-    }
+  const { url, made } = await soundFile(fileName, force, () =>
+    render(fileName, lengthMs, async (context, out) => {
+      for (const event of events) {
+        await instrument(event, { context, out, pitch: 1, volume: 1 });
+      }
+    }),
+  );
+  const placed = placeSound(circuit, url, {
+    label: name,
+    chapter,
+    ...(offsetMs < 0
+      ? { startMsIntoClip: -offsetMs }
+      : { startMsIntoScene: offsetMs }),
   });
-  const clip: SoundClip =
-    offsetMs < 0
-      ? { source: url, startMsIntoScene: 0, startMsIntoClip: -offsetMs }
-      : { source: url, startMsIntoScene: offsetMs };
-  const changed = setSounds(circuit, label, [clip]);
-  // After the clip is in place, so the timeline redraws with it.  Every time, even when nothing changed:
-  // after a reload, the clip came back from the saved state, but its sound didn't.
-  soundtrack().provide(url, buffer);
-  return `${name}:  ${events.length} terms, ${(lengthMs / 1000).toFixed(1)} s, ${changed ? "new, saved" : "the same as before"}.`;
+  const file = made
+    ? `made, ${events.length} terms, ${(lengthMs / 1000).toFixed(1)} s`
+    : "kept the file";
+  return `${fileName}:  ${file}, ${placed}.`;
+}
+
+/**
+ * Two buttons with one chapter's properties:  Make missing sounds, and Remake sounds (`force`).
+ * Choose the chapter in the Edit list to see them.  Each line the script returns goes to the console and the result line.
+ * @param script Usually named for its slide, like `scratch36Sounds(scene, force)`.  Returns one line per sound, as {@link fourierSounds} does.
+ */
+export function soundButtons(
+  target: Target & { readonly chapter: string },
+  script: (scene: Showable, force: boolean) => Promise<readonly string[]>,
+): void {
+  const run = async (scene: Showable, force: boolean) => {
+    const lines = await script(scene, force);
+    console.log(lines.join("\n"));
+    return lines.join("\n");
+  };
+  addButtons(target, {
+    title: "Sounds",
+    buttons: [
+      {
+        label: "Make missing sounds",
+        title:
+          "Make each sound file that isn't in the voice folder yet, and place each clip that isn't in the chapter yet.",
+        run: (scene) => run(scene, false),
+      },
+      {
+        label: "Remake sounds",
+        title:
+          "Make every sound file again, after changing an instrument.  The clips stay where they are.",
+        run: (scene) => run(scene, true),
+      },
+    ],
+  });
 }
 
 /**
@@ -1010,13 +1264,19 @@ philDebug.qd_sounds = {
   events(circuit: StarCircuit = selectedStarCircuit()) {
     console.table(termEvents(circuit).map(eventRow));
   },
-  /** Try an instrument on the selected circuit, as the "console" layer.  `play(kit.chip)`. */
+  /**
+   * Try an instrument on the selected circuit:  `play(kit.chip)`.  Always makes the file, named "<circuit>, console", in the chosen chapter.
+   * Needs permission to write already, from any sound button this session:  the console isn't a click.
+   */
   play(
     instrument: Instrument = kit.marimbaUpDown,
     circuit: StarCircuit = selectedStarCircuit(),
-    label = "console",
   ) {
-    fourierSounds(circuit, instrument, label).then(console.log, console.error);
+    fourierSounds(circuit, instrument, {
+      chapter: root(),
+      name: `${displayName(circuit)}, console`,
+      force: true,
+    }).then(console.log, console.error);
   },
   /** Remove every sound these scripts added to the chapter chosen in the Edit list. */
   clear: clearSounds,

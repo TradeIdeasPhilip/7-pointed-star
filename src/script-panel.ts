@@ -34,9 +34,9 @@ export type ScriptButton<T extends Showable> = {
    * Do it.  It may throw, and the message goes on the result line.
    * Change values only:  the panel saves with `refreshGUI("properties")`, which doesn't see new or removed components.
    * @param argument The text box's value, or "" when there's no text box.
-   * @returns What to say on the result line.  Nothing says "Done."
+   * @returns What to say on the result line.  Nothing says "Done."  A promise for slow work:  the result line says "Working…" until it settles.
    */
-  run(component: T, argument: string): string | void;
+  run(component: T, argument: string): string | void | Promise<string | void>;
 };
 
 /** Everything a script panel shows. */
@@ -135,20 +135,35 @@ export function scriptPanel<T extends Showable>(
     resultLine.style.color = result?.failed ? "#b00" : "#070";
   }
 
-  function click(index: number) {
-    const api = editor;
+  /** True while a button's promise hasn't settled.  Another click is ignored until it does. */
+  let working = false;
+
+  async function click(index: number) {
+    if (working) {
+      return;
+    }
     const button = buttons[index];
+    let said: string | void | Promise<string | void>;
     try {
-      const said = button.run(component, argumentValues[index]);
+      said = button.run(component, argumentValues[index]);
+      if (said instanceof Promise) {
+        working = true;
+        result = { text: `${button.label}:  working…`, failed: false };
+        showResult();
+        said = await said;
+      }
       result = { text: said || `${button.label}:  done.`, failed: false };
     } catch (reason) {
       result = { text: `✗ ${messageFrom(reason)}`, failed: true };
-      // Nothing changed, so there's nothing to save.
+      // Nothing changed, so there's nothing to save.  (A slow script may have saved its own changes.)
       showResult();
       return;
+    } finally {
+      working = false;
     }
     // Saves, redraws, and rebuilds the properties, which restarts this panel.
-    api?.refreshGUI("properties");
+    // The panel now, not at the click:  a slow script's own saves may have restarted it.
+    editor?.refreshGUI("properties");
     showResult();
   }
 
@@ -176,7 +191,7 @@ export function scriptPanel<T extends Showable>(
         if (button.title) {
           element.title = button.title;
         }
-        element.addEventListener("click", () => click(index));
+        element.addEventListener("click", () => void click(index));
         row.append(element);
         if (button.argument) {
           const input = document.createElement("input");
@@ -195,7 +210,7 @@ export function scriptPanel<T extends Showable>(
           // Enter is the same as the button.
           input.addEventListener("keydown", (event) => {
             if (event.key == "Enter") {
-              click(index);
+              void click(index);
             }
           });
           row.append(input);
@@ -203,8 +218,9 @@ export function scriptPanel<T extends Showable>(
         panel.append(row);
       });
       resultLine = document.createElement("div");
+      // pre-line:  a result can be several lines, one per sound.
       resultLine.style.cssText =
-        "font-size:0.9em;margin-top:0.3em;user-select:text";
+        "font-size:0.9em;margin-top:0.3em;user-select:text;white-space:pre-line";
       panel.append(resultLine);
       showResult();
       return panel;

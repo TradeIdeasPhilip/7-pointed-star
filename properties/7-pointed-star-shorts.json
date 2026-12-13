@@ -18879,9 +18879,9 @@
             "userEditableDescription": "Top Fourier",
             "soundClips": [
               {
-                "source": "generated:Top Fourier, scratch 35?0935f909",
+                "source": "local:7-pointed-star-shorts Top Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 35"
+                "notes": "♪ fourier-sounds Top Fourier"
               }
             ]
           },
@@ -19088,9 +19088,9 @@
             "userEditableDescription": "Middle Fourier",
             "soundClips": [
               {
-                "source": "generated:Middle Fourier, scratch 35?518a016d",
+                "source": "local:7-pointed-star-shorts Middle Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 35"
+                "notes": "♪ fourier-sounds Middle Fourier"
               }
             ]
           },
@@ -19306,9 +19306,9 @@
             "userEditableDescription": "Bottom Fourier",
             "soundClips": [
               {
-                "source": "generated:Bottom Fourier, scratch 35?fef09626",
+                "source": "local:7-pointed-star-shorts Bottom Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 35"
+                "notes": "♪ fourier-sounds Bottom Fourier"
               }
             ]
           },
@@ -19907,10 +19907,10 @@
             "userEditableDescription": "Top Fourier",
             "soundClips": [
               {
-                "source": "generated:Top Fourier, scratch 36?012e31d9",
+                "source": "local:7-pointed-star-shorts Top Fourier.wav",
                 "startMsIntoScene": 0,
                 "startMsIntoClip": 250,
-                "notes": "♪ fourier-sounds scratch 36"
+                "notes": "♪ fourier-sounds Top Fourier"
               }
             ]
           },
@@ -20304,9 +20304,9 @@
             "userEditableDescription": "Middle Fourier",
             "soundClips": [
               {
-                "source": "generated:Middle Fourier, scratch 36?b37796bc",
+                "source": "local:7-pointed-star-shorts Middle Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 36"
+                "notes": "♪ fourier-sounds Middle Fourier"
               }
             ]
           },
@@ -20705,9 +20705,9 @@
             "userEditableDescription": "Bottom Fourier",
             "soundClips": [
               {
-                "source": "generated:Bottom Fourier, scratch 36?e83ada2d",
+                "source": "local:7-pointed-star-shorts Bottom Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 36"
+                "notes": "♪ fourier-sounds Bottom Fourier"
               }
             ]
           },
@@ -20971,7 +20971,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 85000
+            "value": 84000
           }
         ],
         "components": [
@@ -20981,6 +20981,11 @@
           {
             "registryKey": "Lazy Star Circuit",
             "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0 1 2 3 4 5 6 0 5 3 1 6 4 2 0"
+              },
               {
                 "description": "Fourier Rect",
                 "type": "rectangle",
@@ -20996,7 +21001,7 @@
                 "type": "rectangle",
                 "value": {
                   "x": 6,
-                  "y": 0.5,
+                  "y": 2.5,
                   "width": 2.5,
                   "height": 2.5
                 }
@@ -21004,7 +21009,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 1, 2, 3, 4 5, 6 7, 8-10, 11-14, 15-20, 21-30, 31-66, 67-1023"
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9 10, 11 12, 13-16, 17-27, 28-63, 64-1023"
               },
               {
                 "description": "Step",
@@ -21015,96 +21020,120 @@
                     "value": 0
                   },
                   {
-                    "time": 2333.333333333333,
+                    "time": 1866.6666666666667,
                     "value": 1
                   },
                   {
-                    "time": 7000,
+                    "time": 5600,
                     "value": 1
                   },
                   {
-                    "time": 9333.333333333332,
+                    "time": 7466.666666666667,
                     "value": 2
                   },
                   {
-                    "time": 14000,
+                    "time": 11200,
                     "value": 2
                   },
                   {
-                    "time": 16333.333333333334,
+                    "time": 13066.666666666666,
                     "value": 3
                   },
                   {
-                    "time": 21000,
+                    "time": 16800,
                     "value": 3
                   },
                   {
-                    "time": 23333.333333333336,
+                    "time": 18666.666666666664,
                     "value": 4
+                  },
+                  {
+                    "time": 22400,
+                    "value": 4
+                  },
+                  {
+                    "time": 24266.666666666664,
+                    "value": 5
                   },
                   {
                     "time": 28000,
-                    "value": 4
-                  },
-                  {
-                    "time": 30333.333333333332,
                     "value": 5
                   },
                   {
-                    "time": 35000,
-                    "value": 5
-                  },
-                  {
-                    "time": 37333.33333333333,
+                    "time": 29866.666666666668,
                     "value": 6
                   },
                   {
-                    "time": 42000,
+                    "time": 33600,
                     "value": 6
                   },
                   {
-                    "time": 44333.333333333336,
+                    "time": 35466.666666666664,
                     "value": 7
                   },
                   {
-                    "time": 49000,
+                    "time": 39200,
                     "value": 7
                   },
                   {
-                    "time": 51333.333333333336,
+                    "time": 41066.666666666664,
                     "value": 8
+                  },
+                  {
+                    "time": 44800,
+                    "value": 8
+                  },
+                  {
+                    "time": 46666.66666666667,
+                    "value": 9
+                  },
+                  {
+                    "time": 50400,
+                    "value": 9
+                  },
+                  {
+                    "time": 52266.666666666664,
+                    "value": 10
                   },
                   {
                     "time": 56000,
-                    "value": 8
-                  },
-                  {
-                    "time": 58333.33333333333,
-                    "value": 9
-                  },
-                  {
-                    "time": 63000,
-                    "value": 9
-                  },
-                  {
-                    "time": 65333.333333333336,
                     "value": 10
                   },
                   {
-                    "time": 70000,
-                    "value": 10
-                  },
-                  {
-                    "time": 72333.33333333334,
+                    "time": 57866.666666666664,
                     "value": 11
                   },
                   {
-                    "time": 77000,
+                    "time": 61599.99999999999,
                     "value": 11
                   },
                   {
-                    "time": 79333.33333333333,
+                    "time": 63466.666666666664,
                     "value": 12
+                  },
+                  {
+                    "time": 67200,
+                    "value": 12
+                  },
+                  {
+                    "time": 69066.66666666666,
+                    "value": 13
+                  },
+                  {
+                    "time": 72800,
+                    "value": 13
+                  },
+                  {
+                    "time": 74666.66666666666,
+                    "value": 14
+                  },
+                  {
+                    "time": 78400,
+                    "value": 14
+                  },
+                  {
+                    "time": 80266.66666666667,
+                    "value": 15
                   }
                 ]
               },
@@ -21131,9 +21160,9 @@
             ],
             "soundClips": [
               {
-                "source": "generated:Lazy Star Circuit, scratch 37?40155495",
+                "source": "local:7-pointed-star-shorts Scratch 37 Circuit 1.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 37"
+                "notes": "♪ fourier-sounds Circuit 1"
               }
             ]
           },
@@ -21143,7 +21172,7 @@
               {
                 "description": "Circuit",
                 "type": "string",
-                "value": "0 1 2 3 4 5 6 0 3 6 2 5 1 4 0"
+                "value": "0 1 2 3 4 5 6 0 4 1 5 2 6 3 0"
               },
               {
                 "description": "Fourier Rect",
@@ -21160,7 +21189,7 @@
                 "type": "rectangle",
                 "value": {
                   "x": 0.6,
-                  "y": 6,
+                  "y": 7.5,
                   "width": 2.5,
                   "height": 2.5
                 }
@@ -21168,107 +21197,131 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 1, 2, 3, 4, 5, 6 7, 8 9, 10-13, 14-21, 22-39, 40-1023"
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10-12, 13-16, 17-23, 24-39, 40-1023"
               },
               {
                 "description": "Step",
                 "type": "number",
                 "keyframes": [
                   {
-                    "time": 2333.333333333333,
+                    "time": 1866.6666666666667,
                     "value": 0
                   },
                   {
-                    "time": 4666.666666666666,
+                    "time": 3733.3333333333335,
+                    "value": 1
+                  },
+                  {
+                    "time": 7466.666666666667,
                     "value": 1
                   },
                   {
                     "time": 9333.333333333332,
-                    "value": 1
-                  },
-                  {
-                    "time": 11666.666666666668,
                     "value": 2
                   },
                   {
-                    "time": 16333.333333333334,
+                    "time": 13066.666666666666,
                     "value": 2
+                  },
+                  {
+                    "time": 14933.333333333334,
+                    "value": 3
                   },
                   {
                     "time": 18666.666666666664,
                     "value": 3
                   },
                   {
-                    "time": 23333.333333333336,
-                    "value": 3
-                  },
-                  {
-                    "time": 25666.666666666668,
+                    "time": 20533.333333333332,
                     "value": 4
                   },
                   {
-                    "time": 30333.333333333332,
+                    "time": 24266.666666666664,
                     "value": 4
                   },
                   {
-                    "time": 32666.666666666668,
+                    "time": 26133.333333333332,
                     "value": 5
+                  },
+                  {
+                    "time": 29866.666666666668,
+                    "value": 5
+                  },
+                  {
+                    "time": 31733.333333333332,
+                    "value": 6
+                  },
+                  {
+                    "time": 35466.666666666664,
+                    "value": 6
                   },
                   {
                     "time": 37333.33333333333,
-                    "value": 5
+                    "value": 7
                   },
                   {
-                    "time": 39666.666666666664,
-                    "value": 6
+                    "time": 41066.666666666664,
+                    "value": 7
                   },
                   {
-                    "time": 44333.333333333336,
-                    "value": 6
+                    "time": 42933.33333333333,
+                    "value": 8
                   },
                   {
                     "time": 46666.66666666667,
-                    "value": 7
-                  },
-                  {
-                    "time": 51333.333333333336,
-                    "value": 7
-                  },
-                  {
-                    "time": 53666.666666666664,
                     "value": 8
                   },
                   {
-                    "time": 58333.33333333333,
-                    "value": 8
-                  },
-                  {
-                    "time": 60666.666666666664,
+                    "time": 48533.33333333333,
                     "value": 9
+                  },
+                  {
+                    "time": 52266.666666666664,
+                    "value": 9
+                  },
+                  {
+                    "time": 54133.333333333336,
+                    "value": 10
+                  },
+                  {
+                    "time": 57866.666666666664,
+                    "value": 10
+                  },
+                  {
+                    "time": 59733.333333333336,
+                    "value": 11
+                  },
+                  {
+                    "time": 63466.666666666664,
+                    "value": 11
                   },
                   {
                     "time": 65333.333333333336,
-                    "value": 9
+                    "value": 12
                   },
                   {
-                    "time": 67666.66666666667,
-                    "value": 10
+                    "time": 69066.66666666666,
+                    "value": 12
                   },
                   {
-                    "time": 72333.33333333334,
-                    "value": 10
+                    "time": 70933.33333333333,
+                    "value": 13
                   },
                   {
                     "time": 74666.66666666666,
-                    "value": 11
+                    "value": 13
                   },
                   {
-                    "time": 79333.33333333333,
-                    "value": 11
+                    "time": 76533.33333333333,
+                    "value": 14
                   },
                   {
-                    "time": 81666.66666666667,
-                    "value": 12
+                    "time": 80266.66666666667,
+                    "value": 14
+                  },
+                  {
+                    "time": 82133.33333333333,
+                    "value": 15
                   }
                 ]
               },
@@ -21295,9 +21348,9 @@
             ],
             "soundClips": [
               {
-                "source": "generated:Lazy Star Circuit, scratch 37?73919ad5",
+                "source": "local:7-pointed-star-shorts Scratch 37 Circuit 2.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 37"
+                "notes": "♪ fourier-sounds Circuit 2"
               }
             ]
           },
@@ -21307,7 +21360,7 @@
               {
                 "description": "Circuit",
                 "type": "string",
-                "value": "0 3 6 2 5 1 4 0 2 4 6 1 3 5 0"
+                "value": "0 3 6 2 5 1 4 0 5 3 1 6 4 2 0"
               },
               {
                 "description": "Fourier Rect",
@@ -21324,7 +21377,7 @@
                 "type": "rectangle",
                 "value": {
                   "x": 6,
-                  "y": 11,
+                  "y": 13,
                   "width": 2.5,
                   "height": 2.5
                 }
@@ -21332,107 +21385,131 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0, 1, 2, 3, 4, 5, 6, 7 8, 9 10, \n11-16, \n17-27, \n28-1023"
+                "value": "0, 1, 2, 3, 4, 5, 6, 7 8, 9 10, 11 12, 13 14, 15-18, 19-26, 27-48, 49-1023"
               },
               {
                 "description": "Step",
                 "type": "number",
                 "keyframes": [
                   {
-                    "time": 4666.666666666666,
+                    "time": 3733.3333333333335,
                     "value": 0
                   },
                   {
-                    "time": 7000,
+                    "time": 5600,
                     "value": 1
                   },
                   {
-                    "time": 11666.666666666668,
+                    "time": 9333.333333333332,
                     "value": 1
                   },
                   {
-                    "time": 14000,
+                    "time": 11200,
                     "value": 2
                   },
                   {
-                    "time": 18666.666666666664,
+                    "time": 14933.333333333334,
                     "value": 2
                   },
                   {
-                    "time": 21000,
+                    "time": 16800,
                     "value": 3
                   },
                   {
-                    "time": 25666.666666666668,
+                    "time": 20533.333333333332,
                     "value": 3
+                  },
+                  {
+                    "time": 22400,
+                    "value": 4
+                  },
+                  {
+                    "time": 26133.333333333332,
+                    "value": 4
                   },
                   {
                     "time": 28000,
-                    "value": 4
-                  },
-                  {
-                    "time": 32666.666666666668,
-                    "value": 4
-                  },
-                  {
-                    "time": 35000,
                     "value": 5
                   },
                   {
-                    "time": 39666.666666666664,
+                    "time": 31733.333333333332,
                     "value": 5
                   },
                   {
-                    "time": 42000,
+                    "time": 33600,
                     "value": 6
                   },
                   {
-                    "time": 46666.66666666667,
+                    "time": 37333.33333333333,
                     "value": 6
                   },
                   {
-                    "time": 49000,
+                    "time": 39200,
                     "value": 7
                   },
                   {
-                    "time": 53666.666666666664,
+                    "time": 42933.33333333333,
                     "value": 7
+                  },
+                  {
+                    "time": 44800,
+                    "value": 8
+                  },
+                  {
+                    "time": 48533.33333333333,
+                    "value": 8
+                  },
+                  {
+                    "time": 50400,
+                    "value": 9
+                  },
+                  {
+                    "time": 54133.333333333336,
+                    "value": 9
                   },
                   {
                     "time": 56000,
-                    "value": 8
-                  },
-                  {
-                    "time": 60666.666666666664,
-                    "value": 8
-                  },
-                  {
-                    "time": 63000,
-                    "value": 9
-                  },
-                  {
-                    "time": 67666.66666666667,
-                    "value": 9
-                  },
-                  {
-                    "time": 70000,
                     "value": 10
                   },
                   {
-                    "time": 74666.66666666666,
+                    "time": 59733.333333333336,
                     "value": 10
                   },
                   {
-                    "time": 77000,
+                    "time": 61599.99999999999,
                     "value": 11
                   },
                   {
-                    "time": 81666.66666666667,
+                    "time": 65333.333333333336,
                     "value": 11
+                  },
+                  {
+                    "time": 67200,
+                    "value": 12
+                  },
+                  {
+                    "time": 70933.33333333333,
+                    "value": 12
+                  },
+                  {
+                    "time": 72800,
+                    "value": 13
+                  },
+                  {
+                    "time": 76533.33333333333,
+                    "value": 13
+                  },
+                  {
+                    "time": 78400,
+                    "value": 14
+                  },
+                  {
+                    "time": 82133.33333333333,
+                    "value": 14
                   },
                   {
                     "time": 84000,
-                    "value": 12
+                    "value": 15
                   }
                 ]
               },
@@ -21459,9 +21536,246 @@
             ],
             "soundClips": [
               {
-                "source": "generated:Lazy Star Circuit, scratch 37?5ed61f8a",
+                "source": "local:7-pointed-star-shorts Scratch 37 Circuit 3.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds scratch 37"
+                "notes": "♪ fourier-sounds Circuit 3"
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 7,
+                  "y": 0.5
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "wrap, then scale"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "rgb(255, 0, 0)"
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Glockenspiel"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 1866.7000000001863,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 2,
+                  "y": 6
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "wrap, then scale"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "#0e0"
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Marimba"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 1866.7000000001863,
+                        "value": 0
+                      },
+                      {
+                        "time": 3733.2999999998137,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 7.25,
+                  "y": 11
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 2.5
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "wrap, then scale"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "rgb(32, 64, 255)"
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Tubular Bell"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 3733.2999999998137,
+                        "value": 0
+                      },
+                      {
+                        "time": 5600,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
