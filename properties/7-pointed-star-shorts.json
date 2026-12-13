@@ -20976,7 +20976,78 @@
         ],
         "components": [
           {
-            "registryKey": "Night Sky"
+            "registryKey": "Night Sky",
+            "schedules": [
+              {
+                "description": "Top Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "black"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "description": "Bottom Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "hsl(240deg 64% 33%)"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "hsl(240deg 64% 13%)"
+                  }
+                ]
+              },
+              {
+                "description": "Number of Stars",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 100
+                  },
+                  {
+                    "time": 84000,
+                    "value": 200
+                  }
+                ]
+              },
+              {
+                "description": "Star Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 1
+                  },
+                  {
+                    "time": 84000,
+                    "value": 1.75
+                  }
+                ]
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "value": ":-)"
+              }
+            ]
           },
           {
             "registryKey": "Lazy Star Circuit",
@@ -21622,77 +21693,115 @@
             ]
           },
           {
-            "registryKey": "Multi Text",
+            "registryKey": "Slide",
             "schedules": [
               {
-                "description": "Position",
-                "type": "point",
-                "value": {
-                  "x": 2,
-                  "y": 6
-                }
-              },
-              {
-                "description": "Width",
+                "description": "𝓐",
                 "type": "number",
-                "value": 3
+                "keyframes": [
+                  {
+                    "time": 28000,
+                    "value": 0,
+                    "easeAfter": "easeOut"
+                  },
+                  {
+                    "time": 29866.666666666668,
+                    "value": 0.5
+                  },
+                  {
+                    "time": 33600,
+                    "value": 0.5,
+                    "easeAfter": "easeIn"
+                  },
+                  {
+                    "time": 35466.666666666664,
+                    "value": 0
+                  }
+                ]
               }
             ],
             "scalars": [
               {
-                "description": "Width Mode",
-                "type": "select",
-                "value": "wrap, then scale"
+                "description": "Transform Template",
+                "type": "string",
+                "value": "translate(0, 𝓐px)"
               }
             ],
             "components": [
               {
-                "registryKey": "Text Format",
+                "registryKey": "Multi Text",
                 "schedules": [
                   {
-                    "description": "Color",
-                    "type": "color",
-                    "value": "#0e0"
+                    "description": "Position",
+                    "type": "point",
+                    "value": {
+                      "x": 2,
+                      "y": 6
+                    }
+                  },
+                  {
+                    "description": "Width",
+                    "type": "number",
+                    "value": 3
                   }
                 ],
                 "scalars": [
                   {
-                    "description": "Name",
-                    "type": "string",
-                    "value": "default"
+                    "description": "Width Mode",
+                    "type": "select",
+                    "value": "wrap, then scale"
                   }
                 ],
-                "userEditableDescription": "default"
-              },
-              {
-                "registryKey": "Text Span",
-                "schedules": [
+                "components": [
                   {
-                    "description": "Content",
-                    "type": "string",
-                    "value": "Marimba"
+                    "registryKey": "Text Format",
+                    "schedules": [
+                      {
+                        "description": "Color",
+                        "type": "color",
+                        "value": "#0e0"
+                      }
+                    ],
+                    "scalars": [
+                      {
+                        "description": "Name",
+                        "type": "string",
+                        "value": "default"
+                      }
+                    ],
+                    "userEditableDescription": "default"
                   },
                   {
-                    "description": "Style",
-                    "type": "string",
-                    "value": "default"
-                  }
-                ]
-              },
-              {
-                "registryKey": "Handwriting Effect",
-                "schedules": [
-                  {
-                    "description": "Progress",
-                    "type": "number",
-                    "keyframes": [
+                    "registryKey": "Text Span",
+                    "schedules": [
                       {
-                        "time": 1866.7000000001863,
-                        "value": 0
+                        "description": "Content",
+                        "type": "string",
+                        "value": "Marimba"
                       },
                       {
-                        "time": 3733.2999999998137,
-                        "value": 1
+                        "description": "Style",
+                        "type": "string",
+                        "value": "default"
+                      }
+                    ]
+                  },
+                  {
+                    "registryKey": "Handwriting Effect",
+                    "schedules": [
+                      {
+                        "description": "Progress",
+                        "type": "number",
+                        "keyframes": [
+                          {
+                            "time": 1866.7000000001863,
+                            "value": 0
+                          },
+                          {
+                            "time": 3733.2999999998137,
+                            "value": 1
+                          }
+                        ]
                       }
                     ]
                   }
@@ -21731,7 +21840,24 @@
                   {
                     "description": "Color",
                     "type": "color",
-                    "value": "rgb(32, 64, 255)"
+                    "keyframes": [
+                      {
+                        "time": 24266.700000000186,
+                        "value": "rgb(32, 64, 255)"
+                      },
+                      {
+                        "time": 24266.700000000186,
+                        "value": "rgb(12.55% 25.1% 100% / 0%)"
+                      },
+                      {
+                        "time": 35791.700000000186,
+                        "value": "transparent"
+                      },
+                      {
+                        "time": 35791.700000000186,
+                        "value": "rgb(32, 64, 255)"
+                      }
+                    ]
                   }
                 ],
                 "scalars": [
@@ -21778,6 +21904,94 @@
                 ]
               }
             ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 8.116907176,
+                  "y": 11.358716848
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3.8018720748829935
+              },
+              {
+                "description": "Height",
+                "type": "number",
+                "value": 0.9796216848673938
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Rotation",
+                "type": "select",
+                "value": "90° counterclockwise"
+              },
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "scale"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "keyframes": [
+                      {
+                        "time": 24266.700000000186,
+                        "value": "transparent"
+                      },
+                      {
+                        "time": 24266.700000000186,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 40.98272995396352%, rgb(32, 64, 255))"
+                      },
+                      {
+                        "time": 35791.700000000186,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 11.72732641388782%, color-mix(in srgb, rgb(32, 64, 255) 40.98272995396352%, rgb(32, 64, 255)))"
+                      },
+                      {
+                        "time": 35791.700000000186,
+                        "value": "transparent"
+                      }
+                    ]
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Tubular Bell"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              }
+            ],
+            "userEditableDescription": "Vertical Tubular Bell"
           }
         ]
       }

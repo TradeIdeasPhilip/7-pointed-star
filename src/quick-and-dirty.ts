@@ -309,32 +309,31 @@ soundButtons({ video: "shorts", chapter: "Scratch 37" }, scratch37Sounds);
 // New scripts go here.
 
 /**
- * Three LazyStarCircuit components.
- * Each has the same number of steps.
- * Interleave the steps.
+ * Two or more LazyStarCircuit components, taking turns.
  * First the top circuit makes its first step.
- * As soon as it stops, the second one makes its first step.
- * As soon as that stops, the third one makes its first step.
- * Then start doing the second step and continue until done.
+ * As soon as it stops, the second one makes its first step, and so on down the list.
+ * Then the top one makes its second step, and so on until every circuit is done.
+ * A circuit with fewer term groups drops out when it runs out, and the others close the gap.
  *
- * This function changes the following schedules of each LazyStarCircuit component
- * * stepSchedule
+ * This function rebuilds the following schedules of each LazyStarCircuit component, from nothing:
+ * * stepSchedule, from the number of groups in Term Groups (its last keyframe)
  * * thinStarColorSchedule
  * * fatStarColorSchedule
  * * circleColorSchedule
  *
  * And the root element's duration is also set by this function.
- * 
+ * Every schedule goes through `commit()`, so a problem changes nothing.
+ *
  * This was also used to build scratch 37.
- * I found some odd preconditions.
- * I had to set the circuits by hand.
- * Then I had to create a list of steps and manually make sure that each list had the same number of steps.
- * Then I had to `new philDebug.Rescheduler().reschedule()` on each star circuit component.
+ * Preconditions, still:
+ * * Set each circuit by hand, and its Term Groups.
+ * * The order is the order `dump()` finds them in, the Edit list's order.
+ * Fill Color is still by hand:  I set it to red, green and blue, then the alpha of each to 33 in the Visual Editor.
  */
 function scratch33() {
   /**
    * The Visual Editor's root component.
-   * 
+   *
    * I'm not calling root() because that does not know the type.
    */
   const root = dump({
@@ -343,53 +342,55 @@ function scratch33() {
     assertMin: 1,
     assertMax: 1,
   })[0];
-  // TODO Why is this fixed at three?
-  // It should be min=2, max=unlimited
-  const lazyStars = dump({ className: LazyStarCircuit, assertMin: 3, assertMax: 3 });
+  const lazyStars = dump({ className: LazyStarCircuit, assertMin: 2 });
+  /**
+   * How many steps this circuit takes:  the number of groups in its Term Groups.
+   * Its last keyframe, as the step panel's Make Step end button reads it.
+   */
   function getStepCount(star: LazyStarCircuit) {
-    // TODO this is very wrong.
-    // It should ask the number of term groups.
-    return Math.max(...star.stepSchedule.schedule.map(({ value }) => value));
+    const termGroups = star.termGroupsSchedule.schedule.at(-1)?.value ?? "";
+    return parseTermGroups(termGroups).groups.length;
   }
-  const stepCount = getStepCount(lazyStars[0]);
-  lazyStars.forEach((star) => {
-    // TODO this should rebuild the schedules instead of trying to modify them.
-    // This is an odd precondition.
-    star.thinStarColorSchedule.set(myRainbow.red);
-    star.fatStarColorSchedule.set(myRainbow.green);
-    star.circleColorSchedule.set(myRainbow.cssBlue);
-    if (getStepCount(star) != stepCount) {
-      throw new Error("wtf");
-    }
-  });
-  // I used this to start the process then I manually set the alpha for
-  // each channel to 33 in the Visual Editor.
-  //d[0].fillColorSchedule.set(myRainbow.red);
-  //d[1].fillColorSchedule.set(myRainbow.green);
-  //d[2].fillColorSchedule.set(myRainbow.cssBlue);
+  const stepCounts = lazyStars.map(getStepCount);
+  const empty = stepCounts.flatMap((count, index) =>
+    count == 0 ? [displayName(lazyStars[index])] : [],
+  );
+  if (empty.length > 0) {
+    throw new Error(`No term groups:  ${empty.join(", ")}`);
+  }
   /**
    * I chose this exact number because I originally was making the entire
    * schedule by hand and this worked well with all round numbers.
    */
   const duration = 84_000;
-  root.minDurationScalar.value = duration;
-  const allChanges = lazyStars.map((star) => {
-    return {
-      keyframes: new Array<TimedKeyframe<number>>(),
-      schedule: star.stepSchedule,
-    };
-  });
-  const totalStepCount = stepCount * lazyStars.length;
+  const steps = lazyStars.map((star) => ({
+    keyframes: new Array<TimedKeyframe<number>>(),
+    schedule: star.stepSchedule,
+  }));
+  const totalStepCount = sum(stepCounts);
   let totalStepsTaken = 0;
-  for (let i = 0; i < stepCount; i++) {
-    allChanges.forEach((change) => {
+  for (let i = 0; i < Math.max(...stepCounts); i++) {
+    steps.forEach((step, index) => {
+      if (i >= stepCounts[index]) {
+        return;
+      }
       const startTime = duration * (totalStepsTaken / totalStepCount);
       totalStepsTaken++;
       const endTime = duration * (totalStepsTaken / totalStepCount);
-      change.keyframes.push({ time: startTime, value: i });
-      change.keyframes.push({ time: endTime, value: i + 1 });
+      const last = step.keyframes.at(-1);
+      if (!(last && last.time == startTime && last.value == i)) {
+        // Unless this circuit just finished the step before, with no one in between.
+        step.keyframes.push({ time: startTime, value: i });
+      }
+      step.keyframes.push({ time: endTime, value: i + 1 });
     });
   }
-  commit(...allChanges);
+  const colors = lazyStars.flatMap((star) => [
+    change(star.thinStarColorSchedule, myRainbow.red),
+    change(star.fatStarColorSchedule, myRainbow.green),
+    change(star.circleColorSchedule, myRainbow.cssBlue),
+  ]);
+  root.minDurationScalar.value = duration;
+  commit(...steps, ...colors);
 }
 philDebug.scratch33 = scratch33;

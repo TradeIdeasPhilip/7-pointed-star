@@ -2676,6 +2676,11 @@ Current:    84000
 → → Night Sky
   [added]
   const nightSky6 = new NightSky({ description: "Night Sky" });
+  nightSky6.topColorSchedule.set([{"time":0,"value":"midnightblue"},{"time":42000,"value":"black"},{"time":84000,"value":"black"}]);
+  nightSky6.bottomColorSchedule.set([{"time":0,"value":"hsl(240deg 64% 33%)"},{"time":42000,"value":"midnightblue"},{"time":84000,"value":"hsl(240deg 64% 13%)"}]);
+  nightSky6.starCountSchedule.set([{"time":0,"value":100},{"time":84000,"value":200}]);
+  nightSky6.starSizeSchedule.set([{"time":0,"value":1},{"time":84000,"value":1.75}]);
+  nightSky6.seedSchedule.set(":-)");
   scratch37.replaceableComponents!.push(nightSky6);
 → → Lazy Star Circuit #1
   [added]
@@ -2738,8 +2743,11 @@ Current:    84000
   handwritingEffect14.progressSchedule.set([{"time":0,"value":0},{"time":1866.7000000001863,"value":1}]);
   multiText10.replaceableComponents!.push(handwritingEffect14);
   scratch37.replaceableComponents!.push(multiText10);
-→ → Multi Text #2
+→ → Slide
   [added]
+  const slide6 = new SlideComponent({ description: "Slide" });
+  slide6.placeA.set([{"time":28000,"value":0,"easeAfter":"easeOut"},{"time":29866.666666666668,"value":0.5},{"time":33600,"value":0.5,"easeAfter":"easeIn"},{"time":35466.666666666664,"value":0}]);
+  slide6.transformTemplate.value = "translate(0, 𝓐px)";
   const multiText11 = new MultiTextComponent({ description: "Multi Text" });
   multiText11.positionSchedule.set({"x":2,"y":6});
   multiText11.widthSchedule.set(3);
@@ -2756,15 +2764,16 @@ Current:    84000
   const handwritingEffect15 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
   handwritingEffect15.progressSchedule.set([{"time":1866.7000000001863,"value":0},{"time":3733.2999999998137,"value":1}]);
   multiText11.replaceableComponents!.push(handwritingEffect15);
-  scratch37.replaceableComponents!.push(multiText11);
-→ → Multi Text #3
+  slide6.replaceableComponents!.push(multiText11);
+  scratch37.replaceableComponents!.push(slide6);
+→ → Multi Text #2
   [added]
   const multiText12 = new MultiTextComponent({ description: "Multi Text" });
   multiText12.positionSchedule.set({"x":7.25,"y":11});
   multiText12.widthSchedule.set(2.5);
   multiText12.widthModeScalar.value = "wrap, then scale";
   const default13 = new TextFormatComponent({ description: "default" });
-  default13.colorSchedule.set("rgb(32, 64, 255)");
+  default13.colorSchedule.set([{"time":24266.700000000186,"value":"rgb(32, 64, 255)"},{"time":24266.700000000186,"value":"rgb(12.55% 25.1% 100% / 0%)"},{"time":35791.700000000186,"value":"transparent"},{"time":35791.700000000186,"value":"rgb(32, 64, 255)"}]);
   default13.nameScalar.value = "default";
   default13.userEditableDescription = "default";
   multiText12.replaceableComponents!.push(default13);
@@ -2776,3 +2785,22 @@ Current:    84000
   handwritingEffect16.progressSchedule.set([{"time":3733.2999999998137,"value":0},{"time":5600,"value":1}]);
   multiText12.replaceableComponents!.push(handwritingEffect16);
   scratch37.replaceableComponents!.push(multiText12);
+→ → Vertical Tubular Bell
+  [added]
+  const verticalTubularBell = new MultiTextComponent({ description: "Vertical Tubular Bell" });
+  verticalTubularBell.positionSchedule.set({"x":8.116907176,"y":11.358716848});
+  verticalTubularBell.widthSchedule.set(3.8018720748829935);
+  verticalTubularBell.heightSchedule.set(0.9796216848673938);
+  verticalTubularBell.rotationScalar.value = "90° counterclockwise";
+  verticalTubularBell.widthModeScalar.value = "scale";
+  verticalTubularBell.userEditableDescription = "Vertical Tubular Bell";
+  const default14 = new TextFormatComponent({ description: "default" });
+  default14.colorSchedule.set([{"time":24266.700000000186,"value":"transparent"},{"time":24266.700000000186,"value":"color-mix(in srgb, rgb(32, 64, 255) 40.98272995396352%, rgb(32, 64, 255))"},{"time":35791.700000000186,"value":"color-mix(in srgb, rgb(32, 64, 255) 11.72732641388782%, color-mix(in srgb, rgb(32, 64, 255) 40.98272995396352%, rgb(32, 64, 255)))"},{"time":35791.700000000186,"value":"transparent"}]);
+  default14.nameScalar.value = "default";
+  default14.userEditableDescription = "default";
+  verticalTubularBell.replaceableComponents!.push(default14);
+  const textSpan35 = new TextSpanComponent({ description: "Text Span" });
+  textSpan35.contentSchedule.set("Tubular Bell");
+  textSpan35.styleSchedule.set("default");
+  verticalTubularBell.replaceableComponents!.push(textSpan35);
+  scratch37.replaceableComponents!.push(verticalTubularBell);
