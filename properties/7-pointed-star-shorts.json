@@ -22856,6 +22856,942 @@
             "lengthMs": 1012.080667
           }
         ]
+      },
+      {
+        "description": "Scratch 39",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 61000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Freaky Dots",
+            "schedules": [
+              {
+                "description": "Center",
+                "type": "point",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": {
+                      "x": 8.75,
+                      "y": 13.5
+                    }
+                  },
+                  {
+                    "time": 35000,
+                    "value": {
+                      "x": 0.25,
+                      "y": 8
+                    }
+                  },
+                  {
+                    "time": 70000,
+                    "value": {
+                      "x": 8.75,
+                      "y": 2.5
+                    }
+                  }
+                ]
+              },
+              {
+                "description": "Background Color",
+                "type": "color",
+                "value": "#CC5500"
+              },
+              {
+                "description": "Dim Dot Color",
+                "type": "color",
+                "value": "hwb(25deg 0% 23%)"
+              },
+              {
+                "description": "Bright Dot Color",
+                "type": "color",
+                "value": "hwb(25deg 0% 30%)"
+              },
+              {
+                "description": "Density",
+                "type": "number",
+                "value": 2
+              },
+              {
+                "description": "Dot Size",
+                "type": "number",
+                "value": 0.4
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "value": "Burnt Orange"
+              },
+              {
+                "description": "Sheet 2 Angle",
+                "type": "number",
+                "value": 2
+              },
+              {
+                "description": "Sheet 2 Wiggle",
+                "type": "number",
+                "value": -2.5
+              },
+              {
+                "description": "Sheet 3 Wiggle",
+                "type": "number",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,0,4,3,6,2,5,4,1,5,6,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 0.5,
+                  "width": 5,
+                  "height": 5
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 36.3,
+                  "y": 2.8,
+                  "width": 2,
+                  "height": 2
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12-14, 15-17, 18-21, 22-28, 29-42, 43-79, 80-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 1636.3636363636365,
+                    "value": 1
+                  },
+                  {
+                    "time": 1818.1818181818182,
+                    "value": 1
+                  },
+                  {
+                    "time": 3454.545454545455,
+                    "value": 2
+                  },
+                  {
+                    "time": 5454.545454545455,
+                    "value": 2
+                  },
+                  {
+                    "time": 7090.909090909092,
+                    "value": 3
+                  },
+                  {
+                    "time": 9090.909090909092,
+                    "value": 3
+                  },
+                  {
+                    "time": 10727.272727272728,
+                    "value": 4
+                  },
+                  {
+                    "time": 12727.272727272728,
+                    "value": 4
+                  },
+                  {
+                    "time": 14363.636363636364,
+                    "value": 5
+                  },
+                  {
+                    "time": 14545.454545454546,
+                    "value": 5
+                  },
+                  {
+                    "time": 16181.818181818182,
+                    "value": 6
+                  },
+                  {
+                    "time": 20000,
+                    "value": 6
+                  },
+                  {
+                    "time": 21636.363636363636,
+                    "value": 7
+                  },
+                  {
+                    "time": 21818.181818181816,
+                    "value": 7
+                  },
+                  {
+                    "time": 23454.545454545452,
+                    "value": 8
+                  },
+                  {
+                    "time": 25454.545454545452,
+                    "value": 8
+                  },
+                  {
+                    "time": 27090.90909090909,
+                    "value": 9
+                  },
+                  {
+                    "time": 29090.90909090909,
+                    "value": 9
+                  },
+                  {
+                    "time": 30727.272727272724,
+                    "value": 10
+                  },
+                  {
+                    "time": 32727.272727272724,
+                    "value": 10
+                  },
+                  {
+                    "time": 34363.63636363636,
+                    "value": 11
+                  },
+                  {
+                    "time": 34545.454545454544,
+                    "value": 11
+                  },
+                  {
+                    "time": 36181.818181818184,
+                    "value": 12
+                  },
+                  {
+                    "time": 40000,
+                    "value": 12
+                  },
+                  {
+                    "time": 41636.36363636364,
+                    "value": 13
+                  },
+                  {
+                    "time": 41818.18181818182,
+                    "value": 13
+                  },
+                  {
+                    "time": 43454.54545454546,
+                    "value": 14
+                  },
+                  {
+                    "time": 45454.54545454546,
+                    "value": 14
+                  },
+                  {
+                    "time": 47090.9090909091,
+                    "value": 15
+                  },
+                  {
+                    "time": 49090.9090909091,
+                    "value": 15
+                  },
+                  {
+                    "time": 50727.27272727274,
+                    "value": 16
+                  },
+                  {
+                    "time": 52727.27272727274,
+                    "value": 16
+                  },
+                  {
+                    "time": 54363.63636363638,
+                    "value": 17
+                  },
+                  {
+                    "time": 54545.454545454566,
+                    "value": 17
+                  },
+                  {
+                    "time": 56181.818181818206,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Corner Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 14000,
+                    "value": 0
+                  },
+                  {
+                    "time": 20000,
+                    "value": 0.4
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "white"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "transparent"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(100% 50.2% 0% / 25%)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.1
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Top Fourier",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 39 Top Fourier.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Top Fourier"
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,0,4,3,6,2,5,4,1,5,6,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 3.5,
+                  "y": 5.5,
+                  "width": 5,
+                  "height": 5
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 10.8,
+                  "y": 8.1,
+                  "width": 2,
+                  "height": 2
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0 1, \n2 3, \n4 5, \n6 7, \n8 9, \n10-14, \n15-21, \n22-42, \n43-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 3636.3636363636365,
+                    "value": 0
+                  },
+                  {
+                    "time": 5272.727272727273,
+                    "value": 1
+                  },
+                  {
+                    "time": 10909.09090909091,
+                    "value": 1
+                  },
+                  {
+                    "time": 12545.454545454546,
+                    "value": 2
+                  },
+                  {
+                    "time": 16363.636363636364,
+                    "value": 2
+                  },
+                  {
+                    "time": 18000,
+                    "value": 3
+                  },
+                  {
+                    "time": 23636.363636363636,
+                    "value": 3
+                  },
+                  {
+                    "time": 25272.727272727272,
+                    "value": 4
+                  },
+                  {
+                    "time": 30909.090909090908,
+                    "value": 4
+                  },
+                  {
+                    "time": 32545.454545454544,
+                    "value": 5
+                  },
+                  {
+                    "time": 36363.63636363636,
+                    "value": 5
+                  },
+                  {
+                    "time": 38000,
+                    "value": 6
+                  },
+                  {
+                    "time": 43636.36363636364,
+                    "value": 6
+                  },
+                  {
+                    "time": 45272.72727272728,
+                    "value": 7
+                  },
+                  {
+                    "time": 50909.09090909092,
+                    "value": 7
+                  },
+                  {
+                    "time": 52545.45454545456,
+                    "value": 8
+                  },
+                  {
+                    "time": 56363.636363636375,
+                    "value": 8
+                  },
+                  {
+                    "time": 58000.000000000015,
+                    "value": 9
+                  }
+                ]
+              },
+              {
+                "description": "Corner Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 14000,
+                    "value": 0
+                  },
+                  {
+                    "time": 20000,
+                    "value": 0.4
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "white"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 65000,
+                    "value": "rgb(0, 128, 255)"
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "transparent"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(0% 50.2% 100% / 25%)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.1
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Middle Fourier",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 39 Middle Fourier.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Middle Fourier",
+                "lengthMs": 60900
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,0,4,3,6,2,5,4,1,5,6,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 10.5,
+                  "width": 5,
+                  "height": 5
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 16.3,
+                  "y": 13.3,
+                  "width": 2,
+                  "height": 2
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0-2, \n3-5, \n6-8, \n9-14, \n15-28, \n29-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 7272.727272727273,
+                    "value": 0
+                  },
+                  {
+                    "time": 8909.09090909091,
+                    "value": 1
+                  },
+                  {
+                    "time": 18181.818181818184,
+                    "value": 1
+                  },
+                  {
+                    "time": 19818.18181818182,
+                    "value": 2
+                  },
+                  {
+                    "time": 27272.727272727272,
+                    "value": 2
+                  },
+                  {
+                    "time": 28909.090909090908,
+                    "value": 3
+                  },
+                  {
+                    "time": 38181.81818181818,
+                    "value": 3
+                  },
+                  {
+                    "time": 39818.181818181816,
+                    "value": 4
+                  },
+                  {
+                    "time": 47272.72727272727,
+                    "value": 4
+                  },
+                  {
+                    "time": 48909.09090909091,
+                    "value": 5
+                  },
+                  {
+                    "time": 58181.818181818184,
+                    "value": 5
+                  },
+                  {
+                    "time": 59818.18181818182,
+                    "value": 6
+                  }
+                ]
+              },
+              {
+                "description": "Corner Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 14000,
+                    "value": 0
+                  },
+                  {
+                    "time": 20000,
+                    "value": 0.4
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "white"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "#d8d800"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "transparent"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(84.71% 84.71% 0% / 25%)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.1
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Bottom Fourier",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 39 Bottom Fourier.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Bottom Fourier",
+                "lengthMs": 60900
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 7.25,
+                  "y": 0.25
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3
+              },
+              {
+                "description": "Height",
+                "type": "number",
+                "value": 1.875480487915456
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "scale"
+              },
+              {
+                "description": "May Grow",
+                "type": "select",
+                "value": "shrink only"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "description": "Font Size",
+                    "type": "number",
+                    "value": 0.65
+                  },
+                  {
+                    "description": "Boldness",
+                    "type": "number",
+                    "value": 1.25
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Whoosh\n×1"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 1636.3636363637634,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 1.75,
+                  "y": 6.77
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3
+              },
+              {
+                "description": "Height",
+                "type": "number",
+                "value": 1.875480487915456
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "scale"
+              },
+              {
+                "description": "May Grow",
+                "type": "select",
+                "value": "shrink only"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "description": "Font Size",
+                    "type": "number",
+                    "value": 0.65
+                  },
+                  {
+                    "description": "Boldness",
+                    "type": "number",
+                    "value": 1.25
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Glide\n×2"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 3636.3636363636365,
+                        "value": 0
+                      },
+                      {
+                        "time": 5272.727272727061,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "registryKey": "Multi Text",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 7.25,
+                  "y": 13.25
+                }
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3
+              },
+              {
+                "description": "Height",
+                "type": "number",
+                "value": 1.875480487915456
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Width Mode",
+                "type": "select",
+                "value": "scale"
+              },
+              {
+                "description": "May Grow",
+                "type": "select",
+                "value": "shrink only"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "#d8d800"
+                  },
+                  {
+                    "description": "Font Size",
+                    "type": "number",
+                    "value": 0.65
+                  },
+                  {
+                    "description": "Boldness",
+                    "type": "number",
+                    "value": 1.25
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "value": "Drums\n×3"
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "registryKey": "Handwriting Effect",
+                "schedules": [
+                  {
+                    "description": "Progress",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 7272.727272727273,
+                        "value": 0
+                      },
+                      {
+                        "time": 8909.090909090824,
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "soundClips": [
