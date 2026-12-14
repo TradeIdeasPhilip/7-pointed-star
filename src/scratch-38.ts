@@ -1,9 +1,6 @@
-import {
-  canvasRecorder,
-  DurationAgnosticComponent,
-  parseTermGroups,
-} from "canvas-recorder-lib";
+import { canvasRecorder, DurationAgnosticComponent } from "canvas-recorder-lib";
 import { LazyStarCircuit } from "./lazy-star-circuit";
+import { groupCount } from "./fourier-panel";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
@@ -49,14 +46,10 @@ function scratch38() {
   const slideEndTime = 7000;
   const fullDuration = 60_000;
   const delayBetweenAdjacentComponents = fullDuration / liveCount;
+  /** Found now, so a wrong chapter throws before anything changes. */
+  const chapter = assertClass(root(), DurationAgnosticComponent);
   const toCommit = new ToCommit();
-  function getStepCount(star: LazyStarCircuit) {
-    // TODO I've copied this function way too many times.
-    // It should be somewhere where is can be reused.
-    const termGroups = star.termGroupsSchedule.schedule.at(-1)?.value ?? "";
-    return parseTermGroups(termGroups).groups.length;
-  }
-  const stepCount = getStepCount(starCircuits[0]);
+  const stepCount = groupCount(starCircuits[0]);
   starCircuits.forEach((starCircuit, index) => {
     {
       const top = paddingEdge + index * verticalPeriod;
@@ -106,16 +99,20 @@ function scratch38() {
         starCircuits[0].termGroupsSchedule.schedule,
       );
     }
-    // Note that this does not immediately update the GUI.
-    // I suspect the problem is that commit() only notifies the GUI if it directly changed something.
+  });
+  // All or nothing.  commit() checks every schedule first, and throws before changing any of them.
+  // So the changes it can't check, the names and the duration, come after it:  if it throws, nothing has changed.
+  toCommit.commit();
+  // A plain field:  nobody hears about the change.
+  starCircuits.forEach((starCircuit, index) => {
     starCircuit.userEditableDescription = `Star #${index + 1}`;
   });
-  toCommit.commit();
-  // Note:  This does not immediately update the GUI.
-  // I thought that the `value` property was a setter method which calls the right notification functions.
-  assertClass(root(), DurationAgnosticComponent).minDurationScalar.value =
-    delayBetweenAdjacentComponents;
-  // Because of the cases I noted above.
+  // The setter tells the chapter, which updates its duration, the timeline and the next save.
+  // But not the Min Duration box in the properties panel.
+  chapter.minDurationScalar.value = delayBetweenAdjacentComponents;
+  // Saves the names, rebuilds the properties panel, and the Edit list shows the new names 300 ms later.
+  // The editor waits 5 s before it saves, so this and commit()'s own save are one undo step.
+  // If nothing changed at all, nothing is saved.
   saveOutsideChanges();
 }
 philDebug.scratch38 = scratch38;

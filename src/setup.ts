@@ -47,6 +47,7 @@ import "./four-plus-four.ts";
 import "./scratch-27.ts";
 import "./scratch-28.ts";
 import "./scratch-30.ts";
+import "./scratch-33.ts";
 import "./scratch-38.ts";
 import "./temp-console.ts";
 

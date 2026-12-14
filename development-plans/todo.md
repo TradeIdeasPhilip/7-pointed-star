@@ -9,6 +9,8 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 - The library at `^0.8.12`.  0.8.11 fixed library-issues items 46, 49 and 50:  easings a save can name, a new clip on the timeline at once, and a save that checks only its own sounds.
   `commit()` uses the library's `canSaveEasing()`, and `hold` comes from the library.
 - `ToCommit` and `fitSchedule()` moved from `scratch-38.ts` to `quick-and-dirty-support.ts`.  `Rescheduler` uses `fitSchedule()` for its arithmetic.
+- `groupCount()` in `fourier-panel.ts` replaces six copies of "how many term groups".  `scratch33()` and `scratch38()` change names and durations after `commit()`, so a throw changes nothing.
+- `scratch33()` moved to `scratch-33.ts`.  The `evenSteps()` example uses `fitSchedule()` and `groupCount()`.
 
 ## Done 2026-12-12
 
@@ -48,7 +50,7 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
    Prototype `philDebug.globalImport()`, and typed JSDoc for the `philDebug` commands used most, so code copies between a `.js` file and the console.
    Not a priority since 2026-12-08:  scripts live in `quick-and-dirty.ts` now.  Still of interest for pure console work.
 2. **Console names that last** ([console-momentum.md](console-momentum.md), "First steps").  Prototype `_`:  plain values and component addresses that survive a reload, and the selection history with it.
-   Its transactions, where each retry replaces the last, need named backups a script can make.  0.8.8 has them in the Load dialog only.
+   Its transactions, where each retry replaces the last, needed named backups a script can make.  That request is revoked (2026-12-13, library-issues item 52):  the author names an entry in the Load window when needed.
 3. **Frequencies in Term Groups,** like `f-6`, turned into ranks inside Star Circuit before the library's parser sees them ([term-ordering.md](term-ordering.md), "Later").
    Then one string means the same thing for every circuit, and keeps working when the circuit changes.
 4. **Merge the multi-color Fourier copies.**  `colored-fourier.ts` and `tunneled-fourier.ts` each have copies of the library's sampling and drawing.
@@ -64,7 +66,8 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 ## Waiting on the library
 
-- Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
+- `commit()` printing which Load window entry it made:  library-issues item 52, high priority.  (Naming an entry from a script is revoked, not wanted.)
+- Sound effects transcribed as speech:  library-issues item 53, high priority before the first video with both sound effects and a voiceover.
 - A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
 - library-issues items 8, 13, 20, 42 and 43.
 - Stereo, and a typed way for a script to provide or save a sound:  library-issues items 47, 48 and 51.

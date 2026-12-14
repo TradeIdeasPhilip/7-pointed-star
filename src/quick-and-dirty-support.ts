@@ -431,7 +431,8 @@ export function keyframesToCode(
  * A problem throws, after a table of every problem.  Nothing changes.
  *
  * A schedule whose keyframes are already the same isn't touched.  With nothing new, nothing is saved,
- * so a script on every reload doesn't fill the Load history.  A save is one undo step.
+ * so a script on every reload doesn't fill the Load history.  A save is one undo step:  one new entry in the Load window (Cmd+Z), made about 5 s after the last change.
+ * Which entry can't be printed yet:  library-issues item 52.
  *
  * It prints each changed schedule's old and new keyframes as code, so a paste can put them back.
  * @returns What to say, like "2 changed, 1 the same." for a button's result line.
@@ -509,7 +510,9 @@ export function commit(...changes: Change[]): string {
   if (!saveOutsideChanges()) {
     console.warn("commit():  not saved.  The Visual Editor isn't open.");
   }
-  console.log(`commit():  ${summary}  Saved:  one undo step.`);
+  console.log(
+    `commit():  ${summary}  Saving:  one new entry in the Load window (Cmd+Z), about 5 s after the last change.`,
+  );
   console.table(
     changed.map(({ where, before, after }) => ({
       where,

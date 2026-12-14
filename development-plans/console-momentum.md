@@ -68,6 +68,8 @@ Like SQL's `begin`, at the top of a snippet:  `begin("spread")`.
   Transactions need one, to save and name a snapshot, and to find it again by name.
   Named entries aren't trimmed by the newest-20 rule.  That plan already lists "a script run:  the script's description" as a label.  This would be its first user.
   The same file's "Your own names" is the author's earlier wish to rename versions and keep them.
+  **Revoked 2026-12-13, not wanted at any priority:**  an API for a script to make or name a Load history entry.  The author renames one in the Load window when needed.
+  Printing the entry's label on the console does the same job, and is wanted instead (library-issues item 52).
 - **The hazard:**  a restore rebuilds every replaceable child (library-issues item 42).  A reference held from before it points at an orphan, and writing to it does nothing, silently.
   So a snippet looks things up after `begin`, or holds addresses (`_`), never objects.
 

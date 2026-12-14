@@ -45,7 +45,7 @@ Also in 0.8.8, things this project asked for (the author will try them in the ne
   All six of our Step schedules set it now (Star Circuit, Circuit Grid, Puzzle Pieces, and the three Tunneled ones), as the library's Fourier does.
   For scripts:  `nextKeyframeTime()`, `nextWholeValueTime()` and `wholeValueTimes()`, from `canvas-recorder-lib/src/schedule-helper`.
 * Named backups in the Load dialog (🏷 Name…, or double-click).  A named one is never thrown away.
-  Console transactions still need a way for a script to make and find one:  `console-momentum.md`.
+  A way for a script to make or name one was wanted for console transactions.  **Revoked 2026-12-13, not wanted at any priority:**  see item 52.
 * Glitch-free paths:  one warning for the worst path so far, not a stream, from zooming in on a Fourier (Scratch 27).  `philDebug.glitchWarnings`:  "new high", "all" or "off".
 * A Path component, with many colors along the path (`strokeColors()`).  Not used here yet.
 Fixed in 0.8.9, and removed:  44, the timeline reading every audio sample on every frame, which made the top of the Shorts video crawl.
@@ -123,6 +123,13 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    Then, on that object, a way to show a place:  choose a chapter, select a component, scroll its properties to one schedule.  `findChapter()` already finds a chapter by its path.
    Then a script can open the editor where its results are, and the GUI needn't save that place itself.
    The stopgap here:  `editorReady()` in `src/quick-and-dirty-support.ts` waits for the "Loading…" sign (`#canvasLoading`) to be hidden, then 100 ms more.  Delete it when this exists.
+52. **A script can't say which Load history entry its change became.**  Wanted 2026-12-13, **high priority**, for `commit()` in `src/quick-and-dirty-support.ts`.
+   - `commit()` saves with `refreshGUI("properties")`, which only marks the video changed (`markDirty()`).  The editor saves 5 s after the last change, as one new entry in the Load window (Cmd+Z).
+     A later change within those 5 s restarts the timer and joins the same entry.  The entry is labeled by its timestamp, `toLocaleString()`.
+   - The author wants that label in the console, with the rest of `commit()`'s report, to look up in the Load window.  Nothing public says when the save happens or what it's called.
+   - Wanted:  a way to save now and learn the entry, like `await philDebug.VisualEditor.saveNow()` returning `{ timestamp, label }`, the label as the Load window shows it.
+     `undefined` when nothing changed, so nothing was saved.  Or a promise from `refreshGUI()` with the same.
+   - **Not wanted, at any priority (revoked 2026-12-13):**  a way for a script to name or rename a Load history entry.  The author renames one in the Load window when needed, and a label printed on the console does the same job.
 
 ## Sound
 
@@ -156,7 +163,15 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
 
 New in 0.8.4.  Notes from the first try, 2026-11-30:  the Puzzle Pieces voiceover, three recordings with cuts.
 YouTube and QuickTime ignore the subtitle track inside the MP4.  0.8.5 added the Save dialog's Save .vtt…, the same subtitles as a file of their own.
-39, 40 and 41 are fixed (above).  None open.
+39, 40 and 41 are fixed (above).
+
+53. **Sound effects are transcribed as speech.**  Recorded 2026-12-13, from the WAV files `fourierSounds()` writes.  **High priority before the first video that mixes sound effects and a voiceover.**
+   - Every clip's file goes through Whisper (`dev/transcripts.ts`).  Its "words" go into the transcript view, `properties/…-transcripts.json` and the subtitles (`subtitleWords()`), in among the voiceover's.
+     Mildly funny now.  Garbage in the real subtitles later.  Not seen with a voiceover yet:  no video has had both.
+   - The only fix is `editTranscript()`, after Whisper has run, and a remade file (a new fingerprint) starts over.  Internal, so not used here.
+   - The author's idea, kept simple:  a fixed caption in place of a transcript, "[sound effects]" by default for a script's sound, with a simple override from code.  "" for no caption.  No Whisper for that file.
+   - Maybe a field on `SoundClip`, like `caption?: string`, saved with the clip, so it survives a reload, a copy and a remake.  `placeSound()` would set it.  Or per file, since transcripts are per file.
+   - Not wanted yet:  captions with their own times inside a sound.  Wait for a use case.
 ## Build
 
 11. **A warning in every production build:**  `"use restrict"` in `node_modules/bit-twiddle`, a MODULE_LEVEL_DIRECTIVE warning.

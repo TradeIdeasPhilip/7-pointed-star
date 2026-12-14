@@ -99,6 +99,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/quick-and-dirty.ts`:  the author's scratch file for quick and dirty scripts (2026-12-08).  The file is the master:  edit, ⌘S, and the page reloads and runs them again.  No GUI for scripts:  VS Code is the editor.
   `setup.ts` imports it last, in both videos.  It starts with the imports, short checklists, and examples kept as `onReload.skip(…)`, so VS Code still type-checks them.
   Three ways to run a script:  on every reload (`onReload()`), from the console (`philDebug.qd_name`), or from a button (`addButtons()`).  Clean it up after the muse is done:  a script that earns a place gets its own file.
+  Two jobs (the author, 2026-12-13):  a temporary home for code that has no place yet (which video, or whether it becomes shared), and a store of samples and checklists, like "Pieces to reuse".
+  When a slide's code is split between this file and another, like Scratch 36's sounds here and `scratch36()` in `scratch-28.ts`, each half points to the other.
 - `src/quick-and-dirty-support.ts`:  the tools for that file.  Small on purpose; grow them after real use.
   `onReload({ video, chapter?, label? }, script)`:  after every reload, once the Visual Editor is ready.  `video` is required, "main", "shorts" or "any":  both videos have "Scratch 1" to "Scratch 13", and a script for one must never change the other.
   A save waits for every `onReload` script (up to 30 s):  it wraps `philDebug.soundtrack.ready()`, since `getFramePromises()` comes after the sound is mixed (library-issues item 48).  Made for sounds kept in memory, which are files now.
@@ -245,6 +247,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `fourierMessages()`:  the library's `checkTermGroups()` and `checkStepRange()`, for `editorMessages()`.
   `{ sourceErrors: false }` when the component already says why there are no terms, as Star Circuit's Circuit line does.
   `analyzeStep()`, `describeStep()`, `formatTerms()`, `stepFix()` and `termsTable()` are pure.
+  `groupCount(component, timeInMs?)`:  how many steps, the number of groups in Term Groups, by default at its last keyframe.  Scripts use it; don't copy it again (2026-12-13).
 - `src/circuit-grid.ts`:  a Lattice of circles:  Fourier, reference, Fourier, reference, in reading order.  Registered as "Circuit Grid".
   A quick tool for trying layouts.  New work goes into Star Circuit instead.
 - `src/star-circuit.ts`:  one circuit, as a Fourier animation and a reference image, each in its own rectangle, in one set of colors.  Registered as "Star Circuit".
@@ -293,6 +296,9 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   In a step where each adds one term, turning the same way, the one farther from 0 takes the whole step, and the other runs faster, starting later and ending sooner, in phase.
   A step turns its term `|f| + 0.4` times (the sweep's margins), so 2 against 3 runs 2.4 / 3.4 of the step, not 2/3.  Within 1° in the real animation.
   The same frequency works as in Scratch 28.  Any other step starts and ends together.  One `console.table()`, a row for each step where both add one term.  Skip is blank, or why that step keeps the normal timing:  "😀" (step 0, only a circle, where it was a bit distracting), "0" (a frequency or amplitude of 0) or "+/-" (opposite directions).
+- `src/scratch-33.ts`:  `philDebug.scratch33()`, for Scratch 33 and its copy, Scratch 37, in the Shorts:  two or more Lazy Star Circuits that take turns, one step each, down the list and around again.
+  It rebuilds Step and the three part colors from nothing, and sets the chapter's Min Duration (84 s).  Circuits, Term Groups and Fill Color are by hand.  Scratch 37's sounds are `scratch37Sounds()` in `quick-and-dirty.ts`.
+  It was in `quick-and-dirty.ts` until 2026-12-13.
 - `src/delayed-start-each.ts`:  console commands for any chapter, no panel yet.  `dump()` was here until 2026-12-10.
   `staggeredWithin(numberOfSteps, staggerInSteps = 0.1)` (`philDebug.staggeredWithin`) rewrites every Star Circuit's Step.
   Each of the first `numberOfSteps` steps is staggered:  the circuits start it one after another, and all finish it, plus one more delay, before any starts the next.
@@ -300,6 +306,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `philDebug.Rescheduler`:  a class for the console, which refits the selected Star Circuit's Step to the chapter.  The arithmetic is `fitSchedule()`; override a getter to change one input.
 - `src/scratch-38.ts`:  `philDebug.scratch38()`, for Scratch 38 in the Shorts:  an assembly line.  Lazy Star Circuits on a diagonal, all the same circuit, each a fixed time ahead of the next.
   A slide moves each one up a place while the last pauses, so it loops.  The first circuit is the master for Circuit and Term Groups.  It uses `ToCommit` and `fitSchedule()`.
+  The model for changes `commit()` can't check (Names, Min Duration):  after `commit()`, so a throw changes nothing, then `saveOutsideChanges()`, with comments on what each one notifies.
 - `src/console-support.ts`:  for console commands.  `root()`, what's chosen in the Edit list, and `saveOutsideChanges()`, which saves what a command changed.
   It saves with the library's `philDebug.VisualEditor.refreshGUI("properties")` (0.8.4), which keeps the selection, in any chapter.  `philDebug.ve_saveOutsideChanges` is the same, for old snippets.
   Before 0.8.4 the console had no way to save, so `addScene()` gave each scene an invisible root panel to borrow one.  Buttons don't need this:  they save through their own panel.

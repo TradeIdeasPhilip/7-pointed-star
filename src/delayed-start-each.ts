@@ -9,11 +9,11 @@ import {
   easeIn,
   TimedKeyframe,
   NumberScheduleInfo,
-  parseTermGroups,
   Showable,
 } from "canvas-recorder-lib";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
+import { groupCount } from "./fourier-panel";
 import {
   dump,
   fitSchedule,
@@ -58,10 +58,7 @@ function staggeredWithin(numberOfSteps: number, staggerInSteps = 0.1) {
   const { duration } = root();
   const elements = dump({ className: StarCircuit, assertMin: 1 });
   /** Each one's number of term groups, at the end, as `setSteps()` in `eight-pack.ts` counts them. */
-  const groupCounts = elements.map(
-    (element) =>
-      parseTermGroups(element.termGroupsSchedule.at(duration)).groups.length,
-  );
+  const groupCounts = elements.map((element) => groupCount(element, duration));
   const steps = groupCounts[0];
   if (groupCounts.some((count) => count != steps)) {
     throw new Error(
@@ -355,7 +352,7 @@ class Rescheduler {
    */
   stepCount() {
     const component = assertClass(this.whichComponent(), StarCircuit);
-    return parseTermGroups(component.termGroupsSchedule.at(0)).groups.length;
+    return groupCount(component);
   }
   /** The new Step keyframes, from `fitSchedule()`, with every step's lengths from the getters above, so an override counts. */
   computeSchedule(): TimedKeyframe<number>[] {

@@ -28,6 +28,7 @@ import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support.ts";
 import { parseCircuit7 } from "./euler-circuits.ts";
+import { groupCount } from "./fourier-panel.ts";
 import { NightSky } from "./night-sky.ts";
 import { named } from "./scenes.ts";
 import { addScriptPanel } from "./script-panel.ts";
@@ -144,8 +145,7 @@ function applyTermGroups(items: readonly EightPackItem[]) {
 /** Every Step goes from 0, at time 0, to that circuit's number of groups, at `duration`. */
 function applySteps(items: readonly EightPackItem[], duration: number) {
   for (const { component } of items) {
-    const groups = parseTermGroups(component.termGroupsSchedule.at(duration))
-      .groups.length;
+    const groups = groupCount(component, duration);
     component.stepSchedule.set([
       { time: 0, value: 0 },
       { time: duration, value: groups },

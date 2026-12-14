@@ -43,6 +43,24 @@ export type SteppedFourier = {
   fourierTermsAt(timeInMs: number): readonly FourierTerm[] | string;
 };
 
+/**
+ * How many steps a Fourier takes:  the number of groups in its Term Groups.  Step goes from 0 to this.
+ * One function for what scripts kept copying.
+ * @param timeInMs Read Term Groups here.  By default, its last keyframe:  where Step ends.
+ * Scripts that fit Step to a chapter often pass the chapter's duration.
+ * @returns 0 for no groups, as for an empty Term Groups.
+ */
+export function groupCount(
+  component: { readonly termGroupsSchedule: StringScheduleInfo },
+  timeInMs?: number,
+): number {
+  const termGroups =
+    timeInMs === undefined
+      ? (component.termGroupsSchedule.schedule.at(-1)?.value ?? "")
+      : component.termGroupsSchedule.at(timeInMs);
+  return parseTermGroups(termGroups).groups.length;
+}
+
 // MARK: What Step means
 
 /**
@@ -268,12 +286,11 @@ export function stepFix(
   if (!last || keyframes.length < 2 || !(last.value >= 0)) {
     return undefined;
   }
-  const groupCount = parseTermGroups(component.termGroupsSchedule.at(last.time))
-    .groups.length;
-  if (groupCount == 0 || last.value == groupCount) {
+  const count = groupCount(component, last.time);
+  if (count == 0 || last.value == count) {
     return undefined;
   }
-  return { keyframe: last, to: groupCount };
+  return { keyframe: last, to: count };
 }
 
 // MARK: The terms, for the console

@@ -251,6 +251,7 @@ philDebug.scratch28 = scratch28;
 
 /**
  * Scratch 36 in the Shorts:  the same as {@link scratch28}, with Group 3 of the same search.
+ * Its sounds are `scratch36Sounds()` in `quick-and-dirty.ts`, with the other sound examples.
  * @throws If the chosen chapter doesn't have exactly three Star Circuits.
  */
 function scratch36() {
