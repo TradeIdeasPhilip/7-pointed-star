@@ -1,6 +1,6 @@
 # canvas-recorder-lib issues
 
-Things this project ran into with canvas-recorder-lib.  It's on 0.8.10 now (installed 2026-12-12).
+Things this project ran into with canvas-recorder-lib.  It's on 0.8.12 now (installed 2026-12-13).
 None of the open ones block this project.
 
 Fixed in 0.6.0, and removed from this list:  1, 2, 4, 5, 6, 9, 12, 14, 16, 17, 18 and 19.
@@ -53,6 +53,12 @@ Waveforms read a min / max summary now, so the cost follows the pixels (library 
 0.8.10 (2026-12-12):  GUI nits the author ran into here, none on this list.  Insert puts a new Multi Text at the top middle, on screen at 9 × 16 too.
   Insert's search prefers a name match, so "multi text" picks Multi Text, not Text.  The timeline's blank strip at the bottom is taller, and a click there seeks even under a sound clip.
   The split dialog's Keep marks (✔ and ✖) look the same in every font.
+Fixed in 0.8.11, and removed (library commits 688ef6c, b2da5d4, 62e70f0):
+* 46, a save turned an easing it didn't know into "hold" without a word.  Now `NAMED_EASINGS` (with `easeAndBack` and `hold`), `canSaveEasing()`, and a console warning.
+  `commit()` uses `canSaveEasing()` now, and `hold` comes from the library, not `quick-and-dirty-support.ts`.
+* 49, a clip a script added didn't show on the timeline.  `refreshGUI("sound")` and `("structure")` redraw it.
+* 50, one unreadable sound stopped every save.  Now only a sound that plays in the part being saved does.
+0.8.12:  the ← → jump buttons land on a fractional keyframe and move on from it.  Changing an easing refreshes the whole-value times.
 
 What's next for our panels:  the top of `editor-panels.md`.
 The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the same thing.
@@ -117,10 +123,6 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    Then, on that object, a way to show a place:  choose a chapter, select a component, scroll its properties to one schedule.  `findChapter()` already finds a chapter by its path.
    Then a script can open the editor where its results are, and the GUI needn't save that place itself.
    The stopgap here:  `editorReady()` in `src/quick-and-dirty-support.ts` waits for the "Loading…" sign (`#canvasLoading`) to be hidden, then 100 ms more.  Delete it when this exists.
-46. **A save turns any easing it doesn't know into "hold", without a word.**  `easeName()` in `src/snapshot.ts` names `ease`, `easeIn` and `easeOut`, and calls every other function "hold".
-   So a keyframe given `easeAndBack`, which the library exports, or a script's own function, animates until the next reload, then holds.
-   Found reading the code on 2026-12-08, while writing `commit()`.  Not seen in the browser.  `commit()` refuses such an easing, and says why.
-   Related:  item 43, and the library's `easing-functions.md`.  Easings with parameters will need a save format anyway.
 
 ## Sound
 
@@ -145,17 +147,6 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - Why not blob URLs:  a new one on every reload would save a new state each time, filling the Load history and `properties/`.
    - **Console noise:**  every reload logs Chrome's "Fetch API cannot load generated:…  URL scheme "generated" is not supported." once per clip, before the script provides it.
      Harmless, and the same fix ends it:  the soundtrack wouldn't fetch a URL a script will provide.
-49. **A clip a script adds doesn't show on the timeline until you change chapters.**  Recorded 2026-12-12, from `fourierSounds()` in Scratch 35.  No workaround here:  nothing public rebuilds the timeline.
-   - `refreshGUI("sound")` only calls `soundtrack.request()`, and `"properties"` only `markDirty()` and `updateScheduleEditor()` (`visualEditorAPI` in `dev/canvas-recorder.ts`).
-     Neither calls `refreshTimeline()`, so the timeline keeps its old blocks.  Choosing another chapter and coming back calls `_updateTimeline()`, and the clip appears.
-   - The library's own Sound Clips section does it right:  its `afterStructureChange()` calls `refreshTimeline()` after `soundtrack.request()`.
-   - **The fix:**  `refreshGUI("sound")` calls `refreshTimeline()` too.  `"structure"` probably should as well.  Its doc says `"sound"` "rebuilds the sound from its clips", and the timeline is part of that.
-   - A clip already on the timeline is fine:  `provide()` calls `onDecoded`, which redraws, and the block reads its length live.  So after a reload, the ⚠ turns into a waveform as soon as the script finishes.
-50. **One unreadable sound stops every save, even of a chapter that doesn't use it.**  Recorded 2026-12-12:  Scratch 35's sound script was skipped, so its three clips stayed ⚠, and Scratch 36 couldn't be saved.
-   - "Recording failed: Error: 3 sound files couldn't be read.  The first:  Can't play "generated:Top Fourier, scratch 35?202447c8":  Failed to fetch."
-   - `assertSoundFilesLoaded()` uses `soundtrack.failures()`, which covers every clip in the whole video (`root: () => toShow`).  The save only mixes `saveStartMs` to `saveEndMs`.
-   - **The fix:**  only check the clips that overlap the part being saved, as `mix()` uses.  Save just the sound has the same check.
-   - Since 2026-12-12 the sounds are files, so this is the same as for the voiceovers:  until 🔓, nothing in the video can be saved.
 51. **A script that writes sound files reaches into the library's internals.**  Recorded 2026-12-12, for `soundFile()` in `src/fourier-sounds.ts`.
    - The folder:  `rememberedFolder()` and `canWrite()` from `dev/voice/folder.ts`, by path.  Read each time, so a folder changed in the voice panel is used at once.
    - The file:  a copy of `wavHeader()` from `dev/voice/voice-recorder.ts`, which isn't exported.

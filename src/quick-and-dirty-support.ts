@@ -4,6 +4,8 @@
  * * {@link onReload}:  run a script after every reload, once the Visual Editor is ready, in one video, maybe on one chapter.
  * * {@link chapter}:  a chapter by the name the Edit list shows, anywhere in this video.
  * * {@link change} and {@link commit}:  check every new schedule, then change them all, save once, and print before and after.
+ * * {@link ToCommit}:  collects changes in a loop, then commits them all.
+ * * {@link fitSchedule}:  Step keyframes from 0 to a count, fit between two times, with pauses.  Pure.
  * * {@link addButtons}:  buttons, each with an optional text box, with one chapter's properties.
  * * {@link dump}:  search a chapter by level, Name and class.  `philDebug.ve_dump()` on the console.
  * * {@link withSchedule} and {@link dumpSchedules}:  the components {@link dump} finds that have a schedule, by its name and type.
@@ -13,14 +15,16 @@
  */
 
 import {
+  canSaveEasing,
   canvasRecorder,
   displayName,
+  easeName,
+  NAMED_EASINGS,
   type ScheduleInfo,
   type Showable,
   type TimedKeyframe,
 } from "canvas-recorder-lib";
 import type { Soundtrack } from "canvas-recorder-lib/dev/soundtrack";
-import { easeName } from "canvas-recorder-lib/src/snapshot";
 import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
 import { scriptPanel, type ScriptPanelOptions } from "./script-panel";
@@ -296,11 +300,6 @@ export function change<T>(
   };
 }
 
-/** The "hold" easing:  the value stays put, then jumps at the next keyframe.  What the copy button writes as `(t) => (t < 1 ? 0 : 1)`. */
-export function hold(t: number): number {
-  return t < 1 ? 0 : 1;
-}
-
 /** Each schedule in the tree, and where it is, like "Scratch 28 › Star Circuit › Step". */
 function scheduleOwners(): Map<Schedule<unknown>, string> {
   const result = new Map<Schedule<unknown>, string>();
@@ -378,7 +377,8 @@ function valueProblem(schedule: Schedule<unknown>, value: unknown) {
 
 /**
  * What's wrong with this easing, or undefined.
- * A save keeps an easing by name (`easeName()` in the library's `snapshot.ts`), and saves any function it doesn't know as "hold".
+ * A save keeps an easing by name (the library's `NAMED_EASINGS`, 0.8.11), and saves any other function as "hold".
+ * The library warns too, but only on the console, after the change is made.
  */
 function easingProblem(easeAfter: unknown) {
   if (easeAfter === undefined) {
@@ -387,13 +387,9 @@ function easingProblem(easeAfter: unknown) {
   if (typeof easeAfter != "function") {
     return "easeAfter isn't a function";
   }
-  const fn = easeAfter as (t: number) => number;
-  if (easeName(fn) != "hold") {
-    return undefined;
-  }
-  return fn(0) === 0 && fn(0.5) === 0 && fn(0.999) === 0 && fn(1) === 1
+  return canSaveEasing(easeAfter as (t: number) => number)
     ? undefined
-    : "a save keeps only ease, easeIn, easeOut and hold, and saves any other easing as hold";
+    : `a save keeps only ${[...NAMED_EASINGS.keys()].join(", ")}, and saves any other easing as hold`;
 }
 
 function sameKeyframes(
@@ -414,7 +410,7 @@ function sameKeyframes(
 /**
  * Keyframes as code, like the schedule copy button (🖥️ → 📋) writes them.
  * Paste after `const steps = `, or into `change(schedule, …)` to put them back.
- * The easings are names:  import `ease`, `easeIn` and `easeOut` from the library, and {@link hold} from here.
+ * The easings are names:  import `ease`, `hold` and the rest from the library.
  */
 export function keyframesToCode(
   keyframes: readonly TimedKeyframe<unknown>[],
@@ -528,6 +524,147 @@ export function commit(...changes: Change[]): string {
     console.groupEnd();
   }
   return summary;
+}
+
+// MARK: ToCommit
+
+/**
+ * Collects changes for {@link commit}, for a script that builds them in a loop.
+ * `add()` takes what {@link change} takes, so a value's type is checked against its schedule's, and the editor can suggest fields.
+ *
+ * ```ts
+ * const toCommit = new ToCommit();
+ * stars.forEach((star) => toCommit.add(star.stepSchedule, fitSchedule({ … })));
+ * return toCommit.commit();
+ * ```
+ */
+export class ToCommit {
+  readonly #changes: Change[] = [];
+  /** @param keyframes The whole new schedule, or one value for all time, as in {@link change}. */
+  add<T>(schedule: Schedule<T>, keyframes: T | readonly TimedKeyframe<T>[]) {
+    this.#changes.push(change(schedule, keyframes));
+    return this;
+  }
+  /**
+   * {@link commit} everything added:  all or nothing.
+   * @returns What {@link commit} returns, like "2 changed, 1 the same.", for a button's result line.
+   */
+  commit(): string {
+    return commit(...this.#changes);
+  }
+}
+
+// MARK: fitSchedule()
+
+/**
+ * A length of time for {@link fitSchedule}.
+ * A plain number is a share of the time left over, after the fixed times.  `{ type: "ms", value }` is a fixed time.
+ */
+export type SimpleRequest =
+  number | { readonly type: "ms" | "remainder"; readonly value: number };
+
+export type FitScheduleInputs = {
+  /** Where the first pause starts.  Defaults to 0. */
+  readonly startTime?: number;
+  /** Where the pause after the last step ends.  An object with a `duration`, like a chapter, means its duration. */
+  readonly endTime: number | { readonly duration: number };
+  /** Step counts from 0 to this:  `maxStep` transitions.  For a Star Circuit, the number of term groups. */
+  readonly maxStep: number;
+  /**
+   * The pause before each step, by step.
+   * Defaults to `[0]`:  no pause before the first step, and {@link defaultPauseBefore} before each of the others.
+   */
+  readonly pauseBefore?: readonly (SimpleRequest | undefined)[];
+  /** For each step that {@link pauseBefore} leaves out or leaves `undefined`.  Defaults to 0.1. */
+  readonly defaultPauseBefore?: SimpleRequest;
+  /** The pause after the last step.  Defaults to 0. */
+  readonly pauseAfterLast?: SimpleRequest;
+  /** How long each step moves, by step.  Defaults to `[]`, all {@link defaultShowTime}. */
+  readonly showTime?: readonly (SimpleRequest | undefined)[];
+  /** For each step that {@link showTime} leaves out or leaves `undefined`.  Defaults to 0.9. */
+  readonly defaultShowTime?: SimpleRequest;
+};
+
+/**
+ * Keyframes for a Step schedule that counts from 0 to `maxStep`, fit between `startTime` and `endTime`.
+ * Each step is a pause, then the move:  two keyframes, `step` where it starts moving and `step + 1` where it stops.
+ *
+ * Every length is a {@link SimpleRequest}.  The fixed times are taken first, and the shares split what's left.
+ * With the defaults, every step gets the same time, 90% moving and 10% paused before it, and the first step starts at once.
+ * Give a step a bigger share to slow it down, or a fixed time to keep it the same whatever the length of the chapter.
+ *
+ * Pure:  it reads nothing and changes nothing.  Give the result to {@link ToCommit} or {@link commit}.
+ * With no easing:  each step moves at a steady speed.
+ * `philDebug.Rescheduler`, in `delayed-start-each.ts`, is a console front end for it:  it reads the selected Star Circuit and the chapter, and writes the result.
+ * @throws If a length is negative or not finite, or the fixed times don't fit.
+ */
+export function fitSchedule(
+  inputs: FitScheduleInputs,
+): TimedKeyframe<number>[] {
+  const stepCount = inputs.maxStep;
+  const startTime = inputs.startTime ?? 0;
+  const endTime =
+    typeof inputs.endTime == "number"
+      ? inputs.endTime
+      : inputs.endTime.duration;
+  const pauseBefore = inputs.pauseBefore ?? [0];
+  const defaultPauseBefore = inputs.defaultPauseBefore ?? 0.1;
+  const showTime = inputs.showTime ?? [];
+  const defaultShowTime = inputs.defaultShowTime ?? 0.9;
+  const pauseAfterLast = inputs.pauseAfterLast ?? 0;
+  const lengths: { pause: SimpleRequest; show: SimpleRequest }[] = [];
+  for (let step = 0; step < stepCount; step++) {
+    lengths.push({
+      pause: pauseBefore[step] ?? defaultPauseBefore,
+      show: showTime[step] ?? defaultShowTime,
+    });
+  }
+  const all = [
+    ...lengths.flatMap(({ pause, show }) => [pause, show]),
+    pauseAfterLast,
+  ];
+  let msRequested = 0;
+  let sharesRequested = 0;
+  for (const request of all) {
+    const { type, value } =
+      typeof request == "number"
+        ? { type: "remainder", value: request }
+        : request;
+    if (!(isFinite(value) && value >= 0)) {
+      console.error(request, inputs);
+      throw new Error(
+        `fitSchedule():  ${JSON.stringify(request)} isn't a length.`,
+      );
+    }
+    if (type == "ms") {
+      msRequested += value;
+    } else {
+      sharesRequested += value;
+    }
+  }
+  const msLeft = endTime - startTime - msRequested;
+  if (msLeft < 0) {
+    throw new Error(
+      `fitSchedule():  the fixed times add up to ${msRequested} ms, but there are only ${endTime - startTime} ms.`,
+    );
+  }
+  /** With no shares, what's left over goes unused, after the last pause. */
+  const msPerShare = sharesRequested == 0 ? 0 : msLeft / sharesRequested;
+  const ms = (request: SimpleRequest) =>
+    typeof request == "number"
+      ? request * msPerShare
+      : request.type == "ms"
+        ? request.value
+        : request.value * msPerShare;
+  let time = startTime;
+  const result: TimedKeyframe<number>[] = [];
+  lengths.forEach(({ pause, show }, step) => {
+    time += ms(pause);
+    result.push({ time, value: step });
+    time += ms(show);
+    result.push({ time, value: step + 1 });
+  });
+  return result;
 }
 
 // MARK: dumpSchedules

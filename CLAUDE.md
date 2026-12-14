@@ -106,8 +106,11 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `editorReady()` is a stopgap until the library says when it's ready (library-issues item 45):  it waits for the "Loading…" sign to go, then 100 ms.
   `chapter(name)`, by the name in the Edit list, anywhere in the video.  `wholeVideo()`.  `addButtons({ video, chapter }, …)`, a script panel on a chapter, by name.
   `commit(change(schedule, keyframes), …)`:  checks everything, then changes everything, all or nothing.  A table of problems, then a throw.
-  The checks:  the schedule is in the video now (item 42), not twice, not empty, finite times in order, the right kind of value (no NaN), and an easing a save keeps (item 46).
-  Keyframes already the same aren't touched, and with nothing new nothing is saved, so a script on every reload doesn't fill the Load history.  It prints the old and new keyframes as code (`keyframesToCode()`), and exports `hold`, so a paste puts them back.
+  The checks:  the schedule is in the video now (item 42), not twice, not empty, finite times in order, the right kind of value (no NaN), and an easing a save keeps (the library's `canSaveEasing()`, 0.8.11).
+  Keyframes already the same aren't touched, and with nothing new nothing is saved, so a script on every reload doesn't fill the Load history.  It prints the old and new keyframes as code (`keyframesToCode()`), so a paste puts them back.  `hold` comes from the library since 0.8.11.
+  `ToCommit` collects changes in a loop:  `add()` takes what `change()` takes, and `commit()` returns `commit()`'s summary.  From `scratch-38.ts` (2026-12-13).
+  `fitSchedule({ startTime, endTime, maxStep, pauseBefore, showTime, … })`:  Step keyframes from 0 to `maxStep`, fit between two times, a pause before each step.  Pure.
+  Each length is a share of the time left over, or a fixed `{ type: "ms", value }`.  The defaults:  90% moving, 10% paused, no pause before the first step.  `Rescheduler` is its console front end.
   `dump()` (`philDebug.ve_dump`) searches the chosen chapter by level, Name and class.  With no arguments it prints ready-to-paste searches.  Moved here from `delayed-start-each.ts` (2026-12-10).
   `from` starts somewhere else, like the chapter a script was given.  An assertion's error has the counts.
   The author's pattern for scripts aimed at one layout:  search with `assertMin` and `assertMax`, so the wrong chapter fails loudly.
@@ -126,7 +129,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `placeSound()` places a clip once:  if the chapter has a clip of that file anywhere, it's left alone, to move, trim or copy like a voiceover.  It moved the old `generated:` clips to their files, keeping their timing.
   `fourierSounds(circuit, instrument, { chapter, name, force, offsetMs })` is the two together, rendered offline (`OfflineAudioContext`).  Two circuits with the same name in one chapter need a `name`.
   Writing asks permission once a session, which needs a click, so scripts run from buttons:  `soundButtons(target, scratchNNSounds)` gives Make missing sounds and Remake sounds (force).
-  The folder comes from the library's `dev/voice/folder.ts` (`rememberedFolder()`, `canWrite()`).  After a reload the clips are ⚠ until 🔓, and until then nothing in the video can be saved (item 50).
+  The folder comes from the library's `dev/voice/folder.ts` (`rememberedFolder()`, `canWrite()`).  After a reload the clips are ⚠ until 🔓.  Since library 0.8.11 that only stops a save of the part where they play.
   Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover, and leaves the files.  `philDebug.qd_sounds` on the console:  `events()`, `play()` (after a button press), `clear()`, `kit`, `settings`.
   Everything is mono (item 47), so no panning yet.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
@@ -294,6 +297,9 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   `staggeredWithin(numberOfSteps, staggerInSteps = 0.1)` (`philDebug.staggeredWithin`) rewrites every Star Circuit's Step.
   Each of the first `numberOfSteps` steps is staggered:  the circuits start it one after another, and all finish it, plus one more delay, before any starts the next.
   Then the rest run together to the end of the chapter.  Every step takes the same time.  The delay is a fraction of a step.
+  `philDebug.Rescheduler`:  a class for the console, which refits the selected Star Circuit's Step to the chapter.  The arithmetic is `fitSchedule()`; override a getter to change one input.
+- `src/scratch-38.ts`:  `philDebug.scratch38()`, for Scratch 38 in the Shorts:  an assembly line.  Lazy Star Circuits on a diagonal, all the same circuit, each a fixed time ahead of the next.
+  A slide moves each one up a place while the last pauses, so it loops.  The first circuit is the master for Circuit and Term Groups.  It uses `ToCommit` and `fitSchedule()`.
 - `src/console-support.ts`:  for console commands.  `root()`, what's chosen in the Edit list, and `saveOutsideChanges()`, which saves what a command changed.
   It saves with the library's `philDebug.VisualEditor.refreshGUI("properties")` (0.8.4), which keeps the selection, in any chapter.  `philDebug.ve_saveOutsideChanges` is the same, for old snippets.
   Before 0.8.4 the console had no way to save, so `addScene()` gave each scene an invisible root panel to borrow one.  Buttons don't need this:  they save through their own panel.

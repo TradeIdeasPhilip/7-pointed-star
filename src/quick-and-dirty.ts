@@ -14,6 +14,7 @@ import {
   ease,
   easeIn,
   easeOut,
+  hold,
   NumberScheduleInfo,
   parseTermGroups,
   type Showable,
@@ -40,7 +41,6 @@ import {
   chapter,
   commit,
   dump,
-  hold,
   keyframesToCode,
   onReload,
   wholeVideo,
@@ -110,7 +110,7 @@ import {
 //   3. Press a button.  The first press in a session asks to write to the folder.
 //   4. A clip is placed once, then it's yours:  move, trim, copy or delete it like a voiceover.  Remake sounds after changing an instrument.
 //   5. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.  Delete the files in the Finder.
-//   After a reload the clips are ⚠ until 🔓, like the voiceovers.  Until then, nothing in the video can be saved (library-issues item 50).
+//   After a reload the clips are ⚠ until 🔓, like the voiceovers.  Until then, a save of the part where they play stops (since library 0.8.11).
 //   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one (after a button press).
 //
 // Starting values

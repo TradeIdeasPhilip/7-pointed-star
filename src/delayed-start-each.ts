@@ -14,9 +14,19 @@ import {
 } from "canvas-recorder-lib";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
-import { dump } from "./quick-and-dirty-support";
+import {
+  dump,
+  fitSchedule,
+  type SimpleRequest,
+} from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
-import { only, makeLinear, sum, assertClass } from "phil-lib/misc";
+import {
+  only,
+  makeLinear,
+  sum,
+  assertClass,
+  initializedArray,
+} from "phil-lib/misc";
 import { ZoomIntoCircle } from "./text-warps";
 import { zipper } from "canvas-recorder-lib/src/zipper";
 
@@ -262,18 +272,6 @@ toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyfra
 
 // MARK:
 
-type FixedRequest =
-  { type: "ms"; value: number } | { type: "remainder"; value: number };
-type SimpleRequest = number | FixedRequest;
-
-function fixRequest(input: SimpleRequest): FixedRequest {
-  if (typeof input === "number") {
-    return { type: "remainder", value: input };
-  } else {
-    return input;
-  }
-}
-
 /**
  * Aimed at the console.
  * Aimed at being very easy to override or to use as is.
@@ -292,10 +290,11 @@ function fixRequest(input: SimpleRequest): FixedRequest {
  *
  * This is rough but it was perfect for "scratch 23".
  * This will be powerful but its not done yet.
- * 
- * See also fitSchedule() in scratch-38.ts.
- * That does the compute step but does not know where it's inputs come from or where its outputs go.
- * It's a pure function that doesn't rely on anything outside of this project.
+ *
+ * The arithmetic is `fitSchedule()` in `quick-and-dirty-support.ts`, which documents the fields:  pauses, show times, shares and fixed times.
+ * This class is the console front end:  it finds the inputs (the selected Star Circuit, its Term Groups, the chapter's length),
+ * and writes the result straight into the schedule.
+ * In a script, call `fitSchedule()` and give the result to `ToCommit` instead, as `scratch38()` does.
  */
 class Rescheduler {
   startTime() {
@@ -332,8 +331,8 @@ class Rescheduler {
    */
   defaultPauseBefore: SimpleRequest = 0.1;
   // This function exists only to be overridden.
-  getPauseBefore(step: number) {
-    return fixRequest(this.pauseBefore[step] ?? this.defaultPauseBefore);
+  getPauseBefore(step: number): SimpleRequest {
+    return this.pauseBefore[step] ?? this.defaultPauseBefore;
   }
   /**
    * Request a specific time to pause after the last step.
@@ -345,8 +344,8 @@ class Rescheduler {
    */
   readonly showTime: (SimpleRequest | undefined)[] = [];
   defaultShowTime: SimpleRequest = 0.9;
-  getShowTime(step: number) {
-    return fixRequest(this.showTime[step] ?? this.defaultShowTime);
+  getShowTime(step: number): SimpleRequest {
+    return this.showTime[step] ?? this.defaultShowTime;
   }
   /**
    * The schedule typically starts at step 0 and ends at stepCount().
@@ -358,47 +357,19 @@ class Rescheduler {
     const component = assertClass(this.whichComponent(), StarCircuit);
     return parseTermGroups(component.termGroupsSchedule.at(0)).groups.length;
   }
+  /** The new Step keyframes, from `fitSchedule()`, with every step's lengths from the getters above, so an override counts. */
   computeSchedule(): TimedKeyframe<number>[] {
-    const stepCount = this.stepCount();
-    const startTime = this.startTime();
-    const endTime = this.endTime();
-    const duration = endTime - startTime;
-    let msRequested = 0;
-    let remainderRequested = 0;
-    function add(additional: FixedRequest) {
-      if (!(isFinite(additional.value) && additional.value >= 0)) {
-        console.error(additional);
-        throw new Error(`invalid value`);
-      }
-      if (additional.type == "ms") {
-        msRequested += additional.value;
-      } else {
-        remainderRequested += additional.value;
-      }
-    }
-    for (let step = 0; step < stepCount; step++) {
-      add(this.getPauseBefore(step));
-      add(this.getShowTime(step));
-    }
-    add(fixRequest(this.pauseAfterLast));
-    const totalRemainder = duration - msRequested;
-    if (totalRemainder < 0) {
-      throw new Error("wtf");
-    }
-    const msPer = totalRemainder / remainderRequested;
-    let time = startTime;
-    function advance(by: FixedRequest) {
-      const ms = by.type == "ms" ? by.value : by.value * msPer;
-      time += ms;
-    }
-    const result = new Array<TimedKeyframe<number>>();
-    for (let step = 0; step < stepCount; step++) {
-      advance(this.getPauseBefore(step));
-      result.push({ time, value: step });
-      advance(this.getShowTime(step));
-      result.push({ time, value: step + 1 });
-    }
-    return result;
+    const maxStep = this.stepCount();
+    return fitSchedule({
+      startTime: this.startTime(),
+      endTime: this.endTime(),
+      maxStep,
+      pauseBefore: initializedArray(maxStep, (step) =>
+        this.getPauseBefore(step),
+      ),
+      showTime: initializedArray(maxStep, (step) => this.getShowTime(step)),
+      pauseAfterLast: this.pauseAfterLast,
+    });
   }
   reschedule(): void {
     const schedule = this.schedule();

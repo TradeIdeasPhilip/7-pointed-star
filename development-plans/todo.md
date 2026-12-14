@@ -1,8 +1,14 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-12.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-13.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-13
+
+- The library at `^0.8.12`.  0.8.11 fixed library-issues items 46, 49 and 50:  easings a save can name, a new clip on the timeline at once, and a save that checks only its own sounds.
+  `commit()` uses the library's `canSaveEasing()`, and `hold` comes from the library.
+- `ToCommit` and `fitSchedule()` moved from `scratch-38.ts` to `quick-and-dirty-support.ts`.  `Rescheduler` uses `fitSchedule()` for its arithmetic.
 
 ## Done 2026-12-12
 
@@ -60,5 +66,5 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 - Named backups from a script, for console transactions ([console-momentum.md](console-momentum.md)).  0.8.8 has them in the Load dialog only.
 - A promise for when the Visual Editor is ready, and a way for a script to show a place in it:  library-issues item 45.  Then delete the stopgap `editorReady()`.
-- library-issues items 8, 13, 20, 42, 43 and 46.
-- Stereo, a typed way for a script to provide or save a sound, a new clip on the timeline right away, and a save that checks only its own sounds:  library-issues items 47, 48, 49, 50 and 51.
+- library-issues items 8, 13, 20, 42 and 43.
+- Stereo, and a typed way for a script to provide or save a sound:  library-issues items 47, 48 and 51.
