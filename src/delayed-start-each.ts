@@ -292,6 +292,10 @@ function fixRequest(input: SimpleRequest): FixedRequest {
  *
  * This is rough but it was perfect for "scratch 23".
  * This will be powerful but its not done yet.
+ * 
+ * See also fitSchedule() in scratch-38.ts.
+ * That does the compute step but does not know where it's inputs come from or where its outputs go.
+ * It's a pure function that doesn't rely on anything outside of this project.
  */
 class Rescheduler {
   startTime() {
@@ -400,15 +404,6 @@ class Rescheduler {
     const schedule = this.schedule();
     schedule.set(this.computeSchedule());
     saveOutsideChanges();
-  }
-  static all() {
-    return dump({ className: StarCircuit }).map((component) => {
-      const rescheduler = new this();
-      rescheduler.whichComponent = () => {
-        return component;
-      };
-      return rescheduler;
-    });
   }
 }
 
