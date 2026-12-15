@@ -24108,6 +24108,1675 @@
             ]
           }
         ]
+      },
+      {
+        "description": "Scratch 41",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 60000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Night Sky",
+            "schedules": [
+              {
+                "description": "Top Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "black"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "description": "Bottom Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "hsl(240deg 64% 33%)"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "hsl(240deg 64% 13%)"
+                  }
+                ]
+              },
+              {
+                "description": "Number of Stars",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 100
+                  },
+                  {
+                    "time": 84000,
+                    "value": 200
+                  }
+                ]
+              },
+              {
+                "description": "Star Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 1
+                  },
+                  {
+                    "time": 84000,
+                    "value": 1.75
+                  }
+                ]
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "value": ":-)"
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 0.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", , , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, 4, 5"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(32, 64, 255)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#00d8d8"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end end end",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 41 end end end.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds end end end",
+                "lengthMs": 59815
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4.5,
+                  "y": 0.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "3, , , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , 4, 5"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(32, 64, 255)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#00d8d8"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start end end"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.5,
+                  "y": 4.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", 4, , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, , 5"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(32, 64, 255)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end start end"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 5.5,
+                  "y": 4.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "3, 4, , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , , 5"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(32, 64, 255)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start start end"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.5,
+                  "y": 8.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", , 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, 4,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#00d8d8"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end end start"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 4.5,
+                  "y": 8.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "3, , 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , 4,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#00d8d8"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start end start"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1.5,
+                  "y": 12.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ", 4, 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, ,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "end start start"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,2,4,0,3,6,4,1,6,2,5,3,1,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 5.5,
+                  "y": 12.5,
+                  "width": 3,
+                  "height": 3
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "3, 4, 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , ,"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 2991.6201117318437,
+                    "value": 1
+                  },
+                  {
+                    "time": 3324.0223463687153,
+                    "value": 1
+                  },
+                  {
+                    "time": 6315.642458100559,
+                    "value": 2
+                  },
+                  {
+                    "time": 6648.0446927374305,
+                    "value": 2
+                  },
+                  {
+                    "time": 9639.664804469274,
+                    "value": 3
+                  },
+                  {
+                    "time": 9972.067039106145,
+                    "value": 3
+                  },
+                  {
+                    "time": 12963.687150837988,
+                    "value": 4
+                  },
+                  {
+                    "time": 13296.08938547486,
+                    "value": 4
+                  },
+                  {
+                    "time": 16287.709497206703,
+                    "value": 5
+                  },
+                  {
+                    "time": 16620.111731843575,
+                    "value": 5
+                  },
+                  {
+                    "time": 19611.73184357542,
+                    "value": 6
+                  },
+                  {
+                    "time": 19944.134078212293,
+                    "value": 6
+                  },
+                  {
+                    "time": 22935.75418994414,
+                    "value": 7
+                  },
+                  {
+                    "time": 23268.15642458101,
+                    "value": 7
+                  },
+                  {
+                    "time": 26259.776536312856,
+                    "value": 8
+                  },
+                  {
+                    "time": 26592.17877094973,
+                    "value": 8
+                  },
+                  {
+                    "time": 29583.798882681574,
+                    "value": 9
+                  },
+                  {
+                    "time": 29916.201117318447,
+                    "value": 9
+                  },
+                  {
+                    "time": 32907.82122905029,
+                    "value": 10
+                  },
+                  {
+                    "time": 33240.223463687165,
+                    "value": 10
+                  },
+                  {
+                    "time": 36231.84357541901,
+                    "value": 11
+                  },
+                  {
+                    "time": 36564.24581005588,
+                    "value": 11
+                  },
+                  {
+                    "time": 39555.86592178772,
+                    "value": 12
+                  },
+                  {
+                    "time": 39888.268156424594,
+                    "value": 12
+                  },
+                  {
+                    "time": 42879.888268156436,
+                    "value": 13
+                  },
+                  {
+                    "time": 43212.29050279331,
+                    "value": 13
+                  },
+                  {
+                    "time": 46203.91061452515,
+                    "value": 14
+                  },
+                  {
+                    "time": 46536.31284916202,
+                    "value": 14
+                  },
+                  {
+                    "time": 49527.932960893864,
+                    "value": 15
+                  },
+                  {
+                    "time": 49860.33519553074,
+                    "value": 15
+                  },
+                  {
+                    "time": 52851.95530726258,
+                    "value": 16
+                  },
+                  {
+                    "time": 53184.35754189945,
+                    "value": 16
+                  },
+                  {
+                    "time": 56175.97765363129,
+                    "value": 17
+                  },
+                  {
+                    "time": 56508.379888268166,
+                    "value": 17
+                  },
+                  {
+                    "time": 59500.00000000001,
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "#0e0"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.06
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "start start start",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 41 start start start.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds start start start"
+              }
+            ]
+          }
+        ]
       }
     ],
     "soundClips": [

@@ -20,7 +20,7 @@
  * **Which way.**  f > 0 turns clockwise on screen, the same way as 0 → 1 (y points down).
  * {@link settings}`.downWhen` picks the terms that get a voice's "down" version.  The author's choice:  f > 0 goes down.
  *
- * **Files.**  Each sound is a WAV file in the folder the voiceovers go to, named for the video, maybe the chapter, and the sound:
+ * **Files.**  Each sound is a WAV file in the folder the voice-overs go to, named for the video, maybe the chapter, and the sound:
  * `7-pointed-star-shorts Scratch 36 Top Fourier.wav` ({@link soundFileName}).  It loads after a reload like a voiceover:  ⚠ until 🔓.
  * {@link soundFile} makes a file only if it's missing, or when forced.  So a script runs only when you want a new sound:  from a button ({@link soundButtons}).
  * Writing asks for permission once per session, and that needs a click.
@@ -494,14 +494,14 @@ function noiseBuffer(): AudioBuffer {
 // MARK: Files
 
 /**
- * The folder the voiceovers go to, chosen in the voice panel (🎙 Record, Change…), with permission to write.
+ * The folder the voice-overs go to, chosen in the voice panel (🎙 Record, Change…), with permission to write.
  * Asking for permission needs a click, so call this first in a button's script, before anything slow.  Once allowed, it doesn't ask again this session.
  */
 export async function soundFolder(): Promise<FileSystemDirectoryHandle> {
   const folder = await rememberedFolder();
   if (!folder) {
     throw new Error(
-      "No folder for sounds yet.  Choose one in the voice panel (🎙 Record, Change…):  the sounds go with the voiceovers.",
+      "No folder for sounds yet.  Choose one in the voice panel (🎙 Record, Change…):  the sounds go with the voice-overs.",
     );
   }
   let allowed = false;

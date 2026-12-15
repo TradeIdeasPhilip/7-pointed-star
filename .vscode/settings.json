@@ -5,9 +5,11 @@
     "peano",
     "playhead",
     "Rescheduler",
+    "retunes",
     "Showable",
     "smackdown",
     "smoothstep",
-    "strawman"
+    "strawman",
+    "VCSL"
   ]
 }

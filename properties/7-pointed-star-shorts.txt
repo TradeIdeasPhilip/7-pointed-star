@@ -147,6 +147,12 @@ Current:    ", , , 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, 0, 1, 2"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Thin Star Color
+TypeScript: "rgb(32, 64, 255)"
+Current:    "#5050ff"
+→ → → Fat Star Color
+TypeScript: "#00d8d8"
+Current:    "#0e0"
 → → start end end
 → → → Circuit
 TypeScript: "Random 5"
@@ -157,6 +163,15 @@ Current:    "0, , , 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, , 1, 2"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Circle Color
+TypeScript: "rgb(255, 128, 0)"
+Current:    "#00FFFF"
+→ → → Thin Star Color
+TypeScript: "rgb(32, 64, 255)"
+Current:    "#5050ff"
+→ → → Fat Star Color
+TypeScript: "#00d8d8"
+Current:    "#0e0"
 → → end start end
 → → → Circuit
 TypeScript: "Random 5"
@@ -167,6 +182,12 @@ Current:    ", 1, , 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, 0, , 2"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Thin Star Color
+TypeScript: "rgb(32, 64, 255)"
+Current:    "#5050ff"
+→ → → Fat Star Color
+TypeScript: "#0e0"
+Current:    "#FF00FF"
 → → start start end
 → → → Circuit
 TypeScript: "Random 5"
@@ -177,6 +198,15 @@ Current:    "0, 1, , 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, , , 2"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Circle Color
+TypeScript: "rgb(255, 128, 0)"
+Current:    "#00FFFF"
+→ → → Thin Star Color
+TypeScript: "rgb(32, 64, 255)"
+Current:    "#5050ff"
+→ → → Fat Star Color
+TypeScript: "#0e0"
+Current:    "#FF00FF"
 → → end end start
 → → → Circuit
 TypeScript: "Random 5"
@@ -187,6 +217,12 @@ Current:    ", , 2, 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, 0, 1,"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Thin Star Color
+TypeScript: "white"
+Current:    "#FFFF00"
+→ → → Fat Star Color
+TypeScript: "#00d8d8"
+Current:    "#0e0"
 → → start end start
 → → → Circuit
 TypeScript: "Random 5"
@@ -197,6 +233,15 @@ Current:    "0, , 2, 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, , 1,"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Circle Color
+TypeScript: "rgb(255, 128, 0)"
+Current:    "#00FFFF"
+→ → → Thin Star Color
+TypeScript: "white"
+Current:    "#FFFF00"
+→ → → Fat Star Color
+TypeScript: "#00d8d8"
+Current:    "#0e0"
 → → end start start
 → → → Circuit
 TypeScript: "Random 5"
@@ -207,6 +252,12 @@ Current:    ", 1, 2, 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, 0, ,"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Thin Star Color
+TypeScript: "white"
+Current:    "#FFFF00"
+→ → → Fat Star Color
+TypeScript: "#0e0"
+Current:    "#FF00FF"
 → → start start start
 → → → Circuit
 TypeScript: "Random 5"
@@ -217,6 +268,15 @@ Current:    "0, 1, 2, 3, 4, 5-9, 10-19, 20-39, 40-99, 100-1023, , ,"
 → → → Step
 TypeScript: [{"time":0,"value":0},{"time":30000,"value":14}]
 Current:    [{"time":0,"value":0},{"time":90000,"value":13}]
+→ → → Circle Color
+TypeScript: "rgb(255, 128, 0)"
+Current:    "#00FFFF"
+→ → → Thin Star Color
+TypeScript: "white"
+Current:    "#FFFF00"
+→ → → Fat Star Color
+TypeScript: "#0e0"
+Current:    "#FF00FF"
 → Scratch 5
 → → Min Duration
 TypeScript: 5000
@@ -3041,3 +3101,124 @@ Current:    75000
   lazyStarCircuit7.fatStarColorSchedule.set("hwb(210deg 33% 0%)");
   lazyStarCircuit7.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 40 Lazy Star Circuit.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Lazy Star Circuit"}];
   scratch40.replaceableComponents!.push(lazyStarCircuit7);
+→ Scratch 41
+→ → Min Duration
+TypeScript: 5000
+Current:    60000
+→ → Background
+  [deleted]
+→ → Night Sky
+  [added]
+  const nightSky7 = new NightSky({ description: "Night Sky" });
+  nightSky7.topColorSchedule.set([{"time":0,"value":"midnightblue"},{"time":42000,"value":"black"},{"time":84000,"value":"black"}]);
+  nightSky7.bottomColorSchedule.set([{"time":0,"value":"hsl(240deg 64% 33%)"},{"time":42000,"value":"midnightblue"},{"time":84000,"value":"hsl(240deg 64% 13%)"}]);
+  nightSky7.starCountSchedule.set([{"time":0,"value":100},{"time":84000,"value":200}]);
+  nightSky7.starSizeSchedule.set([{"time":0,"value":1},{"time":84000,"value":1.75}]);
+  nightSky7.seedSchedule.set(":-)");
+  scratch41.replaceableComponents!.push(nightSky7);
+→ → end end end
+  [added]
+  const endEndEnd2 = new LazyStarCircuit({ description: "end end end" });
+  endEndEnd2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  endEndEnd2.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":3,"height":3});
+  endEndEnd2.termGroupsSchedule.set(", , , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, 4, 5");
+  endEndEnd2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  endEndEnd2.thinStarColorSchedule.set("rgb(32, 64, 255)");
+  endEndEnd2.fatStarColorSchedule.set("#00d8d8");
+  endEndEnd2.fourierLineWidthSchedule.set(0.06);
+  endEndEnd2.referenceLineWidthSchedule.set(0);
+  endEndEnd2.userEditableDescription = "end end end";
+  endEndEnd2.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 41 end end end.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds end end end","lengthMs":59815}];
+  scratch41.replaceableComponents!.push(endEndEnd2);
+→ → start end end
+  [added]
+  const startEndEnd2 = new LazyStarCircuit({ description: "start end end" });
+  startEndEnd2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  startEndEnd2.fourierRectSchedule.set({"x":4.5,"y":0.5,"width":3,"height":3});
+  startEndEnd2.termGroupsSchedule.set("3, , , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , 4, 5");
+  startEndEnd2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  startEndEnd2.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndEnd2.thinStarColorSchedule.set("rgb(32, 64, 255)");
+  startEndEnd2.fatStarColorSchedule.set("#00d8d8");
+  startEndEnd2.fourierLineWidthSchedule.set(0.06);
+  startEndEnd2.referenceLineWidthSchedule.set(0);
+  startEndEnd2.userEditableDescription = "start end end";
+  scratch41.replaceableComponents!.push(startEndEnd2);
+→ → end start end
+  [added]
+  const endStartEnd2 = new LazyStarCircuit({ description: "end start end" });
+  endStartEnd2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  endStartEnd2.fourierRectSchedule.set({"x":1.5,"y":4.5,"width":3,"height":3});
+  endStartEnd2.termGroupsSchedule.set(", 4, , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, , 5");
+  endStartEnd2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  endStartEnd2.thinStarColorSchedule.set("rgb(32, 64, 255)");
+  endStartEnd2.fatStarColorSchedule.set("#0e0");
+  endStartEnd2.fourierLineWidthSchedule.set(0.06);
+  endStartEnd2.referenceLineWidthSchedule.set(0);
+  endStartEnd2.userEditableDescription = "end start end";
+  scratch41.replaceableComponents!.push(endStartEnd2);
+→ → start start end
+  [added]
+  const startStartEnd2 = new LazyStarCircuit({ description: "start start end" });
+  startStartEnd2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  startStartEnd2.fourierRectSchedule.set({"x":5.5,"y":4.5,"width":3,"height":3});
+  startStartEnd2.termGroupsSchedule.set("3, 4, , 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , , 5");
+  startStartEnd2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  startStartEnd2.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartEnd2.thinStarColorSchedule.set("rgb(32, 64, 255)");
+  startStartEnd2.fatStarColorSchedule.set("#0e0");
+  startStartEnd2.fourierLineWidthSchedule.set(0.06);
+  startStartEnd2.referenceLineWidthSchedule.set(0);
+  startStartEnd2.userEditableDescription = "start start end";
+  scratch41.replaceableComponents!.push(startStartEnd2);
+→ → end end start
+  [added]
+  const endEndStart2 = new LazyStarCircuit({ description: "end end start" });
+  endEndStart2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  endEndStart2.fourierRectSchedule.set({"x":0.5,"y":8.5,"width":3,"height":3});
+  endEndStart2.termGroupsSchedule.set(", , 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, 4,");
+  endEndStart2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  endEndStart2.fatStarColorSchedule.set("#00d8d8");
+  endEndStart2.fourierLineWidthSchedule.set(0.06);
+  endEndStart2.referenceLineWidthSchedule.set(0);
+  endEndStart2.userEditableDescription = "end end start";
+  scratch41.replaceableComponents!.push(endEndStart2);
+→ → start end start
+  [added]
+  const startEndStart2 = new LazyStarCircuit({ description: "start end start" });
+  startEndStart2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  startEndStart2.fourierRectSchedule.set({"x":4.5,"y":8.5,"width":3,"height":3});
+  startEndStart2.termGroupsSchedule.set("3, , 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , 4,");
+  startEndStart2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  startEndStart2.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndStart2.fatStarColorSchedule.set("#00d8d8");
+  startEndStart2.fourierLineWidthSchedule.set(0.06);
+  startEndStart2.referenceLineWidthSchedule.set(0);
+  startEndStart2.userEditableDescription = "start end start";
+  scratch41.replaceableComponents!.push(startEndStart2);
+→ → end start start
+  [added]
+  const endStartStart2 = new LazyStarCircuit({ description: "end start start" });
+  endStartStart2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  endStartStart2.fourierRectSchedule.set({"x":1.5,"y":12.5,"width":3,"height":3});
+  endStartStart2.termGroupsSchedule.set(", 4, 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, 3, ,");
+  endStartStart2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  endStartStart2.fatStarColorSchedule.set("#0e0");
+  endStartStart2.fourierLineWidthSchedule.set(0.06);
+  endStartStart2.referenceLineWidthSchedule.set(0);
+  endStartStart2.userEditableDescription = "end start start";
+  scratch41.replaceableComponents!.push(endStartStart2);
+→ → start start start
+  [added]
+  const startStartStart2 = new LazyStarCircuit({ description: "start start start" });
+  startStartStart2.circuitSchedule.set("0,2,4,0,3,6,4,1,6,2,5,3,1,5,0");
+  startStartStart2.fourierRectSchedule.set({"x":5.5,"y":12.5,"width":3,"height":3});
+  startStartStart2.termGroupsSchedule.set("3, 4, 5, 0, 1, 2, 6 7, 8 9, 10 11, 12-14, 15-18, 19-24, 25-38, 39-74, 75-1023, , ,");
+  startStartStart2.stepSchedule.set([{"time":0,"value":0},{"time":2991.6201117318437,"value":1},{"time":3324.0223463687153,"value":1},{"time":6315.642458100559,"value":2},{"time":6648.0446927374305,"value":2},{"time":9639.664804469274,"value":3},{"time":9972.067039106145,"value":3},{"time":12963.687150837988,"value":4},{"time":13296.08938547486,"value":4},{"time":16287.709497206703,"value":5},{"time":16620.111731843575,"value":5},{"time":19611.73184357542,"value":6},{"time":19944.134078212293,"value":6},{"time":22935.75418994414,"value":7},{"time":23268.15642458101,"value":7},{"time":26259.776536312856,"value":8},{"time":26592.17877094973,"value":8},{"time":29583.798882681574,"value":9},{"time":29916.201117318447,"value":9},{"time":32907.82122905029,"value":10},{"time":33240.223463687165,"value":10},{"time":36231.84357541901,"value":11},{"time":36564.24581005588,"value":11},{"time":39555.86592178772,"value":12},{"time":39888.268156424594,"value":12},{"time":42879.888268156436,"value":13},{"time":43212.29050279331,"value":13},{"time":46203.91061452515,"value":14},{"time":46536.31284916202,"value":14},{"time":49527.932960893864,"value":15},{"time":49860.33519553074,"value":15},{"time":52851.95530726258,"value":16},{"time":53184.35754189945,"value":16},{"time":56175.97765363129,"value":17},{"time":56508.379888268166,"value":17},{"time":59500.00000000001,"value":18}]);
+  startStartStart2.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartStart2.fatStarColorSchedule.set("#0e0");
+  startStartStart2.fourierLineWidthSchedule.set(0.06);
+  startStartStart2.referenceLineWidthSchedule.set(0);
+  startStartStart2.userEditableDescription = "start start start";
+  startStartStart2.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 41 start start start.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds start start start"}];
+  scratch41.replaceableComponents!.push(startStartStart2);

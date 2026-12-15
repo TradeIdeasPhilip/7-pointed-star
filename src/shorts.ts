@@ -104,7 +104,7 @@ const scratch = Array.from({ length: 60 }, (_, index) =>
 // Its buttons are with its properties:  choose it in the Edit list.
 const eightPack = scratch[3];
 eightPack.minDurationScalar.value = 30_000;
-fillEightPack(eightPack, "Random 5");
+fillEightPack(eightPack, "Random 5", false);
 addEightPackPanel(eightPack);
 
 // Four Star Circuits, filled in from the Visual Editor.  Buttons for its scripts, like the Eight Pack's.

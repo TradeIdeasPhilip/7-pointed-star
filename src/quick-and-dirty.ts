@@ -114,14 +114,14 @@ import {
 //   3. Insert it from the Visual Editor.
 //
 // A sound (fourier-sounds.ts)
-//   0. Once:  choose the voice folder (🎙 Record, Change…).  The sounds go there, with the voiceovers, as WAV files.
+//   0. Once:  choose the voice folder (🎙 Record, Change…).  The sounds go there, with the voice-overs, as WAV files.
 //   1. Pick an instrument:  kit.marimbaUpDown, or build one:  firstRanks(2, onTurns(arpeggio(SAMPLES.marimba)), kit.bells).
 //   2. A function named for the slide, scratchNNSounds(scene, force), returning await fourierSounds(circuit, instrument, { chapter: scene, force }) for each.
 //      Then soundButtons({ video: "shorts", chapter: "Scratch NN" }, scratchNNSounds):  Make missing sounds, and Remake sounds.
 //   3. Press a button.  The first press in a session asks to write to the folder.
 //   4. A clip is placed once, then it's yours:  move, trim, copy or delete it like a voiceover.  Remake sounds after changing an instrument.
 //   5. Done with it?  clearSounds(scene), or philDebug.qd_sounds.clear() for the chapter chosen in the Edit list.  Delete the files in the Finder.
-//   After a reload the clips are ⚠ until 🔓, like the voiceovers.  Until then, a save of the part where they play stops (since library 0.8.11).
+//   After a reload the clips are ⚠ until 🔓, like the voice-overs.  Until then, a save of the part where they play stops (since library 0.8.11).
 //   On the console, select a Star Circuit:  philDebug.qd_sounds.events() for when its terms turn, play(kit.chip) to try one (after a button press).
 //
 // Starting values

@@ -18,7 +18,7 @@
  * @module
  */
 
-import { ReadOnlyRect } from "phil-lib/misc";
+import { assertClass, ReadOnlyRect } from "phil-lib/misc";
 import {
   DurationAgnosticComponent,
   parseTermGroups,
@@ -33,6 +33,7 @@ import { NightSky } from "./night-sky.ts";
 import { named } from "./scenes.ts";
 import { addScriptPanel } from "./script-panel.ts";
 import { StarCircuit, StarColors } from "./star-circuit.ts";
+import { LazyStarCircuit } from "./lazy-star-circuit.ts";
 
 /** Draw a term group at the start, or hold it until the end. */
 export type When = "start" | "end";
@@ -59,8 +60,10 @@ const COLORS: Record<When, StarColors> = {
   //  start: [myRainbow.red, myRainbow.myBlue, myRainbow.green],
   //  /** About 5/8 as bright.  Still easy to see on the Night Sky. */
   //  end: ["#a00000", "#0050a0", "#009500"],
-  end: [myRainbow.red, myRainbow.green, "#5050ff"],
-  start: ["#00FFFF", "#FF00FF", "#FFFF00"],
+  //end: [myRainbow.red, myRainbow.green, "#5050ff"],
+  //start: ["#00FFFF", "#FF00FF", "#FFFF00"],
+  end: [myRainbow.red, myRainbow.cyan, myRainbow.cssBlue],
+  start: [myRainbow.orange, myRainbow.green, "white"],
 };
 
 /** The colors that show these choices. */
@@ -167,13 +170,15 @@ function applySteps(items: readonly EightPackItem[], duration: number) {
 export function fillEightPack(
   scene: DurationAgnosticComponent,
   circuit: string,
+  lazy: boolean,
 ) {
   const components = scene.replaceableComponents!;
   components.replace([named("Night Sky", new NightSky())]);
   const items: EightPackItem[] = RECTS.map((rect, index) => {
     const when = whenFor(index);
     const [circleColor, fatStarColor, thinStarColor] = colorsFor(when);
-    const component = new StarCircuit({
+    const componentType = lazy ? LazyStarCircuit : StarCircuit;
+    const component = new componentType({
       circuit,
       fourierRect: rect,
       circleColor,
@@ -198,10 +203,10 @@ export function fillEightPack(
  * @param scene What's chosen in the Edit list, by default, for the console.
  * @throws Unless the scene has exactly 8 Star Circuits.
  */
-function find(scene?: Showable): EightPackItem[] {
+export function find8(scene?: Showable): EightPackItem[] {
   const chosen = scene ?? root();
   const circuits = (chosen.replaceableComponents?.get() ?? []).filter(
-    (child) => child instanceof StarCircuit,
+    (child) => child instanceof StarCircuit || child instanceof LazyStarCircuit,
   );
   if (circuits.length != 8) {
     throw new Error(
@@ -220,7 +225,7 @@ function find(scene?: Showable): EightPackItem[] {
  * @returns The Term Groups copied.
  */
 function setTermGroups(scene?: Showable): string {
-  const items = find(scene);
+  const items = find8(scene);
   applyTermGroups(items);
   return items[items.length - 1].component.termGroupsSchedule.at(0);
 }
@@ -230,7 +235,7 @@ function setTermGroups(scene?: Showable): string {
  * @returns The scene's length, in ms.
  */
 function setSteps(scene?: Showable): number {
-  const items = find(scene);
+  const items = find8(scene);
   const duration = (scene ?? root()).duration;
   if (!(duration > 0)) {
     throw new Error(`The scene is ${duration} ms long.`);
@@ -249,7 +254,7 @@ function setCircuit(scene: Showable | undefined, circuit: string) {
   if (typeof parsed == "string") {
     throw new Error(parsed);
   }
-  for (const { component } of find(scene)) {
+  for (const { component } of find8(scene)) {
     component.circuitSchedule.set(circuit);
   }
 }
@@ -261,7 +266,7 @@ export function addEightPackPanel(scene: Showable) {
   addScriptPanel(scene, {
     title: "Eight Pack",
     status(scene) {
-      find(scene);
+      find8(scene);
       return "8 Star Circuits  ✓";
     },
     buttons: [
@@ -304,7 +309,7 @@ function finish(scene?: Showable) {
     console.warn("Not saved:  the Visual Editor isn't open.");
   }
   console.table(
-    find(scene).map(({ when, component }) => ({
+    find8(scene).map(({ when, component }) => ({
       name: component.userEditableDescription ?? component.description,
       when: when.join(" "),
       termGroups: component.termGroupsSchedule.at(0),
@@ -314,7 +319,7 @@ function finish(scene?: Showable) {
 }
 
 philDebug.eightPack = {
-  find: () => find(),
+  find: () => find8(),
   /** Copy the last one's Term Groups to all eight, each with its own choices.  Then call setSteps(). */
   setTermGroups() {
     setTermGroups();
@@ -329,5 +334,19 @@ philDebug.eightPack = {
   setCircuit(circuit: string) {
     setCircuit(undefined, circuit);
     finish();
+  },
+  fillEightPack(circuit: string, lazy: boolean): void {
+    if (typeof circuit !== "string" || typeof lazy !== "boolean") {
+      throw new Error(
+        "philDebug.fillEightPack(circuit: string, lazy: boolean): void",
+      );
+    }
+    const scene = assertClass(root(), DurationAgnosticComponent);
+    fillEightPack(scene, circuit, lazy);
+    finish();
+  },
+  addEightPackPanel() {
+    debugger;
+    addEightPackPanel(root())
   },
 };

@@ -142,7 +142,7 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
    - **The test case:**  a low-frequency term panned by its x, as it turns.  Stereo samples would also stop being averaged, which halves a sound panned hard to one side.
    - Meanwhile, volume and pitch are baked into the samples a script renders, and `sampleClips()` plays every hit at full volume.
 48. **A sound a script makes can only get in through the console object, and shows ⚠ after every reload until the script runs.**  Recorded 2026-12-11.
-   - **No longer hit here (2026-12-12):**  the sounds are files in the voiceover folder now, read like the voiceovers.  Still wanted for a start with no clicks, for a new user.
+   - **No longer hit here (2026-12-12):**  the sounds are files in the voiceover folder now, read like the voice-overs.  Still wanted for a start with no clicks, for a new user.
    - `fourierSounds()` renders a buffer and calls `philDebug.soundtrack.provide("generated:<name>?<hash>", buffer)`.  That works:  the editor plays it, draws its waveform, and the Save dialog mixes it in.
    - But `Soundtrack` is reached through `philDebug`, typed `any`, with `provide()` documented for files the page just wrote.
    - **After a reload,** the clip comes back from the saved state.  The soundtrack tries to fetch `generated:…` itself, fails, and marks the clip ⚠ until the script provides it again.

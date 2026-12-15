@@ -647,12 +647,12 @@
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#5050ff"
+                "value": "rgb(32, 64, 255)"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#0e0"
+                "value": "#00d8d8"
               },
               {
                 "description": "Fill Color",
@@ -750,17 +750,17 @@
               {
                 "description": "Circle Color",
                 "type": "color",
-                "value": "#00FFFF"
+                "value": "rgb(255, 128, 0)"
               },
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#5050ff"
+                "value": "rgb(32, 64, 255)"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#0e0"
+                "value": "#00d8d8"
               },
               {
                 "description": "Fill Color",
@@ -863,12 +863,12 @@
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#5050ff"
+                "value": "rgb(32, 64, 255)"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#FF00FF"
+                "value": "#0e0"
               },
               {
                 "description": "Fill Color",
@@ -966,17 +966,17 @@
               {
                 "description": "Circle Color",
                 "type": "color",
-                "value": "#00FFFF"
+                "value": "rgb(255, 128, 0)"
               },
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#5050ff"
+                "value": "rgb(32, 64, 255)"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#FF00FF"
+                "value": "#0e0"
               },
               {
                 "description": "Fill Color",
@@ -1079,12 +1079,12 @@
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#FFFF00"
+                "value": "white"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#0e0"
+                "value": "#00d8d8"
               },
               {
                 "description": "Fill Color",
@@ -1182,17 +1182,17 @@
               {
                 "description": "Circle Color",
                 "type": "color",
-                "value": "#00FFFF"
+                "value": "rgb(255, 128, 0)"
               },
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#FFFF00"
+                "value": "white"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#0e0"
+                "value": "#00d8d8"
               },
               {
                 "description": "Fill Color",
@@ -1295,12 +1295,12 @@
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#FFFF00"
+                "value": "white"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#FF00FF"
+                "value": "#0e0"
               },
               {
                 "description": "Fill Color",
@@ -1398,17 +1398,17 @@
               {
                 "description": "Circle Color",
                 "type": "color",
-                "value": "#00FFFF"
+                "value": "rgb(255, 128, 0)"
               },
               {
                 "description": "Thin Star Color",
                 "type": "color",
-                "value": "#FFFF00"
+                "value": "white"
               },
               {
                 "description": "Fat Star Color",
                 "type": "color",
-                "value": "#FF00FF"
+                "value": "#0e0"
               },
               {
                 "description": "Fill Color",
