@@ -14,6 +14,7 @@
 import { FourierComponent } from "canvas-recorder-lib";
 import { LCommand, PathShape } from "canvas-recorder-lib/src/glib/path-shape";
 import { HILBERT_CURVES, PEANO_CURVES } from "./space-filling-curves.ts";
+import { ALLURING_SQUARE, ALLURING_TALL } from "./alluring.ts";
 
 // MARK: Blank Stare
 
@@ -37,6 +38,11 @@ import { HILBERT_CURVES, PEANO_CURVES } from "./space-filling-curves.ts";
   );
   FourierComponent.sources.set("Blank Stare", { path: blankStare });
 }
+
+// MARK: Alluring
+
+FourierComponent.sources.set("Alluring Tall", { path: ALLURING_TALL})
+FourierComponent.sources.set("Alluring Square", { path: ALLURING_SQUARE })
 
 // MARK: Space filling curves
 
