@@ -44,6 +44,13 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
   The code and the docs say tunnel everywhere else.  See CLAUDE.md, "The multi-color Fourier".
 - `src/text-list-morph.ts` links to the library's `seamless-transitions.md`, which was `bridges.md`.
 
+## Small
+
+- `scratch39Sounds()` in `scratch-39.ts` (2026-12-14):  it searches for "Top Fourier", "Middle Fourier" and "Bottom Fourier" as `StarCircuit`, but `scratch39()` works on Lazy Star Circuits.
+  If they all have the default name, as in Scratch 37, the search throws.  Name them, or do as `scratch37Sounds()` does:  find all three, and give each sound a `name`.
+  Its 250 ms comment about Top's woodblock is left over from Scratch 36.
+  Credit for №39:  whoosh, glide and drums are all synthesized, hum included, so "Sounds were created using the Web Audio API."  No VCSL line unless a sample instrument is added.
+
 ## Medium
 
 1. **Quick-script ergonomics** ([type-info-for-javascript.md](type-info-for-javascript.md)).

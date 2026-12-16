@@ -52,6 +52,7 @@ import "./scratch-38.ts";
 import "./scratch-39.ts";
 import "./scratch-40.ts";
 import "./scratch-41.ts";
+import "./scratch-42.ts";
 import "./temp-console.ts";
 
 // MARK: Quick and dirty
