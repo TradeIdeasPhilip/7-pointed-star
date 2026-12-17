@@ -293,19 +293,26 @@ export function getFrameRules(
       );
       const numberOfDisplaySegments =
         recommendedNumberOfSegments(endingTermCount);
-      /** The new terms are all the way in before the change, and fade out across it. */
-      const changingFunction = (centerOfChange: number): ParametricFunction => {
+      /**
+       * The new terms are all the way in before the change, and fade out across it.
+       * @param starting, adding Fresh copies of {@link startingFunction} and {@link addingFunction}, when the frame asks for new values of `t`.
+       */
+      const changingFunction = (
+        centerOfChange: number,
+        starting = startingFunction,
+        adding = addingFunction,
+      ): ParametricFunction => {
         const getFraction = makeEasing(centerOfChange - r, centerOfChange + r);
         return (t) => {
-          const base = startingFunction(t);
+          const base = starting(t);
           const fraction = 1 - getFraction(t);
           if (fraction == 0) {
             return base;
           }
-          const adding = addingFunction(t);
+          const added = adding(t);
           return {
-            x: base.x + fraction * adding.x,
-            y: base.y + fraction * adding.y,
+            x: base.x + fraction * added.x,
+            y: base.y + fraction * added.y,
           };
         };
       };
@@ -330,8 +337,20 @@ export function getFrameRules(
               segments: 0,
             };
           }
+          // Fresh functions every frame, so each frame's cache goes away with the frame.
+          // drawColoredFrame() asks for f(t * end), and end changes every frame, so every frame asks for new values of t.
+          // The library's cache inside each function keeps every point forever (library-issues item 54):
+          // 2,500 a frame in Scratch 43 of the Shorts, until "Map maximum size exceeded".
           return {
-            f: changingFunction(centerOfChange),
+            f: changingFunction(
+              centerOfChange,
+              termsToParametricFunction(terms, startingTermCount),
+              termsToParametricFunction(
+                terms,
+                endingTermCount - startingTermCount,
+                startingTermCount,
+              ),
+            ),
             end,
             segments: Math.max(numberOfDisplaySegments, 150),
           };

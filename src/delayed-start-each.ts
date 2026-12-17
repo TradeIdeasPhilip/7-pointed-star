@@ -275,8 +275,6 @@ toAdd+= 8000;working.forEach(keyframe => schedule.push({...keyframe, time:keyfra
  *
  * issue:  Currently we assume that the currently selected item is the right item.
  * that makes it hard for a single rescheduler to rescheduleAll().
- * I created a static all(), but that's not quite right.
- * That would make all three stars independent.
  *
  * issue: Currently only works with star circuits.
  * It should work with just about anything with a number schedule.

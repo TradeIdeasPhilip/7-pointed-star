@@ -131,6 +131,24 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
      `undefined` when nothing changed, so nothing was saved.  Or a promise from `refreshGUI()` with the same.
    - **Not wanted, at any priority (revoked 2026-12-13):**  a way for a script to name or rename a Load history entry.  The author renames one in the Load window when needed, and a label printed on the console does the same job.
 
+## Performance
+
+Found 2026-12-16 in Shorts Scratch 43:  the GUI froze for a few seconds at a time.  The author caught one in a Performance trace:  a major GC, 3.5 s, almost all of it marking Blink's C++ heap.
+It started because global memory (V8 plus Blink) reached its 7.2 GB limit, while V8's old generation held only 158 MB.  What the rest of the 7.2 GB is isn't known yet.
+
+54. **The cache inside `termsToParametricFunction()` never forgets.**  Each function it returns keeps a `Map` from `t` to a point, and never removes anything.
+   - `fourier-shared.ts` says so:  while a dot grows into the first curve, `t` is scaled by how far it has grown, which changes every frame, so every frame adds new entries.
+   - Our copy, `getFrameRules()` in `src/colored-fourier.ts`, keeps its functions until Term Groups changes.  In Scratch 43, step 0 added 2,500 entries a frame, about 85 MB each time that step played, for each Star Circuit.
+     After a few times through, the author saw "Map maximum size exceeded" (2^24 entries).
+   - Fixed here (2026-12-16):  the dot's step makes fresh functions every frame, so each frame's cache goes with it.  The heap stays at 25 MB over 8 times through, and a frame is a little faster.
+   - The library's own Fourier component has the same step.  Its caches are freed when it replaces its animation cache, so it may be fine, but nothing bounds them in between.
+   - Wanted:  a cache that can't grow without bound, or one that lives for one frame.  Its hits are mostly within a frame anyway, from `getDirection()`'s `t ± ε`.
+55. **Every Go To button makes a new DOM node every frame.**  `updateGoTo()` in `dev/canvas-recorder.ts` sets `goToBtn.textContent` for each keyframe row of every schedule shown, every frame, while playing.
+   - Each `textContent` replaces the button's text node with a new one, so the old one is garbage that only a major GC frees.
+   - In Scratch 43, with a Star Circuit selected (Zoom and Step have dozens of keyframes each), the trace's node count grew 7,000 a second, about 117 a frame.
+   - Setting the existing text node's `data` instead would make no garbage.  Skipping rows that are scrolled out of view would also save the work.
+   - Not proven to cause the freeze.  It's the steadiest source of new Blink objects in the trace, and the freeze was in Blink's heap.
+
 ## Sound
 
 47. **Everything is mono, and a clip has no volume or pan.**  Recorded 2026-12-11, for `src/fourier-sounds.ts`.  On purpose so far (`dev/audio-builder.ts` says why), and no rush.  The author calls this a good test case for stereo.
