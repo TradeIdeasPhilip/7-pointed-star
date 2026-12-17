@@ -906,6 +906,75 @@ export function shepard(centerHz = 500, octaves = 8, spread = 1.5): Voice {
   };
 }
 
+/**
+ * A siren whistle:  it spins up fast to land on the turn's end, then spins down slowly until the next turn spins it up again.
+ * No dead air, yet every turn is easy to count.  Synthesized, no sample.
+ *
+ * The spin-down fills the next turn, so it uses this turn's length as a guess for that one's.
+ * It starts the spin-up where the spin-down would have left off, so a steady run sounds like one whistle blown again and again.
+ * The last turn of a term spins all the way down, `lastSeconds`, within the render's tail.
+ * It ignores `decay`:  its spin-down is what keeps the turns apart.
+ * @param peakHz The pitch at the end of each turn, at full speed.
+ * @param octaves How far it would fall if left alone.
+ * @param riseSeconds The spin-up, at most.  Never more than `riseShare` of the turn.
+ * @param fallShare The spin-down's time constant, a share of the turn.  1 falls about two thirds of the way by the next spin-up.
+ */
+export function sirenWhistle(
+  peakHz = 1200,
+  octaves = 2,
+  riseSeconds = 0.25,
+  riseShare = 0.3,
+  fallShare = 1,
+  lastSeconds = 2.5,
+  type: OscillatorType = "triangle",
+): Voice {
+  /** Slowest, the quietest the tail gets, as a share of the peak's gain. */
+  const floorLevel = 0.1;
+  return ({ context, out, at, gain, decay, pitch }) => {
+    const peak = at(1);
+    const spacing = Math.max(peak - at(0), 1e-3);
+    const rise = Math.min(riseSeconds, spacing * riseShare);
+    const last = !Number.isFinite(decay);
+    const tau = last ? lastSeconds / 3 : spacing * fallShare;
+    const end = last ? peak + lastSeconds : peak + spacing - rise;
+    const highHz = peakHz * pitch;
+    const lowHz = highHz * 2 ** -octaves;
+    /** 1 at full speed, toward 0 as it slows. */
+    const speed = (secondsAfterPeak: number) =>
+      Math.exp(-secondsAfterPeak / tau);
+    const hz = (s: number) => lowHz + (highHz - lowHz) * speed(s);
+    const level = (s: number) =>
+      last
+        ? gain * speed(s)
+        : gain * (floorLevel + (1 - floorLevel) * speed(s));
+    /** Where the last spin-down would have left off. */
+    const previous = spacing * fallShare;
+    const startSpeed = Math.exp(-(spacing - rise) / previous);
+    const startHz = lowHz + (highHz - lowHz) * startSpeed;
+    const startLevel = gain * (floorLevel + (1 - floorLevel) * startSpeed);
+
+    const oscillator = context.createOscillator();
+    oscillator.type = type;
+    const node = context.createGain();
+    const start = peak - rise;
+    oscillator.frequency.setValueAtTime(startHz, start);
+    node.gain.setValueAtTime(0, start);
+    node.gain.linearRampToValueAtTime(startLevel, start + 0.01);
+    oscillator.frequency.exponentialRampToValueAtTime(highHz, peak);
+    node.gain.linearRampToValueAtTime(gain, peak);
+    const count = 24;
+    for (let i = 1; i <= count; i++) {
+      const s = ((end - peak) * i) / count;
+      oscillator.frequency.exponentialRampToValueAtTime(hz(s), peak + s);
+      node.gain.linearRampToValueAtTime(level(s), peak + s);
+    }
+    node.gain.linearRampToValueAtTime(0, end + 0.015);
+    oscillator.connect(node).connect(out);
+    oscillator.start(start);
+    oscillator.stop(end + 0.03);
+  };
+}
+
 // MARK: Instruments
 
 /** Everything one term does.  Usually {@link onTurns} with a voice, or a chooser that picks one. */
@@ -1097,6 +1166,8 @@ export const kit = {
   tubularBell: auto(onTurns(sample(SAMPLES.tubularBell))),
   bells: auto(onTurns(bell())),
   drums: auto(onTurns(drum())),
+  /** Spins up on each turn's end, then spins down until the next.  A hum where it turns too fast. */
+  siren: auto(onTurns(sirenWhistle())),
   woodblock: auto(onTurns(sample(SAMPLES.woodblock))),
   /** The crash for frequency 1, a triangle up to 4, a woodblock up to 12, then a hum. */
   percussion: byFrequency(
@@ -1290,6 +1361,7 @@ philDebug.qd_sounds = {
     glide,
     whoosh,
     shepard,
+    sirenWhistle,
   },
   instruments: {
     onTurns,

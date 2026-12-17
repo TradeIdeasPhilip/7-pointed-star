@@ -5,19 +5,7 @@ import { zipper } from "canvas-recorder-lib/src/zipper";
 import { BinarySearcher } from "canvas-recorder-lib/src/binary-search";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { StarCircuit } from "./star-circuit";
-
-function allEqual<T>(items: readonly T[]) {
-  if (items.length == 0) {
-    throw new Error("wtf");
-  }
-  const result = items[0];
-  items.forEach((value) => {
-    if (value !== result) {
-      throw new Error("wtf");
-    }
-  });
-  return result;
-}
+import { allEqual } from "./utility";
 
 // "Terms → console" button then use the context menu to save the result to a global variable.
 // Create temp2 to preserve the rank after filtering.

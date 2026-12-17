@@ -27737,6 +27737,2470 @@
             "lengthMs": 15371.231
           }
         ]
+      },
+      {
+        "description": "Scratch 44",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 119000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Night Sky",
+            "schedules": [
+              {
+                "description": "Top Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "black"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "description": "Bottom Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "hsl(240deg 64% 33%)"
+                  },
+                  {
+                    "time": 42000,
+                    "value": "midnightblue"
+                  },
+                  {
+                    "time": 84000,
+                    "value": "hsl(240deg 64% 13%)"
+                  }
+                ]
+              },
+              {
+                "description": "Number of Stars",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 100
+                  },
+                  {
+                    "time": 84000,
+                    "value": 200
+                  }
+                ]
+              },
+              {
+                "description": "Star Size",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 1
+                  },
+                  {
+                    "time": 84000,
+                    "value": 1.75
+                  }
+                ]
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "value": ":-)"
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,0,6,5,4,1,5,2,6,3,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1,
+                  "y": 0.5,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 8.5,
+                  "y": 111,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0,, 1,, 5,, 7,, 13,, 15,, 23,, 24,, 25,, 27,,\n3, 2, 4, 6, 8 10, 9, 11, 12-14, 15-19, 20-23, 24-30, 31-49, 50-113, 114-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 3159.29203539823,
+                    "value": 1
+                  },
+                  {
+                    "time": 3510.324483775811,
+                    "value": 1
+                  },
+                  {
+                    "time": 6669.616519174041,
+                    "value": 2
+                  },
+                  {
+                    "time": 7020.648967551622,
+                    "value": 2
+                  },
+                  {
+                    "time": 10179.941002949852,
+                    "value": 3
+                  },
+                  {
+                    "time": 10530.973451327432,
+                    "value": 3
+                  },
+                  {
+                    "time": 13690.265486725662,
+                    "value": 4
+                  },
+                  {
+                    "time": 14041.297935103243,
+                    "value": 4
+                  },
+                  {
+                    "time": 17200.589970501474,
+                    "value": 5
+                  },
+                  {
+                    "time": 17551.622418879055,
+                    "value": 5
+                  },
+                  {
+                    "time": 20710.914454277285,
+                    "value": 6
+                  },
+                  {
+                    "time": 21061.946902654865,
+                    "value": 6
+                  },
+                  {
+                    "time": 24221.238938053095,
+                    "value": 7
+                  },
+                  {
+                    "time": 24572.271386430675,
+                    "value": 7
+                  },
+                  {
+                    "time": 27731.563421828905,
+                    "value": 8
+                  },
+                  {
+                    "time": 28082.595870206485,
+                    "value": 8
+                  },
+                  {
+                    "time": 31241.887905604715,
+                    "value": 9
+                  },
+                  {
+                    "time": 31592.920353982296,
+                    "value": 9
+                  },
+                  {
+                    "time": 34752.212389380526,
+                    "value": 10
+                  },
+                  {
+                    "time": 35103.24483775811,
+                    "value": 10
+                  },
+                  {
+                    "time": 38262.536873156336,
+                    "value": 11
+                  },
+                  {
+                    "time": 38613.56932153392,
+                    "value": 11
+                  },
+                  {
+                    "time": 41772.861356932146,
+                    "value": 12
+                  },
+                  {
+                    "time": 42123.89380530973,
+                    "value": 12
+                  },
+                  {
+                    "time": 45283.185840707956,
+                    "value": 13
+                  },
+                  {
+                    "time": 45634.21828908554,
+                    "value": 13
+                  },
+                  {
+                    "time": 48793.51032448377,
+                    "value": 14
+                  },
+                  {
+                    "time": 49144.54277286135,
+                    "value": 14
+                  },
+                  {
+                    "time": 52303.83480825958,
+                    "value": 15
+                  },
+                  {
+                    "time": 52654.86725663716,
+                    "value": 15
+                  },
+                  {
+                    "time": 55814.15929203539,
+                    "value": 16
+                  },
+                  {
+                    "time": 56165.19174041297,
+                    "value": 16
+                  },
+                  {
+                    "time": 59324.4837758112,
+                    "value": 17
+                  },
+                  {
+                    "time": 59675.51622418878,
+                    "value": 17
+                  },
+                  {
+                    "time": 62834.80825958701,
+                    "value": 18
+                  },
+                  {
+                    "time": 63185.84070796459,
+                    "value": 18
+                  },
+                  {
+                    "time": 66345.13274336282,
+                    "value": 19
+                  },
+                  {
+                    "time": 66696.1651917404,
+                    "value": 19
+                  },
+                  {
+                    "time": 69855.45722713863,
+                    "value": 20
+                  },
+                  {
+                    "time": 70206.4896755162,
+                    "value": 20
+                  },
+                  {
+                    "time": 73365.78171091444,
+                    "value": 21
+                  },
+                  {
+                    "time": 73716.81415929201,
+                    "value": 21
+                  },
+                  {
+                    "time": 76876.10619469025,
+                    "value": 22
+                  },
+                  {
+                    "time": 77227.13864306782,
+                    "value": 22
+                  },
+                  {
+                    "time": 80386.43067846606,
+                    "value": 23
+                  },
+                  {
+                    "time": 80737.46312684364,
+                    "value": 23
+                  },
+                  {
+                    "time": 83896.75516224187,
+                    "value": 24
+                  },
+                  {
+                    "time": 84247.78761061945,
+                    "value": 24
+                  },
+                  {
+                    "time": 87407.07964601768,
+                    "value": 25
+                  },
+                  {
+                    "time": 87758.11209439526,
+                    "value": 25
+                  },
+                  {
+                    "time": 90917.40412979349,
+                    "value": 26
+                  },
+                  {
+                    "time": 91268.43657817107,
+                    "value": 26
+                  },
+                  {
+                    "time": 94427.7286135693,
+                    "value": 27
+                  },
+                  {
+                    "time": 94778.76106194688,
+                    "value": 27
+                  },
+                  {
+                    "time": 97938.05309734511,
+                    "value": 28
+                  },
+                  {
+                    "time": 98289.08554572269,
+                    "value": 28
+                  },
+                  {
+                    "time": 101448.37758112092,
+                    "value": 29
+                  },
+                  {
+                    "time": 101799.4100294985,
+                    "value": 29
+                  },
+                  {
+                    "time": 104958.70206489673,
+                    "value": 30
+                  },
+                  {
+                    "time": 105309.7345132743,
+                    "value": 30
+                  },
+                  {
+                    "time": 108469.02654867254,
+                    "value": 31
+                  },
+                  {
+                    "time": 108820.05899705012,
+                    "value": 31
+                  },
+                  {
+                    "time": 111979.35103244835,
+                    "value": 32
+                  },
+                  {
+                    "time": 112330.38348082593,
+                    "value": 32
+                  },
+                  {
+                    "time": 115489.67551622416,
+                    "value": 33
+                  },
+                  {
+                    "time": 115840.70796460174,
+                    "value": 33
+                  },
+                  {
+                    "time": 118999.99999999997,
+                    "value": 34
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "#808080"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 1166.6666666666667,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 2333.3333333333335,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 3500,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 4666.666666666667,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 5833.333333333334,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 7000.000000000001,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 8166.666666666668,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 9333.333333333334,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 10500,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 11666.666666666666,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 12833.333333333332,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 13999.999999999998,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 15166.666666666664,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 16333.33333333333,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 17499.999999999996,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 18666.666666666664,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 19833.333333333332,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 21000,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 22166.666666666668,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 23333.333333333336,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 24500.000000000004,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 25666.66666666667,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 26833.33333333334,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 28000.000000000007,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 29166.666666666675,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 30333.333333333343,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 31500.00000000001,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 32666.66666666668,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 33833.33333333334,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 35000.00000000001,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 36166.66666666667,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 37333.333333333336,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 38500,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 39666.666666666664,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 40833.33333333333,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 41999.99999999999,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 43166.66666666666,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 44333.33333333332,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 45499.999999999985,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 46666.66666666665,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 47833.333333333314,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 48999.99999999998,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 50166.66666666664,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 51333.33333333331,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 52499.99999999997,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 53666.666666666635,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 54833.3333333333,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 55999.99999999996,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 57166.66666666663,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 58333.33333333329,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 59499.999999999956,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 60666.66666666662,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 61833.333333333285,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 62999.99999999995,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 64166.66666666661,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 65333.33333333328,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 66499.99999999994,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 67666.66666666661,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 68833.33333333328,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 69999.99999999996,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 71166.66666666663,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 72333.3333333333,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 73499.99999999997,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 74666.66666666664,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 75833.33333333331,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 76999.99999999999,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 78166.66666666666,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 79333.33333333333,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 80500,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 81666.66666666667,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 82833.33333333334,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 84000.00000000001,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 85166.66666666669,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 86333.33333333336,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 87500.00000000003,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 88666.6666666667,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 89833.33333333337,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 91000.00000000004,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 92166.66666666672,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 93333.33333333339,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 94500.00000000006,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 95666.66666666673,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 96833.3333333334,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 98000.00000000007,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 99166.66666666674,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 100333.33333333342,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 101500.00000000009,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 102666.66666666676,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 103833.33333333343,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 105000.0000000001,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 106166.66666666677,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 107333.33333333344,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 108500.00000000012,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 109666.66666666679,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 110833.33333333346,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 112000.00000000013,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 113166.6666666668,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 114333.33333333347,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 115500.00000000015,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 116666.66666666682,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 117833.33333333349,
+                    "value": "#d8d800"
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 0%)"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 1166.6666666666667,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 2333.3333333333335,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 3500,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 4666.666666666667,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 5833.333333333334,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 7000.000000000001,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 8166.666666666668,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 9333.333333333334,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 10500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 11666.666666666666,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 12833.333333333332,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 13999.999999999998,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 15166.666666666664,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 16333.33333333333,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 17499.999999999996,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 18666.666666666664,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 19833.333333333332,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 21000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 22166.666666666668,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 23333.333333333336,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 24500.000000000004,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 25666.66666666667,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 26833.33333333334,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 28000.000000000007,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 29166.666666666675,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 30333.333333333343,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 31500.00000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 32666.66666666668,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 33833.33333333334,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 35000.00000000001,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 36166.66666666667,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 37333.333333333336,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 38500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 39666.666666666664,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 40833.33333333333,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 41999.99999999999,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 43166.66666666666,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 44333.33333333332,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 45499.999999999985,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 46666.66666666665,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 47833.333333333314,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 48999.99999999998,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 50166.66666666664,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 51333.33333333331,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 52499.99999999997,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 53666.666666666635,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 54833.3333333333,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 55999.99999999996,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 57166.66666666663,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 58333.33333333329,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 59499.999999999956,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 60666.66666666662,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 61833.333333333285,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 62999.99999999995,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 64166.66666666661,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 65333.33333333328,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 66499.99999999994,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 67666.66666666661,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 68833.33333333328,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 69999.99999999996,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 71166.66666666663,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 72333.3333333333,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 73499.99999999997,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 74666.66666666664,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 75833.33333333331,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 76999.99999999999,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 78166.66666666666,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 79333.33333333333,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 80500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 81666.66666666667,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 82833.33333333334,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 84000.00000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 85166.66666666669,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 86333.33333333336,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 87500.00000000003,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 88666.6666666667,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 89833.33333333337,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 91000.00000000004,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 92166.66666666672,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 93333.33333333339,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 94500.00000000006,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 95666.66666666673,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 96833.3333333334,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 98000.00000000007,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 99166.66666666674,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 100333.33333333342,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 101500.00000000009,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 102666.66666666676,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 103833.33333333343,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 105000.0000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 106166.66666666677,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 107333.33333333344,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 108500.00000000012,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 109666.66666666679,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 110833.33333333346,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 112000.00000000013,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 113166.6666666668,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 114333.33333333347,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 115500.00000000015,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 116666.66666666682,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 117833.33333333349,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  }
+                ]
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.085
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Top",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 44 Top.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Top"
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,0,6,5,4,1,5,2,6,3,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1,
+                  "y": 8.5,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 8.5,
+                  "y": 100,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": ",1,, 3,, 6,, 7,, 8,, 10,, 12,, 15,, 18,, 19,\n0, 2, 4, 5,   17, 9, 11, 13-14,    16, 20-23, 24-30, 31-49, 50-113, 114-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 3159.29203539823,
+                    "value": 1
+                  },
+                  {
+                    "time": 3510.324483775811,
+                    "value": 1
+                  },
+                  {
+                    "time": 6669.616519174041,
+                    "value": 2
+                  },
+                  {
+                    "time": 7020.648967551622,
+                    "value": 2
+                  },
+                  {
+                    "time": 10179.941002949852,
+                    "value": 3
+                  },
+                  {
+                    "time": 10530.973451327432,
+                    "value": 3
+                  },
+                  {
+                    "time": 13690.265486725662,
+                    "value": 4
+                  },
+                  {
+                    "time": 14041.297935103243,
+                    "value": 4
+                  },
+                  {
+                    "time": 17200.589970501474,
+                    "value": 5
+                  },
+                  {
+                    "time": 17551.622418879055,
+                    "value": 5
+                  },
+                  {
+                    "time": 20710.914454277285,
+                    "value": 6
+                  },
+                  {
+                    "time": 21061.946902654865,
+                    "value": 6
+                  },
+                  {
+                    "time": 24221.238938053095,
+                    "value": 7
+                  },
+                  {
+                    "time": 24572.271386430675,
+                    "value": 7
+                  },
+                  {
+                    "time": 27731.563421828905,
+                    "value": 8
+                  },
+                  {
+                    "time": 28082.595870206485,
+                    "value": 8
+                  },
+                  {
+                    "time": 31241.887905604715,
+                    "value": 9
+                  },
+                  {
+                    "time": 31592.920353982296,
+                    "value": 9
+                  },
+                  {
+                    "time": 34752.212389380526,
+                    "value": 10
+                  },
+                  {
+                    "time": 35103.24483775811,
+                    "value": 10
+                  },
+                  {
+                    "time": 38262.536873156336,
+                    "value": 11
+                  },
+                  {
+                    "time": 38613.56932153392,
+                    "value": 11
+                  },
+                  {
+                    "time": 41772.861356932146,
+                    "value": 12
+                  },
+                  {
+                    "time": 42123.89380530973,
+                    "value": 12
+                  },
+                  {
+                    "time": 45283.185840707956,
+                    "value": 13
+                  },
+                  {
+                    "time": 45634.21828908554,
+                    "value": 13
+                  },
+                  {
+                    "time": 48793.51032448377,
+                    "value": 14
+                  },
+                  {
+                    "time": 49144.54277286135,
+                    "value": 14
+                  },
+                  {
+                    "time": 52303.83480825958,
+                    "value": 15
+                  },
+                  {
+                    "time": 52654.86725663716,
+                    "value": 15
+                  },
+                  {
+                    "time": 55814.15929203539,
+                    "value": 16
+                  },
+                  {
+                    "time": 56165.19174041297,
+                    "value": 16
+                  },
+                  {
+                    "time": 59324.4837758112,
+                    "value": 17
+                  },
+                  {
+                    "time": 59675.51622418878,
+                    "value": 17
+                  },
+                  {
+                    "time": 62834.80825958701,
+                    "value": 18
+                  },
+                  {
+                    "time": 63185.84070796459,
+                    "value": 18
+                  },
+                  {
+                    "time": 66345.13274336282,
+                    "value": 19
+                  },
+                  {
+                    "time": 66696.1651917404,
+                    "value": 19
+                  },
+                  {
+                    "time": 69855.45722713863,
+                    "value": 20
+                  },
+                  {
+                    "time": 70206.4896755162,
+                    "value": 20
+                  },
+                  {
+                    "time": 73365.78171091444,
+                    "value": 21
+                  },
+                  {
+                    "time": 73716.81415929201,
+                    "value": 21
+                  },
+                  {
+                    "time": 76876.10619469025,
+                    "value": 22
+                  },
+                  {
+                    "time": 77227.13864306782,
+                    "value": 22
+                  },
+                  {
+                    "time": 80386.43067846606,
+                    "value": 23
+                  },
+                  {
+                    "time": 80737.46312684364,
+                    "value": 23
+                  },
+                  {
+                    "time": 83896.75516224187,
+                    "value": 24
+                  },
+                  {
+                    "time": 84247.78761061945,
+                    "value": 24
+                  },
+                  {
+                    "time": 87407.07964601768,
+                    "value": 25
+                  },
+                  {
+                    "time": 87758.11209439526,
+                    "value": 25
+                  },
+                  {
+                    "time": 90917.40412979349,
+                    "value": 26
+                  },
+                  {
+                    "time": 91268.43657817107,
+                    "value": 26
+                  },
+                  {
+                    "time": 94427.7286135693,
+                    "value": 27
+                  },
+                  {
+                    "time": 94778.76106194688,
+                    "value": 27
+                  },
+                  {
+                    "time": 97938.05309734511,
+                    "value": 28
+                  },
+                  {
+                    "time": 98289.08554572269,
+                    "value": 28
+                  },
+                  {
+                    "time": 101448.37758112092,
+                    "value": 29
+                  },
+                  {
+                    "time": 101799.4100294985,
+                    "value": 29
+                  },
+                  {
+                    "time": 104958.70206489673,
+                    "value": 30
+                  },
+                  {
+                    "time": 105309.7345132743,
+                    "value": 30
+                  },
+                  {
+                    "time": 108469.02654867254,
+                    "value": 31
+                  },
+                  {
+                    "time": 108820.05899705012,
+                    "value": 31
+                  },
+                  {
+                    "time": 111979.35103244835,
+                    "value": 32
+                  },
+                  {
+                    "time": 112330.38348082593,
+                    "value": 32
+                  },
+                  {
+                    "time": 115489.67551622416,
+                    "value": 33
+                  },
+                  {
+                    "time": 115840.70796460174,
+                    "value": 33
+                  },
+                  {
+                    "time": 118999.99999999997,
+                    "value": 34
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "#808080"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": -5250,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": -4083.333333333333,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": -2916.666666666666,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": -1749.9999999999993,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": -583.3333333333326,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 583.3333333333342,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 1750.000000000001,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 2916.666666666668,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 4083.333333333335,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 5250.000000000002,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 6416.666666666669,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 7583.333333333336,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 8750.000000000002,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 9916.666666666668,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 11083.333333333334,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 12250,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 13416.666666666666,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 14583.333333333332,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 15749.999999999998,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 16916.666666666664,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 18083.333333333332,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 19250,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 20416.666666666668,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 21583.333333333336,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 22750.000000000004,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 23916.66666666667,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 25083.33333333334,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 26250.000000000007,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 27416.666666666675,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 28583.333333333343,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 29750.00000000001,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 30916.66666666668,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 32083.333333333347,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 33250.000000000015,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 34416.66666666668,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 35583.33333333334,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 36750.00000000001,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 37916.66666666667,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 39083.333333333336,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 40250,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 41416.666666666664,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 42583.33333333333,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 43749.99999999999,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 44916.66666666666,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 46083.33333333332,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 47249.999999999985,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 48416.66666666665,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 49583.333333333314,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 50749.99999999998,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 51916.66666666664,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 53083.33333333331,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 54249.99999999997,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 55416.666666666635,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 56583.3333333333,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 57749.99999999996,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 58916.66666666663,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 60083.33333333329,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 61249.999999999956,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 62416.66666666662,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 63583.333333333285,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 64749.99999999995,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 65916.66666666661,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 67083.33333333328,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 68249.99999999996,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 69416.66666666663,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 70583.3333333333,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 71749.99999999997,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 72916.66666666664,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 74083.33333333331,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 75249.99999999999,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 76416.66666666666,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 77583.33333333333,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 78750,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 79916.66666666667,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 81083.33333333334,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 82250.00000000001,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 83416.66666666669,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 84583.33333333336,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 85750.00000000003,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 86916.6666666667,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 88083.33333333337,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 89250.00000000004,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 90416.66666666672,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 91583.33333333339,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 92750.00000000006,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 93916.66666666673,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 95083.3333333334,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 96250.00000000007,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 97416.66666666674,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 98583.33333333342,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 99750.00000000009,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 100916.66666666676,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 102083.33333333343,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 103250.0000000001,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 104416.66666666677,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 105583.33333333344,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 106750.00000000012,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 107916.66666666679,
+                    "value": "rgb(128, 0, 255)"
+                  },
+                  {
+                    "time": 109083.33333333346,
+                    "value": "rgb(255, 0, 255)"
+                  },
+                  {
+                    "time": 110250.00000000013,
+                    "value": "rgb(255, 0, 0)"
+                  },
+                  {
+                    "time": 111416.6666666668,
+                    "value": "rgb(255, 128, 0)"
+                  },
+                  {
+                    "time": 112583.33333333347,
+                    "value": "#d8d800"
+                  },
+                  {
+                    "time": 113750.00000000015,
+                    "value": "#0e0"
+                  },
+                  {
+                    "time": 114916.66666666682,
+                    "value": "#00d8d8"
+                  },
+                  {
+                    "time": 116083.33333333349,
+                    "value": "rgb(0, 128, 255)"
+                  },
+                  {
+                    "time": 117250.00000000016,
+                    "value": "rgb(32, 64, 255)"
+                  },
+                  {
+                    "time": 118416.66666666683,
+                    "value": "rgb(128, 0, 255)"
+                  }
+                ]
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 0%)"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": -5250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": -4083.333333333333,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": -2916.666666666666,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": -1749.9999999999993,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": -583.3333333333326,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 583.3333333333342,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 1750.000000000001,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 2916.666666666668,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 4083.333333333335,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 5250.000000000002,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 6416.666666666669,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 7583.333333333336,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 8750.000000000002,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 9916.666666666668,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 11083.333333333334,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 12250,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 13416.666666666666,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 14583.333333333332,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 15749.999999999998,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 16916.666666666664,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 18083.333333333332,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 19250,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 20416.666666666668,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 21583.333333333336,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 22750.000000000004,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 23916.66666666667,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 25083.33333333334,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 26250.000000000007,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 27416.666666666675,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 28583.333333333343,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 29750.00000000001,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 30916.66666666668,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 32083.333333333347,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 33250.000000000015,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 34416.66666666668,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 35583.33333333334,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 36750.00000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 37916.66666666667,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 39083.333333333336,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 40250,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 41416.666666666664,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 42583.33333333333,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 43749.99999999999,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 44916.66666666666,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 46083.33333333332,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 47249.999999999985,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 48416.66666666665,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 49583.333333333314,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 50749.99999999998,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 51916.66666666664,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 53083.33333333331,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 54249.99999999997,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 55416.666666666635,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 56583.3333333333,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 57749.99999999996,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 58916.66666666663,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 60083.33333333329,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 61249.999999999956,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 62416.66666666662,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 63583.333333333285,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 64749.99999999995,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 65916.66666666661,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 67083.33333333328,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 68249.99999999996,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 69416.66666666663,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 70583.3333333333,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 71749.99999999997,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 72916.66666666664,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 74083.33333333331,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 75249.99999999999,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 76416.66666666666,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 77583.33333333333,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 78750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 79916.66666666667,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 81083.33333333334,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 82250.00000000001,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 83416.66666666669,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 84583.33333333336,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 85750.00000000003,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 86916.6666666667,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 88083.33333333337,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 89250.00000000004,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 90416.66666666672,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 91583.33333333339,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 92750.00000000006,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 93916.66666666673,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 95083.3333333334,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 96250.00000000007,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 97416.66666666674,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 98583.33333333342,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 99750.00000000009,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 100916.66666666676,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 102083.33333333343,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 103250.0000000001,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 104416.66666666677,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 105583.33333333344,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 106750.00000000012,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 107916.66666666679,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 109083.33333333346,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 110250.00000000013,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 111416.6666666668,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 112583.33333333347,
+                    "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 113750.00000000015,
+                    "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 114916.66666666682,
+                    "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 116083.33333333349,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 117250.00000000016,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                  },
+                  {
+                    "time": 118416.66666666683,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                  }
+                ]
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.085
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "userEditableDescription": "Bottom",
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 44 Bottom.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Bottom"
+              }
+            ]
+          }
+        ]
       }
     ],
     "soundClips": [
