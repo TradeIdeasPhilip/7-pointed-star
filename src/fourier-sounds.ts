@@ -417,6 +417,11 @@ export type RenderTarget = {
   readonly pitch: number;
   /** Multiplies every voice's volume.  See {@link louder}. */
   readonly volume: number;
+  /**
+   * The sound's file name.  A seed for anything random, like where {@link noiseBins} starts in its noise,
+   * so two files of the same circuit, playing at the same time, don't play the same noise.
+   */
+  readonly name: string;
 };
 
 /**
@@ -1147,6 +1152,223 @@ export function louder(factor: number, instrument: Instrument): Instrument {
     instrument(event, { ...target, volume: target.volume * factor });
 }
 
+// MARK: Residues
+
+/**
+ * What the small terms do, together:  every term under {@link settings}`.minShare` in one step, at least one.
+ * An {@link Instrument} hears one term at a time.  A residue hears a whole step's small terms at once, so it can add them up.
+ * Pass one to {@link fourierSounds} as `residue`.  See `development-plans/small-terms-sound.md`.
+ */
+export type Residue = (
+  events: readonly TermEvent[],
+  target: RenderTarget,
+) => void | Promise<void>;
+
+/** A number from 0 to 1 for a string, the same every time.  FNV-1a. */
+function hashToFraction(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  }
+  return (hash >>> 0) / 4294967296;
+}
+
+/**
+ * Wind:  a step's small terms as noise, shaped like their spectrum.  The first try at a residue (2026-12-17).
+ * To the author it sounded like static, so {@link sprinkle} came next.  Kept as a crayon.
+ *
+ * The terms go into bins by `|f|`, `binsPerOctave` bins to an octave, and each bin's share is the sum of its terms'.
+ * Power adds, so the step is as loud as if every term had played on its own:  the loudness follows the motion.
+ * Each bin is white noise through a band-pass, at the pitch {@link hum} would give the bin's middle frequency:
+ * how fast it turns, `octaves` up.  So it speeds up and slows down with Step's easing, and a term that would hum at some pitch makes noise around it.
+ * Clamped to `lowHz` to `highHz`:  terms beyond play at the edge.
+ * Every bin is as loud as a hum of the same share would be (the same RMS).  `level` scales that.
+ * Noise has no direction, so `down` is ignored.
+ * @param q How narrow each band is.  By default the bins just touch:  2.9 for half octaves.  Higher is more whistle, lower more hiss.
+ */
+export function noiseBins({
+  binsPerOctave = 2,
+  q,
+  octaves = settings.humOctaves,
+  lowHz = 150,
+  highHz = 8000,
+  level = 1,
+}: {
+  binsPerOctave?: number;
+  q?: number;
+  octaves?: number;
+  lowHz?: number;
+  highHz?: number;
+  level?: number;
+} = {}): Residue {
+  const width = 2 ** (1 / binsPerOctave);
+  const Q = q ?? Math.sqrt(width) / (width - 1);
+  return (events, target) => {
+    const { context, out } = target;
+    const first = events[0];
+    if (!first) {
+      return;
+    }
+    // Every term in a step shares one sweep, so any of them gives the step's clock:
+    // the fraction u, from 0 where the first turn starts to 1 where the last ends.
+    const count = 32;
+    const times = initializedArray(
+      count + 1,
+      (i) => first.msAtTurn((first.turns * i) / count) / 1000,
+    );
+    const start = times[0];
+    const end = times[count];
+    if (!(end > start)) {
+      return;
+    }
+    /** How many turns per second a term with `|f|` = 1 makes, around point i. */
+    const rateAt = (i: number) => {
+      const before = Math.max(0, i - 1);
+      const after = Math.min(count, i + 1);
+      return (
+        (after - before) / count / Math.max(times[after] - times[before], 1e-4)
+      );
+    };
+    const nyquist = context.sampleRate / 2;
+    const top = Math.min(highHz, nyquist * 0.9);
+    const bins = new Map<number, number>();
+    for (const event of events) {
+      const index = Math.round(Math.log2(event.turns) * binsPerOctave);
+      bins.set(index, (bins.get(index) ?? 0) + event.share);
+    }
+    const seed = hashToFraction(`${target.name} ${first.step}`);
+    const noise = noiseBuffer();
+    for (const [index, share] of bins) {
+      const turns = 2 ** (index / binsPerOctave);
+      const hzAt = (i: number) =>
+        Math.min(
+          top,
+          Math.max(lowHz, turns * rateAt(i) * 2 ** octaves * target.pitch),
+        );
+      const gain =
+        settings.masterGain * Math.sqrt(share) * target.volume * level;
+      // White noise from -1 to 1 has a power of 1/3, spread evenly up to the Nyquist frequency.
+      // A band-pass keeps about (π/2)(f/Q) Hz of it.  This brings the band back to a sine's power, gain² / 2.
+      const gainAt = (hz: number) =>
+        gain * Math.sqrt((3 * Q * nyquist) / (Math.PI * hz));
+      const source = context.createBufferSource();
+      source.buffer = noise;
+      source.loop = true;
+      const filter = context.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = Q;
+      const node = context.createGain();
+      filter.frequency.setValueAtTime(hzAt(0), start);
+      node.gain.setValueAtTime(0, start);
+      for (let i = 1; i <= count; i++) {
+        const hz = hzAt(i);
+        filter.frequency.linearRampToValueAtTime(hz, times[i]);
+        node.gain.linearRampToValueAtTime(
+          i == count ? 0 : gainAt(hz),
+          times[i],
+        );
+      }
+      source.connect(filter).connect(node).connect(out);
+      // Each bin starts somewhere else in the noise, so the bins don't line up with each other, or with another file's.
+      const offset = ((seed + index * 0.6180339887) % 1) * noise.duration;
+      source.start(start, offset);
+      source.stop(end + 0.01);
+    }
+  };
+}
+
+/**
+ * The small terms on the same instrument, slowed down to a few voices you can follow.
+ * The second try at a residue (2026-12-17), after {@link noiseBins} sounded like static.
+ *
+ * A step's small terms, sorted by `|f|`, are cut into `voices` groups of about the same share.  Each group becomes one made-up term:
+ * - Its share is the group's total, so the step is about as loud as its motion.
+ * - It turns the way most of its share turns, so ↕ voices keep a direction.
+ * - It turns only a few times.  The fastest group turns `maxTurnsPerSecond`, the others in proportion to their frequency, at least once.
+ *   Each turns at least once more than the group below, so no two play the same rhythm.
+ * - It follows the step's own clock, so it speeds up and slows down with Step, and ends with the step, like a real term.
+ * - Slower groups play lower:  group i is `semitones[i]` from the instrument's pitch.  Octaves by default, so they can't clash.
+ * @param instrument Usually the one playing the big terms, so the switch is hard to hear.
+ */
+export function sprinkle(
+  instrument: Instrument,
+  {
+    voices = 3,
+    maxTurnsPerSecond = 1,
+    semitones = [-12, 0, 12],
+  }: {
+    voices?: number;
+    maxTurnsPerSecond?: number;
+    semitones?: readonly number[];
+  } = {},
+): Residue {
+  return async (events, target) => {
+    const first = events[0];
+    if (!first) {
+      return;
+    }
+    const sorted = [...events].sort((a, b) => a.turns - b.turns);
+    const total = sum(sorted.map((event) => event.share));
+    const count = Math.min(voices, sorted.length);
+    const groups = initializedArray(count, (): TermEvent[] => []);
+    let running = 0;
+    for (const event of sorted) {
+      const index = Math.min(
+        count - 1,
+        Math.floor(((running + event.share / 2) / total) * count),
+      );
+      groups[index].push(event);
+      running += event.share;
+    }
+    const filled = groups.filter((group) => group.length > 0);
+    /** Each group's frequency:  the share-weighted average of log |f|. */
+    const frequencies = filled.map((group) => {
+      const share = sum(group.map((event) => event.share));
+      return 2 ** (sum(group.map((e) => e.share * Math.log2(e.turns))) / share);
+    });
+    const seconds = (first.msAtTurn(first.turns) - first.msAtTurn(0)) / 1000;
+    const scale = Math.min(
+      1,
+      (maxTurnsPerSecond * seconds) / frequencies[frequencies.length - 1],
+    );
+    /** Center the semitones when there are fewer groups than voices. */
+    const shift = Math.floor((voices - filled.length) / 2);
+    let previousTurns = 0;
+    for (const [i, group] of filled.entries()) {
+      const turns = Math.max(
+        1,
+        Math.round(frequencies[i] * scale),
+        previousTurns + 1,
+      );
+      previousTurns = turns;
+      const share = sum(group.map((event) => event.share));
+      const downShare = sum(
+        group.filter((event) => event.down).map((event) => event.share),
+      );
+      const down = downShare > share / 2;
+      const like = group.find((event) => event.down == down)!;
+      const made: TermEvent = {
+        step: first.step,
+        rank: Math.min(...group.map((event) => event.rank)),
+        frequency: Math.sign(like.frequency) * turns,
+        share,
+        phase: 0,
+        turns,
+        down,
+        stepStartMs: first.stepStartMs,
+        stepEndMs: first.stepEndMs,
+        msAtTurn: (x) => first.msAtTurn((first.turns * x) / turns),
+      };
+      const semitone =
+        semitones[Math.min(i + shift, semitones.length - 1)] ?? 0;
+      await instrument(made, {
+        ...target,
+        pitch: target.pitch * 2 ** (semitone / 12),
+      });
+    }
+  };
+}
+
 /** Ready-made instruments, to try first.  Also on the console:  `philDebug.qd_sounds.kit`. */
 export const kit = {
   /** ↕ Marimba, four notes per turn. */
@@ -1200,6 +1422,12 @@ export type FourierSoundsOptions = {
    * Positive is later:  the clip starts that far into the scene.  After that, move the clip in the Visual Editor.
    */
   readonly offsetMs?: number;
+  /**
+   * What the terms under {@link settings}`.minShare` do, together, one step at a time:  {@link noiseBins}, for example.
+   * By default they make no sound, as before 2026-12-17, and a step of only small terms is silent.
+   * The terms at or above `minShare` play with the instrument, as always, so turning this on changes nothing that already plays.
+   */
+  readonly residue?: Residue;
 };
 
 /**
@@ -1226,18 +1454,40 @@ export async function fourierSounds(
     }
   }
   const fileName = soundFileName({ name, chapter });
-  const events = termEvents(circuit).filter(
-    (event) => event.share >= settings.minShare,
+  const all = termEvents(circuit);
+  const events = all.filter((event) => event.share >= settings.minShare);
+  /** The small terms, by step, if there's a residue to play them. */
+  const smallBySteps = options.residue
+    ? Map.groupBy(
+        all.filter((event) => event.share < settings.minShare),
+        (event) => event.step,
+      )
+    : new Map<number, TermEvent[]>();
+  const smallCount = sum(
+    [...smallBySteps.values()].map((small) => small.length),
   );
-  if (events.length == 0) {
+  if (events.length + smallCount == 0) {
     return `${fileName}:  no terms to play.`;
   }
   const lengthMs =
-    Math.max(...events.map((event) => event.stepEndMs)) + settings.tailMs;
+    Math.max(
+      ...events.map((event) => event.stepEndMs),
+      ...[...smallBySteps.values()].flat().map((event) => event.stepEndMs),
+    ) + settings.tailMs;
   const { url, made } = await soundFile(fileName, force, () =>
     render(fileName, lengthMs, async (context, out) => {
+      const target: RenderTarget = {
+        context,
+        out,
+        pitch: 1,
+        volume: 1,
+        name: fileName,
+      };
       for (const event of events) {
-        await instrument(event, { context, out, pitch: 1, volume: 1 });
+        await instrument(event, target);
+      }
+      for (const small of smallBySteps.values()) {
+        await options.residue?.(small, target);
       }
     }),
   );
@@ -1248,8 +1498,12 @@ export async function fourierSounds(
       ? { startMsIntoClip: -offsetMs }
       : { startMsIntoScene: offsetMs }),
   });
+  const residue =
+    smallCount > 0
+      ? ` + ${smallCount} small terms in ${smallBySteps.size} steps (${[...smallBySteps.keys()].join(", ")})`
+      : "";
   const file = made
-    ? `made, ${events.length} terms, ${(lengthMs / 1000).toFixed(1)} s`
+    ? `made, ${events.length} terms${residue}, ${(lengthMs / 1000).toFixed(1)} s`
     : "kept the file";
   return `${fileName}:  ${file}, ${placed}.`;
 }
@@ -1362,6 +1616,10 @@ philDebug.qd_sounds = {
     whoosh,
     shepard,
     sirenWhistle,
+  },
+  residues: {
+    noiseBins,
+    sprinkle,
   },
   instruments: {
     onTurns,

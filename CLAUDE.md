@@ -125,6 +125,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Phase is ignored, frequency 0 skipped.  Checked headless against `ColoredAnimations.frameAt()`.  Works on Lazy Star Circuits too.
   Voices make one sound per turn, at its end:  `sample()`, `bell`, `drum`, `cymbal808`, `sirenWhistle()` (spins up onto each turn's end, then down until the next:  no dead air, `kit.siren`).  ↕ voices have an up and a down version:  `arpeggio()`, `glide`, `whoosh`, `chip`, `shepard`.
   `settings.downWhen`, f > 0 by the author's choice, picks "down".  f > 0 turns clockwise on screen, the way 0 → 1 goes.
+  Terms under `settings.minShare` (0.1%) are silent, unless `fourierSounds()` gets a `residue`:  it hears a whole step's small terms at once.  `sprinkle(instrument)` is a few slow voices on the same instrument, each a group of small terms of about the same share, octaves apart (Scratch 44).  `noiseBins()`, band-passed noise, sounded like static.
   Instruments pick voices:  `onTurns()`, `hum`, `tone()`, and choosers `byFrequency`, `byStep`, `firstSteps`, `firstRanks`, `auto`, `both`, `octave`, `louder`.  `kit` has ready-made ones.
   Sounds are files in the voiceover folder (2026-12-12), 32-bit float mono WAV like a take:  `<video key> [<chapter>] <name>.wav` (`soundFileName()`).  Pass `chapter: scene`, so a copied script makes its own files.
   `soundFile(fileName, force, make)` makes a file only if it's missing, or when forced, then `addLocalFile()` (`local:` URL) and `provide()`, so a remade file plays at once.
@@ -359,7 +360,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   - `3d-projection.md`:  projecting paths and wireframes as vectors, never a rendered texture.  Camera, clipping, hidden parts, surfaces, and a flat earth that rolls up into a globe.  Discussion only, no code yet.
   - `circuit-editor.md`:  choosing a circuit one vertex at a time, and what to draw when the result is several loops.  Not started.  Nothing blocks it since library 0.7.3.
   - `editor-panels.md`:  our own tools in the Visual Editor.  Starts with what exists, what we want in priority order, and why.  Then the library brainstorm.
-  - `small-terms-sound.md`:  sound for the many small terms that `settings.minShare` silences, like Scratch 42's last step.  The K biggest are real, the rest go in bins.  Not started.
+  - `small-terms-sound.md`:  sound for the many small terms that `settings.minShare` silences, like Scratch 42's last step.  `noiseBins()` sounded like static; `sprinkle()` is the second try, below the cutoff only.
   - `term-ordering.md`:  the author's tricks for ordering Fourier terms, from the hexagram videos in random-svg-tests, with commits and videos.
     Which ones Term Groups can already say, and what the others need.
 

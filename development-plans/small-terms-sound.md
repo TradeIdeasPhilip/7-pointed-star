@@ -1,6 +1,26 @@
 # Sound for the small terms
 
-Written 2026-12-16, after Scratch 42 (№42).  Not started.  The author wants to come back to this soon.
+Written 2026-12-16, after Scratch 42 (№42).
+
+## Status, 2026-12-17
+
+The first try is in, for Scratch 44:  `noiseBins()`, kind 3 below, passed to `fourierSounds()` as `residue`.
+- The line is still `settings.minShare`, not K per step.  Everything that played before plays the same, and only the silent terms become noise.  The simplest place to start.
+- Bins by `|f|`, half an octave each, touching (Q 2.9).  Each bin's pitch is what `hum` would give its middle frequency, so it follows Step's easing.  Clamped to 150 Hz to 8 kHz.
+- Each bin is as loud as a hum of its share (the same RMS), by the band-pass's noise bandwidth, (π/2)(f/Q).  `level` scales it.
+- Each file starts its noise somewhere else, seeded by its name:  Scratch 44's two circuits are the same circuit, at the same times.
+- `fourierSounds()`'s line says how many small terms played, and in which steps.  A step with a few small terms under its big ones gets a little wind too.
+- Not heard yet when written.  Knobs:  `level`, `q` (higher whistles, lower hisses), `octaves` (higher is brighter), `binsPerOctave`.
+
+The author's verdict:  "It just sounds like noise.  Almost like static or white noise.  Can we get the instruments playing much more slowly."
+So, the same day, `sprinkle(instrument)`, kind 1, though not random:
+- The step's small terms, sorted by `|f|`, cut into `voices` groups (3) of about the same share.  Each group is one made-up `TermEvent`, played by the real instrument.
+- Its share is the group's total.  Its direction is the one with more share.  It follows the step's clock and ends with the step.
+- Few turns:  the fastest group `maxTurnsPerSecond` (1), the others in proportion, at least 1, and each at least one more than the group below.
+  For Scratch 44's last step, about 3 s, that's 1, 2 and 3 turns:  with an arpeggio, about 8 notes a second.
+- Pitch by group, slow to fast:  `semitones`, -12, 0 and 12 by default.  Octaves can't clash.
+- Not heard yet when written.  Knobs:  `voices`, `maxTurnsPerSecond`, `semitones`.  And `louder()` around the instrument, if the step sounds too loud or too soft.
+
 
 ## The problem
 
@@ -58,7 +78,7 @@ No existing voice changes.
 
 ## Questions to settle when we start
 
-- K fixed, or "real until the real terms hold some share of the step"?
+- K fixed, or "real until the real terms hold some share of the step"?  (The first try uses `minShare` as the line.)
 - Does a step with only a few terms get a residue at all?  (Probably no bins at all, and nothing changes.)
 - The pause after a step:  does the residue stop with the motion, like everything else?  Probably.
 - Check it on Scratch 42's circuits, whose last group was silent.

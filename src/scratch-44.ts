@@ -1,7 +1,7 @@
 import { interpolateColor, Showable, TimedKeyframe } from "canvas-recorder-lib";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { LazyStarCircuit } from "./lazy-star-circuit";
-import { fourierSounds, kit, soundButtons } from "./fourier-sounds";
+import { fourierSounds, kit, soundButtons, sprinkle } from "./fourier-sounds";
 import { root } from "./console-support";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
 import { philDebug } from "canvas-recorder-lib/src/utility";
@@ -79,12 +79,16 @@ async function scratch44Sounds(scene: Showable, force: boolean) {
     await fourierSounds(bottom, kit.glockenspielUpDown, {
       chapter: scene,
       force,
+      // The terms under settings.minShare, the whole last step (114-1023), were silent.
+      // Now they're a few slow voices on the same instrument.  noiseBins() sounded like static.
+      residue: sprinkle(kit.glockenspielUpDown),
     }),
   );
   lines.push(
     await fourierSounds(top, kit.marimbaUpDown, {
       chapter: scene,
       force,
+      residue: sprinkle(kit.marimbaUpDown),
     }),
   );
   return lines;

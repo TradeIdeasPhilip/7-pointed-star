@@ -3306,7 +3306,7 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-16 18-16-39.180.wav"
 → Scratch 44
 → → Min Duration
 TypeScript: 5000
-Current:    119000
+Current:    120000
 → → Background
   [deleted]
 → → Night Sky

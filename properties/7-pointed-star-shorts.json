@@ -27744,7 +27744,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 119000
+            "value": 120000
           }
         ],
         "components": [
