@@ -3333,7 +3333,7 @@ Current:    120000
   top8.fourierLineWidthSchedule.set(0.085);
   top8.referenceLineWidthSchedule.set(0);
   top8.userEditableDescription = "Top";
-  top8.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 44 Top.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Top"}];
+  top8.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 44 Top.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Top","lengthMs":120000}];
   scratch44.replaceableComponents!.push(top8);
 → → Bottom
   [added]
@@ -3350,36 +3350,40 @@ Current:    120000
   bottom8.fourierLineWidthSchedule.set(0.085);
   bottom8.referenceLineWidthSchedule.set(0);
   bottom8.userEditableDescription = "Bottom";
-  bottom8.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 44 Bottom.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom"}];
+  bottom8.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 44 Bottom.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom","lengthMs":120000}];
   scratch44.replaceableComponents!.push(bottom8);
 → Scratch 45
 → → Min Duration
 TypeScript: 5000
-Current:    150000
+Current:    102500
 → → Background
   [deleted]
-→ → Tessellating Triangles
+→ → Night Sky
   [added]
-  const tessellatingTriangles13 = new TessellatingTriangles({ description: "Tessellating Triangles" });
-  tessellatingTriangles13.upColorSchedule.set("rgb(0% 0% 0%)");
-  tessellatingTriangles13.downColorSchedule.set("hsl(0deg 0% 14%)");
-  tessellatingTriangles13.sideLengthSchedule.set(1.5);
-  scratch45.replaceableComponents!.push(tessellatingTriangles13);
+  const nightSky10 = new NightSky({ description: "Night Sky" });
+  nightSky10.topColorSchedule.set([{"time":0,"value":"midnightblue"},{"time":42000,"value":"black"},{"time":84000,"value":"black"}]);
+  nightSky10.bottomColorSchedule.set([{"time":0,"value":"hsl(240deg 64% 33%)"},{"time":42000,"value":"midnightblue"},{"time":84000,"value":"hsl(240deg 64% 13%)"}]);
+  nightSky10.starCountSchedule.set([{"time":0,"value":100},{"time":84000,"value":200}]);
+  nightSky10.starSizeSchedule.set([{"time":0,"value":1},{"time":84000,"value":1.75}]);
+  nightSky10.seedSchedule.set(":-)");
+  scratch45.replaceableComponents!.push(nightSky10);
 → → Top Fourier
   [added]
   const topFourier12 = new LazyStarCircuit({ description: "Top Fourier" });
   topFourier12.circuitSchedule.set("0,2,6,4,1,6,3,5,1,3,0,5,2,4,0");
   topFourier12.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":5,"height":5});
   topFourier12.referenceRectSchedule.set({"x":6.3,"y":2.8,"width":2,"height":2});
-  topFourier12.termGroupsSchedule.set("0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68, 69-1023");
-  topFourier12.stepSchedule.set([{"time":0,"value":0},{"time":150000,"value":19}]);
+  topFourier12.termGroupsSchedule.set("0,  ,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68, 69-1023");
+  topFourier12.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
   topFourier12.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
-  topFourier12.circleColorSchedule.set("rgb(32, 64, 255)");
+  topFourier12.circleColorSchedule.set("rgb(12.55% 25.1% 100% / 0%)");
   topFourier12.thinStarColorSchedule.set("#0e0");
   topFourier12.fatStarColorSchedule.set("rgb(255, 0, 0)");
+  topFourier12.fillColorSchedule.set("rgb(0% 93.33% 0% / 33%)");
   topFourier12.fourierLineWidthSchedule.set(0.075);
   topFourier12.referenceLineWidthSchedule.set(0.04);
   topFourier12.userEditableDescription = "Top Fourier";
+  topFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Top Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Top Fourier"}];
   scratch45.replaceableComponents!.push(topFourier12);
 → → Middle Fourier
   [added]
@@ -3387,15 +3391,17 @@ Current:    150000
   middleFourier11.circuitSchedule.set("0,2,6,4,1,6,3,1,5,0,3,5,2,4,0");
   middleFourier11.fourierRectSchedule.set({"x":3.5,"y":5.5,"width":5,"height":5});
   middleFourier11.referenceRectSchedule.set({"x":0.8,"y":8.1,"width":2,"height":2});
-  middleFourier11.termGroupsSchedule.set("0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, 46-69, 70-1023");
-  middleFourier11.stepSchedule.set([{"time":0,"value":0},{"time":150000,"value":19}]);
+  middleFourier11.termGroupsSchedule.set(" , 0,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, 46-69, 70-1023");
+  middleFourier11.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
   middleFourier11.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
-  middleFourier11.circleColorSchedule.set("#d8d800");
+  middleFourier11.circleColorSchedule.set("rgb(84.71% 84.71% 0% / 0%)");
   middleFourier11.thinStarColorSchedule.set("#00d8d8");
   middleFourier11.fatStarColorSchedule.set("rgb(255, 0, 255)");
+  middleFourier11.fillColorSchedule.set("rgb(100% 0% 100% / 33%)");
   middleFourier11.fourierLineWidthSchedule.set(0.075);
   middleFourier11.referenceLineWidthSchedule.set(0.04);
   middleFourier11.userEditableDescription = "Middle Fourier";
+  middleFourier11.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Middle Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Middle Fourier"}];
   scratch45.replaceableComponents!.push(middleFourier11);
 → → Bottom Fourier
   [added]
@@ -3403,14 +3409,16 @@ Current:    150000
   bottomFourier12.circuitSchedule.set("0,2,6,4,1,3,6,1,5,0,3,5,2,4,0");
   bottomFourier12.fourierRectSchedule.set({"x":0.5,"y":10.5,"width":5,"height":5});
   bottomFourier12.referenceRectSchedule.set({"x":6.3,"y":13.3,"width":2,"height":2});
-  bottomFourier12.termGroupsSchedule.set("0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, 43-64, 65-1023");
-  bottomFourier12.stepSchedule.set([{"time":0,"value":0},{"time":150000,"value":19}]);
+  bottomFourier12.termGroupsSchedule.set(" ,  , 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, 43-64, 65-1023");
+  bottomFourier12.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
   bottomFourier12.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
-  bottomFourier12.circleColorSchedule.set("rgb(128, 0, 255)");
+  bottomFourier12.circleColorSchedule.set("rgb(50.2% 0% 100% / 0%)");
   bottomFourier12.thinStarColorSchedule.set("rgb(255, 128, 0)");
+  bottomFourier12.fillColorSchedule.set("rgb(100% 50.2% 0% / 33%)");
   bottomFourier12.fourierLineWidthSchedule.set(0.075);
   bottomFourier12.referenceLineWidthSchedule.set(0.04);
   bottomFourier12.userEditableDescription = "Bottom Fourier";
+  bottomFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Bottom Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom Fourier"}];
   scratch45.replaceableComponents!.push(bottomFourier12);
 → → Top Label
   [added]
@@ -3425,26 +3433,33 @@ Current:    150000
   textFormat11.nameScalar.value = "2x";
   topLabel3.replaceableComponents!.push(textFormat11);
   const textSpan39 = new TextSpanComponent({ description: "Text Span" });
-  textSpan39.contentSchedule.set("#627622\nbackward\n88% in sync");
+  textSpan39.contentSchedule.set("Drums");
   textSpan39.styleSchedule.set("2x");
   topLabel3.replaceableComponents!.push(textSpan39);
+  const handwritingEffect20 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
+  handwritingEffect20.progressSchedule.set([{"time":500,"value":0},{"time":3500,"value":1}]);
+  topLabel3.replaceableComponents!.push(handwritingEffect20);
   scratch45.replaceableComponents!.push(topLabel3);
 → → Middle Label
   [added]
   const middleLabel3 = new MultiTextComponent({ description: "Middle Label" });
   middleLabel3.positionSchedule.set({"x":1.75,"y":5.9});
   middleLabel3.widthSchedule.set(2.5);
-  middleLabel3.heightSchedule.set(5);
+  middleLabel3.heightSchedule.set(2.1);
   middleLabel3.widthModeScalar.value = "scale";
+  middleLabel3.heightModeScalar.value = "scale";
   middleLabel3.userEditableDescription = "Middle Label";
   const textFormat12 = new TextFormatComponent({ description: "Text Format" });
   textFormat12.colorSchedule.set("rgb(255, 0, 255)");
   textFormat12.nameScalar.value = "3x";
   middleLabel3.replaceableComponents!.push(textFormat12);
   const textSpan40 = new TextSpanComponent({ description: "Text Span" });
-  textSpan40.contentSchedule.set("#516078\nforward\n87% in sync");
+  textSpan40.contentSchedule.set("Glock-\nenspiel");
   textSpan40.styleSchedule.set("3x");
   middleLabel3.replaceableComponents!.push(textSpan40);
+  const handwritingEffect21 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
+  handwritingEffect21.progressSchedule.set([{"time":4500,"value":0},{"time":7500,"value":1}]);
+  middleLabel3.replaceableComponents!.push(handwritingEffect21);
   scratch45.replaceableComponents!.push(middleLabel3);
 → → Bottom Label
   [added]
@@ -3459,7 +3474,10 @@ Current:    150000
   textFormat13.nameScalar.value = "7x";
   bottomLabel3.replaceableComponents!.push(textFormat13);
   const textSpan41 = new TextSpanComponent({ description: "Text Span" });
-  textSpan41.contentSchedule.set("#887995\nbackward\n86% in sync");
+  textSpan41.contentSchedule.set("Marimba");
   textSpan41.styleSchedule.set("7x");
   bottomLabel3.replaceableComponents!.push(textSpan41);
+  const handwritingEffect22 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
+  handwritingEffect22.progressSchedule.set([{"time":8500,"value":0},{"time":11500,"value":1}]);
+  bottomLabel3.replaceableComponents!.push(handwritingEffect22);
   scratch45.replaceableComponents!.push(bottomLabel3);

@@ -531,6 +531,8 @@ export function commit(...changes: Change[]): string {
 
 // MARK: ToCommit
 
+type Name = string | [from: string, to: string];
+
 /**
  * Collects changes for {@link commit}, for a script that builds them in a loop.
  * `add()` takes what {@link change} takes, so a value's type is checked against its schedule's, and the editor can suggest fields.
@@ -549,6 +551,37 @@ export class ToCommit {
     return this;
   }
   /**
+   *
+   * @param from Copy the property values from here.
+   * @param to Copy to property values into here.
+   * @param names The name of each property to copy.
+   * If the property has different names provide an array with the "from" name followed by the "to" name.
+   */
+  copy(from: Showable, to: Showable, ...names: [Name, ...Name[]]) {
+    names.forEach((name) => {
+      const [sourceName, destinationName] =
+        typeof name === "string" ? [name, name] : name;
+      const source = from.schedules?.find(
+        ({ description }) => description == sourceName,
+      )?.schedule;
+      if (!source) {
+        throw new Error(
+          `${from.userEditableDescription ?? from.description} does not have a ${sourceName} property.`,
+        );
+      }
+      const destination = to.schedules?.find(
+        ({ description }) => description == destinationName,
+      );
+      if (!destination) {
+        throw new Error(
+          `${to.userEditableDescription ?? to.description} does not have a ${destinationName} property.`,
+        );
+      }
+      this.#changes.push({ keyframes: source, schedule: destination });
+    });
+    return this;
+  }
+  /**
    * {@link commit} everything added:  all or nothing.
    * @returns What {@link commit} returns, like "2 changed, 1 the same.", for a button's result line.
    */
@@ -564,7 +597,8 @@ export class ToCommit {
  * A plain number is a share of the time left over, after the fixed times.  `{ type: "ms", value }` is a fixed time.
  */
 export type SimpleRequest =
-  number | { readonly type: "ms" | "remainder"; readonly value: number };
+  | number
+  | { readonly type: "ms" | "remainder"; readonly value: number };
 
 export type FitScheduleInputs = {
   /** Where the first pause starts.  Defaults to 0. */
@@ -631,7 +665,9 @@ export function fitSchedule(
   for (const request of all) {
     const { type, value } =
       typeof request == "number"
-        ? { type: "remainder", value: request }
+        ? request == 0
+          ? { type: "ms", value: 0 }
+          : { type: "remainder", value: request }
         : request;
     if (!(isFinite(value) && value >= 0)) {
       console.error(request, inputs);
@@ -645,14 +681,24 @@ export function fitSchedule(
       sharesRequested += value;
     }
   }
-  const msLeft = endTime - startTime - msRequested;
-  if (msLeft < 0) {
-    throw new Error(
-      `fitSchedule():  the fixed times add up to ${msRequested} ms, but there are only ${endTime - startTime} ms.`,
-    );
-  }
   /** With no shares, what's left over goes unused, after the last pause. */
-  const msPerShare = sharesRequested == 0 ? 0 : msLeft / sharesRequested;
+  const msPerShare =
+    sharesRequested == 0
+      ? 0
+      : (() => {
+          const msLeft = endTime - startTime - msRequested;
+          if (msLeft < 0) {
+            // We only check if something is shared.
+            // If nothing is shared, we assume that the user didn't want to enter anything.
+            // TODO change the interface so that endTime is optional.
+            // We will check at runtime to make sure that field is present if required.
+            throw new Error(
+              `fitSchedule():  the fixed times add up to ${msRequested} ms, but there are only ${endTime - startTime} ms.`,
+            );
+          }
+          return msLeft / sharesRequested;
+        })();
+
   const ms = (request: SimpleRequest) =>
     typeof request == "number"
       ? request * msPerShare

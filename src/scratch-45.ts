@@ -7,10 +7,11 @@ import {
   positiveModulo,
 } from "phil-lib/misc";
 import { allEqual } from "./utility";
-import { dump } from "./quick-and-dirty-support";
+import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { LazyStarCircuit } from "./lazy-star-circuit";
-import { parseTermGroups } from "canvas-recorder-lib";
+import { parseTermGroups, Showable } from "canvas-recorder-lib";
 import { FourierTerm } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
+import { fourierSounds, kit, soundButtons } from "./fourier-sounds";
 
 /**
  *
@@ -162,6 +163,7 @@ function allBilateralSymmetry<
 /**
  *
  * @returns A list of the groups that have just one term.
+ * (The list stops as soon as the first component runs out of single term groups.)
  * Organized so you can see which terms might be running at the same time.
  */
 function simpleGroups() {
@@ -192,8 +194,63 @@ function simpleGroups() {
     .toArray();
 }
 
+function setTimes() {
+  const components = dump({ className: LazyStarCircuit, assertMin: 1 });
+  const maxStep = allEqual(
+    components.map(
+      (component) =>
+        parseTermGroups(component.termGroupsSchedule.at(0)).groups.length,
+    ),
+  );
+  const newSchedule = fitSchedule({
+    endTime: -Infinity,
+    maxStep,
+    defaultPauseBefore: { type: "ms", value: 1_000 },
+    defaultShowTime: { type: "ms", value: 4_000 },
+    pauseBefore: [0, 0, 0],
+  });
+  const toCommit = new ToCommit();
+  components.forEach((component) =>
+    toCommit.add(component.stepSchedule, newSchedule),
+  );
+  toCommit.commit();
+  return newSchedule.at(-1)!.time;
+}
+
 philDebug.scratch45 = {
   hasBilateralSymmetry,
   allBilateralSymmetry,
   simpleGroups,
+  setTimes,
 };
+
+// Copied from scratch 42
+async function scratch45Sounds(scene: Showable, force: boolean) {
+  const lines: string[] = [];
+  const [top, middle, bottom] = dump({
+    from: scene,
+    className: LazyStarCircuit,
+    assertMin: 3,
+    assertMax: 3,
+  });
+  lines.push(
+    await fourierSounds(top, kit.drums, {
+      chapter: scene,
+      force,
+    }),
+  );
+  lines.push(
+    await fourierSounds(middle, kit.glockenspielUpDown, {
+      chapter: scene,
+      force,
+    }),
+  );
+  lines.push(
+    await fourierSounds(bottom, kit.marimbaUpDown, {
+      chapter: scene,
+      force,
+    }),
+  );
+  return lines;
+}
+soundButtons({ video: "shorts", chapter: "Scratch 45" }, scratch45Sounds);
