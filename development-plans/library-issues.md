@@ -136,6 +136,23 @@ The numbers aren't reused, so `circuit-editor.md`'s "item 15" still means the sa
 Found 2026-12-16 in Shorts Scratch 43:  the GUI froze for a few seconds at a time.  The author caught one in a Performance trace:  a major GC, 3.5 s, almost all of it marking Blink's C++ heap.
 It started because global memory (V8 plus Blink) reached its 7.2 GB limit, while V8's old generation held only 158 MB.  What the rest of the 7.2 GB is isn't known yet.
 
+Not a blocker:  the author moved on to other slides.  A good stress test to pick up some day.
+
+**What the author saw (2026-12-16 to 12-18).**  That tab had been through a lot, so none of this is a controlled result.  Replicate it first.
+- The freezes seemed to need two things at once:  DevTools open, and one of Scratch 43's inside-out, zoomed-in Star Circuits selected in the Visual Editor.  Neither alone, as far as the author noticed.
+- The same session had a lot of console work, and a saved Performance trace.  DevTools itself used over 1 GB.  Closing it didn't change the page's memory.
+- The tab's renderer used 3.8 GB.  It stayed there after a refresh, and on a simple slide.
+- Then that tab stopped pausing at all:  breakpoints, `debugger;`, and pause on exceptions were all ignored, even `debugger` typed on the console.
+  Deactivate breakpoints was off, and closing and reopening DevTools didn't help.  The same video in a new tab paused fine.  The old tab was closed, so it can't be examined.
+- Possibly related, possibly not:  item 54 (fixed here), item 55, and DevTools itself (the console keeps everything logged alive, and async stack traces are recorded every frame).
+
+**To replicate,** each in a fresh tab, with Chrome's Task Manager showing the tab's memory:
+1. Scratch 43, playing, nothing selected, DevTools closed.  Then with DevTools open.  Then with a Star Circuit selected.  Then both.
+2. Repeat at the commit before the item 54 fix, to see how much of it that was.
+3. With DevTools open, a Performance recording with Memory checked, while the freeze happens.
+4. The Shorts alone vs. the menu page:  how much of the 3.8 GB is just loading the video?  The suspect is the decoded sound, every source kept as 48 kHz float, about 650 MB or more for an hour of chapters.
+5. After a freeze, check that `debugger` on the console still pauses.
+
 54. **The cache inside `termsToParametricFunction()` never forgets.**  Each function it returns keeps a `Map` from `t` to a point, and never removes anything.
    - `fourier-shared.ts` says so:  while a dot grows into the first curve, `t` is scaled by how far it has grown, which changes every frame, so every frame adds new entries.
    - Our copy, `getFrameRules()` in `src/colored-fourier.ts`, keeps its functions until Term Groups changes.  In Scratch 43, step 0 added 2,500 entries a frame, about 85 MB each time that step played, for each Star Circuit.

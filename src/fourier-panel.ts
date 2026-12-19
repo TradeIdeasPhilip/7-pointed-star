@@ -567,7 +567,9 @@ export function fourierStepPanel(component: SteppedFourier): EditorPanel {
       `${terms.length} terms at ${(timeInMs / 1000).toFixed(2)} s, largest first.  ` +
         `The row number is the rank, the number Term Groups uses.  Term Groups:  ${JSON.stringify(termGroups)}`,
     );
-    console.table(termsTable(terms, termGroups));
+    // This table was getting big and it was in the way.
+    // Typically I copy this to a temporary variable then use slice() then send just the slice to a table.
+    console.log(termsTable(terms, termGroups));
     return `${terms.length} terms sent to the console.`;
   }
 
