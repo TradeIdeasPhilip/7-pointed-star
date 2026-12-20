@@ -3355,7 +3355,7 @@ Current:    120000
 → Scratch 45
 → → Min Duration
 TypeScript: 5000
-Current:    102500
+Current:    103500
 → → Background
   [deleted]
 → → Night Sky
@@ -3365,7 +3365,7 @@ Current:    102500
   nightSky10.bottomColorSchedule.set([{"time":0,"value":"hsl(240deg 64% 33%)"},{"time":42000,"value":"midnightblue"},{"time":84000,"value":"hsl(240deg 64% 13%)"}]);
   nightSky10.starCountSchedule.set([{"time":0,"value":100},{"time":84000,"value":200}]);
   nightSky10.starSizeSchedule.set([{"time":0,"value":1},{"time":84000,"value":1.75}]);
-  nightSky10.seedSchedule.set(":-)");
+  nightSky10.seedSchedule.set("Geolocate me.");
   scratch45.replaceableComponents!.push(nightSky10);
 → → Top Fourier
   [added]
@@ -3383,7 +3383,7 @@ Current:    102500
   topFourier12.fourierLineWidthSchedule.set(0.075);
   topFourier12.referenceLineWidthSchedule.set(0.04);
   topFourier12.userEditableDescription = "Top Fourier";
-  topFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Top Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Top Fourier"}];
+  topFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Top Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Top Fourier","lengthMs":103500}];
   scratch45.replaceableComponents!.push(topFourier12);
 → → Middle Fourier
   [added]
@@ -3401,7 +3401,7 @@ Current:    102500
   middleFourier11.fourierLineWidthSchedule.set(0.075);
   middleFourier11.referenceLineWidthSchedule.set(0.04);
   middleFourier11.userEditableDescription = "Middle Fourier";
-  middleFourier11.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Middle Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Middle Fourier"}];
+  middleFourier11.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Middle Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Middle Fourier","lengthMs":103500}];
   scratch45.replaceableComponents!.push(middleFourier11);
 → → Bottom Fourier
   [added]
@@ -3418,7 +3418,7 @@ Current:    102500
   bottomFourier12.fourierLineWidthSchedule.set(0.075);
   bottomFourier12.referenceLineWidthSchedule.set(0.04);
   bottomFourier12.userEditableDescription = "Bottom Fourier";
-  bottomFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Bottom Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom Fourier"}];
+  bottomFourier12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 45 Bottom Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom Fourier","lengthMs":103500}];
   scratch45.replaceableComponents!.push(bottomFourier12);
 → → Top Label
   [added]

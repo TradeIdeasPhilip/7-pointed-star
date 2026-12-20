@@ -30210,7 +30210,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 102500
+            "value": 103500
           }
         ],
         "components": [
@@ -30284,7 +30284,7 @@
               {
                 "description": "Seed",
                 "type": "string",
-                "value": ":-)"
+                "value": "Geolocate me."
               }
             ]
           },
@@ -30545,7 +30545,8 @@
               {
                 "source": "local:7-pointed-star-shorts Scratch 45 Top Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Top Fourier"
+                "notes": "♪ fourier-sounds Top Fourier",
+                "lengthMs": 103500
               }
             ]
           },
@@ -30806,7 +30807,8 @@
               {
                 "source": "local:7-pointed-star-shorts Scratch 45 Middle Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Middle Fourier"
+                "notes": "♪ fourier-sounds Middle Fourier",
+                "lengthMs": 103500
               }
             ]
           },
@@ -31062,7 +31064,8 @@
               {
                 "source": "local:7-pointed-star-shorts Scratch 45 Bottom Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Bottom Fourier"
+                "notes": "♪ fourier-sounds Bottom Fourier",
+                "lengthMs": 103500
               }
             ]
           },

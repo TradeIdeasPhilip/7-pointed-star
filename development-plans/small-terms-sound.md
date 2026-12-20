@@ -21,6 +21,36 @@ So, the same day, `sprinkle(instrument)`, kind 1, though not random:
 - Pitch by group, slow to fast:  `semitones`, -12, 0 and 12 by default.  Octaves can't clash.
 - Not heard yet when written.  Knobs:  `voices`, `maxTurnsPerSecond`, `semitones`.  And `louder()` around the instrument, if the step sounds too loud or too soft.
 
+The author used it in Scratch 44 (№44, published) and wasn't crazy about it:  "The frequency suddenly seemed to drop a lot for the last two steps.
+I could clearly hear very low frequencies, like at the beginning of the demo.  The output frequency was discontinuous, initially going up and up then suddenly we change modes and the frequency drops by a lot."
+
+## Status, 2026-12-19:  `capped()`, the third try
+
+What the author heard in Scratch 45 (drums, glockenspiel ↕, marimba ↕, three circuits, 4 s steps):
+- Step 16 was the most the ear could take apart:  "continuous without being rhythmic", bells and thumps, "like being in an arcade or casino and all of the machines are going off at once".
+  Measured:  5 or 6 terms per circuit, `|f|` 12 to 22, up to 5.6 turns a second, 21 to 27 turns a second per circuit.
+- Steps 17 to 19 sounded about the same, the drums a little quieter and more distorted.  Up to 24 terms, up to 14 turns a second, up to 190 turns a second per circuit.
+- Step 20 (954 terms, every one under `minShare`) was quiet again.
+- "It's tempting to freeze the sound at what I heard at step 16."
+
+The author's rule:  "top out somewhere and use frequencies near or at the cutoff point when the actual frequencies are too high.
+If I were to mix a low frequency in with a lot of high frequencies, then the low frequency should play like normal, and the high frequencies should be capped and binned and fixed."
+
+So `capped(instrument)`, an `Ensemble`:  it hears every term of a step, small ones included, in place of an instrument.  The arithmetic is `planCapped()` in `src/capped-terms.ts`, pure, so Node can check it.
+- The cap is 6 turns a second.  A term at or under it plays as it is.
+- The slots are every whole number of turns from 60% of the cap to the cap:  14 to 23 in a 4 s step.
+  The faster terms, fastest first, take the slots from the top down, and around again:  one fast term plays at the cap, many spread evenly.  This is the author's first idea, bins and modulo, with the order kept.
+- Same rhythm and direction, one voice, shares added.  Then the smallest voice joins its nearest neighbor until there are 6.
+- No pitch changes.
+
+The first try at this pinned everything to one curve that leveled off at the cap.  On Scratch 45's step 20 that made two loud voices at 24 turns, up and down at once:  a steady pulse, not an arcade.  So the slots.
+
+Checked in Node on Scratch 45's real terms (the table is in the conversation of 2026-12-19, not saved):
+- Steps 0 to 16 are exactly as before.
+- Steps 17 to 20 are 6 voices each, at different rhythms between 15 and 23 turns, about 28 turns a second per circuit.  Step 20 is about 1% per voice, louder than step 16's 0.6%, as its motion is bigger.
+- Two low terms mixed with 300 high ones:  the low ones play as they are, and the high ones become four voices from 16 to 22 turns.
+Not heard yet when written.  Knobs:  `maxTurnsPerSecond`, `bandFrom`, `maxVoices`.
+
 
 ## The problem
 

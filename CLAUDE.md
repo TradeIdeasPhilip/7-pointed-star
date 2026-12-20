@@ -125,7 +125,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Phase is ignored, frequency 0 skipped.  Checked headless against `ColoredAnimations.frameAt()`.  Works on Lazy Star Circuits too.
   Voices make one sound per turn, at its end:  `sample()`, `bell`, `drum`, `cymbal808`, `sirenWhistle()` (spins up onto each turn's end, then down until the next:  no dead air, `kit.siren`).  ↕ voices have an up and a down version:  `arpeggio()`, `glide`, `whoosh`, `chip`, `shepard`.
   `settings.downWhen`, f > 0 by the author's choice, picks "down".  f > 0 turns clockwise on screen, the way 0 → 1 goes.
-  Terms under `settings.minShare` (0.1%) are silent, unless `fourierSounds()` gets a `residue`:  it hears a whole step's small terms at once.  `sprinkle(instrument)` is a few slow voices on the same instrument, each a group of small terms of about the same share, octaves apart (Scratch 44).  `noiseBins()`, band-passed noise, sounded like static.
+  Terms under `settings.minShare` (0.1%) are silent, unless `fourierSounds()` gets a `residue`:  it hears a whole step's small terms at once.  `sprinkle(instrument)` (Scratch 44) slowed them to a few voices, and the drop was easy to hear.  `noiseBins()` sounded like static.
+  Better:  `capped(instrument)`, an `Ensemble`, passed in place of the instrument.  It hears every term of a step, so no residue and no `minShare`.  Terms up to 6 turns a second play as they are; faster ones take slots just under the cap; never more than 6 voices (Scratch 45, 2026-12-19).
   Instruments pick voices:  `onTurns()`, `hum`, `tone()`, and choosers `byFrequency`, `byStep`, `firstSteps`, `firstRanks`, `auto`, `both`, `octave`, `louder`.  `kit` has ready-made ones.
   Sounds are files in the voiceover folder (2026-12-12), 32-bit float mono WAV like a take:  `<video key> [<chapter>] <name>.wav` (`soundFileName()`).  Pass `chapter: scene`, so a copied script makes its own files.
   `soundFile(fileName, force, make)` makes a file only if it's missing, or when forced, then `addLocalFile()` (`local:` URL) and `provide()`, so a remade file plays at once.
@@ -135,6 +136,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   The folder comes from the library's `dev/voice/folder.ts` (`rememberedFolder()`, `canWrite()`).  After a reload the clips are ⚠ until 🔓.  Since library 0.8.11 that only stops a save of the part where they play.
   Every clip a script adds has notes starting "♪ fourier-sounds".  `clearSounds()` removes only those, never the voiceover, and leaves the files.  `philDebug.qd_sounds` on the console:  `events()`, `play()` (after a button press), `clear()`, `kit`, `settings`.
   Everything is mono (item 47), so no panning yet.
+- `src/capped-terms.ts`:  `planCapped()`, the arithmetic for `capped()`, pure so Node can check it on real circuits.  The author's rules for busy steps are at its top:  freeze at about Scratch 45's step 16.
 - `src/euler-circuits.ts`:  graph math only, no imports, so Node can run it.  Hand picked circuits (`GROUPED_7`, `INTERLEAVED_7`), the search, the duplicate filter.
   Node only strips types, so this file (and `scripts/`) can't use enums or constructor parameter properties.  `erasableSyntaxOnly` in tsconfig enforces that.
 - `src/star-path.ts`:  circuit → `PathShape`, plus a record of which commands came from which edge.  Those records say where each color starts and stops.
@@ -360,7 +362,7 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   - `3d-projection.md`:  projecting paths and wireframes as vectors, never a rendered texture.  Camera, clipping, hidden parts, surfaces, and a flat earth that rolls up into a globe.  Discussion only, no code yet.
   - `circuit-editor.md`:  choosing a circuit one vertex at a time, and what to draw when the result is several loops.  Not started.  Nothing blocks it since library 0.7.3.
   - `editor-panels.md`:  our own tools in the Visual Editor.  Starts with what exists, what we want in priority order, and why.  Then the library brainstorm.
-  - `small-terms-sound.md`:  sound for the many small terms that `settings.minShare` silences, like Scratch 42's last step.  `noiseBins()` sounded like static; `sprinkle()` is the second try, below the cutoff only.
+  - `small-terms-sound.md`:  sound for the many small terms that `settings.minShare` silences, like Scratch 42's last step.  `noiseBins()` sounded like static, `sprinkle()` dropped to slow rhythms, `capped()` is the third try.
   - `term-ordering.md`:  the author's tricks for ordering Fourier terms, from the hexagram videos in random-svg-tests, with commits and videos.
     Which ones Term Groups can already say, and what the others need.
 

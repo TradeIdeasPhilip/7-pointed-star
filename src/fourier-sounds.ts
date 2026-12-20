@@ -58,6 +58,7 @@ import {
 import { addLocalFile } from "canvas-recorder-lib/src/local-files";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { initializedArray, sum } from "phil-lib/misc";
+import { type CapOptions, planCapped } from "./capped-terms";
 import { root, saveOutsideChanges } from "./console-support";
 import { addButtons, type Target, videoKey } from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
@@ -1278,8 +1279,37 @@ export function noiseBins({
 }
 
 /**
+ * One made-up term that stands for several from the same step:  it turns `turns` times, on the step's own clock, with their total share.
+ * Every term in a step shares one sweep, so it speeds up and slows down with Step, and ends with the step, like a real term.
+ * For {@link sprinkle} and {@link capped}.
+ * @param down Which way it turns.  At least one of `terms` should turn that way, for the sign of its frequency.
+ */
+function standIn(
+  terms: readonly TermEvent[],
+  turns: number,
+  down: boolean,
+): TermEvent {
+  const first = terms[0];
+  const like = terms.find((event) => event.down == down) ?? first;
+  return {
+    step: first.step,
+    rank: Math.min(...terms.map((event) => event.rank)),
+    frequency: Math.sign(like.frequency) * turns,
+    share: sum(terms.map((event) => event.share)),
+    phase: 0,
+    turns,
+    down,
+    stepStartMs: first.stepStartMs,
+    stepEndMs: first.stepEndMs,
+    msAtTurn: (x) => first.msAtTurn((first.turns * x) / turns),
+  };
+}
+
+/**
  * The small terms on the same instrument, slowed down to a few voices you can follow.
  * The second try at a residue (2026-12-17), after {@link noiseBins} sounded like static.
+ * The author used it in Scratch 44 (№44) and wasn't crazy about it:  the last two steps suddenly dropped to slow rhythms, "like at the beginning of the demo".
+ * {@link capped} came next.  Kept as a crayon.
  *
  * A step's small terms, sorted by `|f|`, are cut into `voices` groups of about the same share.  Each group becomes one made-up term:
  * - Its share is the group's total, so the step is about as loud as its motion.
@@ -1345,20 +1375,7 @@ export function sprinkle(
       const downShare = sum(
         group.filter((event) => event.down).map((event) => event.share),
       );
-      const down = downShare > share / 2;
-      const like = group.find((event) => event.down == down)!;
-      const made: TermEvent = {
-        step: first.step,
-        rank: Math.min(...group.map((event) => event.rank)),
-        frequency: Math.sign(like.frequency) * turns,
-        share,
-        phase: 0,
-        turns,
-        down,
-        stepStartMs: first.stepStartMs,
-        stepEndMs: first.stepEndMs,
-        msAtTurn: (x) => first.msAtTurn((first.turns * x) / turns),
-      };
+      const made = standIn(group, turns, downShare > share / 2);
       const semitone =
         semitones[Math.min(i + shift, semitones.length - 1)] ?? 0;
       await instrument(made, {
@@ -1366,6 +1383,57 @@ export function sprinkle(
         pitch: target.pitch * 2 ** (semitone / 12),
       });
     }
+  };
+}
+
+// MARK: Ensembles
+
+/**
+ * Plays a whole step at once, every term, small ones included, so it can gather them.  Made by {@link capped}.
+ * Pass it to {@link fourierSounds} in place of an {@link Instrument}.  It needs no residue, and {@link settings}`.minShare` doesn't apply.
+ */
+export type Ensemble = {
+  /** @returns How many voices it played, for the console. */
+  readonly playStep: (
+    events: readonly TermEvent[],
+    target: RenderTarget,
+  ) => number | Promise<number>;
+};
+
+/**
+ * Every term of a step on `instrument`, never busier than the ear can follow.  The third try at the small terms (2026-12-19), from Scratch 45.
+ * - A term at or under `maxTurnsPerSecond` plays as it is, so the slow steps don't change, and a low term mixed in with high ones plays like normal.
+ * - A faster term moves to a slot just under the cap:  the fastest to the top slot, the rest spread down a band and around again.
+ *   So the rhythm keeps rising, then levels off, with several rhythms at once, never one.
+ * - Terms on the same rhythm add their shares, the small ones too, and the smallest voices join their neighbors until there are `maxVoices`.
+ * The arithmetic, and the author's rules, are in `capped-terms.ts`.  The defaults freeze each step at about Scratch 45's step 16.
+ *
+ * `fourierSounds(top, capped(kit.drums), { chapter: scene, force })`.
+ */
+export function capped(
+  instrument: Instrument,
+  options: CapOptions = {},
+): Ensemble {
+  return {
+    async playStep(events, target) {
+      const first = events[0];
+      if (!first) {
+        return 0;
+      }
+      const sweepSeconds =
+        (first.msAtTurn(first.turns) - first.msAtTurn(0)) / 1000;
+      const voices = planCapped(events, sweepSeconds, options);
+      for (const voice of voices) {
+        const [only] = voice.terms;
+        // A term that plays as it is keeps its own rank and phase.
+        const event =
+          voice.terms.length == 1 && only.turns == voice.turns
+            ? only
+            : standIn(voice.terms, voice.turns, voice.down);
+        await instrument(event, target);
+      }
+      return voices.length;
+    },
   };
 }
 
@@ -1426,6 +1494,7 @@ export type FourierSoundsOptions = {
    * What the terms under {@link settings}`.minShare` do, together, one step at a time:  {@link noiseBins}, for example.
    * By default they make no sound, as before 2026-12-17, and a step of only small terms is silent.
    * The terms at or above `minShare` play with the instrument, as always, so turning this on changes nothing that already plays.
+   * Not with an {@link Ensemble}, which plays every term already.
    */
   readonly residue?: Residue;
 };
@@ -1438,7 +1507,7 @@ export type FourierSoundsOptions = {
  */
 export async function fourierSounds(
   circuit: StarCircuit,
-  instrument: Instrument,
+  instrument: Instrument | Ensemble,
   options: FourierSoundsOptions = {},
 ): Promise<string> {
   const { chapter, force = false, offsetMs = 0 } = options;
@@ -1455,7 +1524,20 @@ export async function fourierSounds(
   }
   const fileName = soundFileName({ name, chapter });
   const all = termEvents(circuit);
-  const events = all.filter((event) => event.share >= settings.minShare);
+  const ensemble = typeof instrument == "function" ? undefined : instrument;
+  const perTerm = typeof instrument == "function" ? instrument : silent;
+  if (ensemble && options.residue) {
+    throw new Error(
+      "fourierSounds():  an Ensemble plays every term already.  Leave out the residue.",
+    );
+  }
+  /** For an ensemble, every term, by step. */
+  const ensembleSteps = ensemble
+    ? Map.groupBy(all, (event) => event.step)
+    : new Map<number, TermEvent[]>();
+  const events = ensemble
+    ? []
+    : all.filter((event) => event.share >= settings.minShare);
   /** The small terms, by step, if there's a residue to play them. */
   const smallBySteps = options.residue
     ? Map.groupBy(
@@ -1466,14 +1548,16 @@ export async function fourierSounds(
   const smallCount = sum(
     [...smallBySteps.values()].map((small) => small.length),
   );
-  if (events.length + smallCount == 0) {
+  const playing = ensemble
+    ? all
+    : [...events, ...[...smallBySteps.values()].flat()];
+  if (playing.length == 0) {
     return `${fileName}:  no terms to play.`;
   }
   const lengthMs =
-    Math.max(
-      ...events.map((event) => event.stepEndMs),
-      ...[...smallBySteps.values()].flat().map((event) => event.stepEndMs),
-    ) + settings.tailMs;
+    Math.max(...playing.map((event) => event.stepEndMs)) + settings.tailMs;
+  /** How many voices the ensemble played. */
+  let voiceCount = 0;
   const { url, made } = await soundFile(fileName, force, () =>
     render(fileName, lengthMs, async (context, out) => {
       const target: RenderTarget = {
@@ -1483,8 +1567,14 @@ export async function fourierSounds(
         volume: 1,
         name: fileName,
       };
+      if (ensemble) {
+        for (const stepEvents of ensembleSteps.values()) {
+          voiceCount += await ensemble.playStep(stepEvents, target);
+        }
+        return;
+      }
       for (const event of events) {
-        await instrument(event, target);
+        await perTerm(event, target);
       }
       for (const small of smallBySteps.values()) {
         await options.residue?.(small, target);
@@ -1502,8 +1592,11 @@ export async function fourierSounds(
     smallCount > 0
       ? ` + ${smallCount} small terms in ${smallBySteps.size} steps (${[...smallBySteps.keys()].join(", ")})`
       : "";
+  const terms = ensemble
+    ? `${all.length} terms as ${voiceCount} voices in ${ensembleSteps.size} steps`
+    : `${events.length} terms${residue}`;
   const file = made
-    ? `made, ${events.length} terms${residue}, ${(lengthMs / 1000).toFixed(1)} s`
+    ? `made, ${terms}, ${(lengthMs / 1000).toFixed(1)} s`
     : "kept the file";
   return `${fileName}:  ${file}, ${placed}.`;
 }
@@ -1594,7 +1687,7 @@ philDebug.qd_sounds = {
    * Needs permission to write already, from any sound button this session:  the console isn't a click.
    */
   play(
-    instrument: Instrument = kit.marimbaUpDown,
+    instrument: Instrument | Ensemble = kit.marimbaUpDown,
     circuit: StarCircuit = selectedStarCircuit(),
   ) {
     fourierSounds(circuit, instrument, {
@@ -1620,6 +1713,9 @@ philDebug.qd_sounds = {
   residues: {
     noiseBins,
     sprinkle,
+  },
+  ensembles: {
+    capped,
   },
   instruments: {
     onTurns,

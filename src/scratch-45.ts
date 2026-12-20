@@ -11,7 +11,7 @@ import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { parseTermGroups, Showable } from "canvas-recorder-lib";
 import { FourierTerm } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
-import { fourierSounds, kit, soundButtons } from "./fourier-sounds";
+import { capped, fourierSounds, kit, soundButtons } from "./fourier-sounds";
 
 /**
  *
@@ -225,6 +225,8 @@ philDebug.scratch45 = {
 };
 
 // Copied from scratch 42
+// capped() (2026-12-19):  steps 0 to 16 play as before.  Steps 17 to 19 were as busy as 16, and step 20 (954 small terms) was silent.
+// Now each of them is six voices, 15 to 23 turns, about as busy as step 16.  Remake sounds to hear it.
 async function scratch45Sounds(scene: Showable, force: boolean) {
   const lines: string[] = [];
   const [top, middle, bottom] = dump({
@@ -234,19 +236,19 @@ async function scratch45Sounds(scene: Showable, force: boolean) {
     assertMax: 3,
   });
   lines.push(
-    await fourierSounds(top, kit.drums, {
+    await fourierSounds(top, capped(kit.drums), {
       chapter: scene,
       force,
     }),
   );
   lines.push(
-    await fourierSounds(middle, kit.glockenspielUpDown, {
+    await fourierSounds(middle, capped(kit.glockenspielUpDown), {
       chapter: scene,
       force,
     }),
   );
   lines.push(
-    await fourierSounds(bottom, kit.marimbaUpDown, {
+    await fourierSounds(bottom, capped(kit.marimbaUpDown), {
       chapter: scene,
       force,
     }),
