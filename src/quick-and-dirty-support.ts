@@ -545,19 +545,19 @@ type Name = string | [from: string, to: string];
  */
 export class ToCommit {
   readonly #changes: Change[] = [];
-  /** @param keyframes The whole new schedule, or one value for all time, as in {@link change}. */
-  add<T>(schedule: Schedule<T>, keyframes: T | readonly TimedKeyframe<T>[]) {
-    this.#changes.push(change(schedule, keyframes));
+  /** @param source The whole new schedule, or one value for all time, as in {@link change}. */
+  add<T>(destination: Schedule<T>, source: T | readonly TimedKeyframe<T>[]) {
+    this.#changes.push(change(destination, source));
     return this;
   }
   /**
    *
-   * @param from Copy the property values from here.
    * @param to Copy to property values into here.
+   * @param from Copy the property values from here.
    * @param names The name of each property to copy.
    * If the property has different names provide an array with the "from" name followed by the "to" name.
    */
-  copy(from: Showable, to: Showable, ...names: [Name, ...Name[]]) {
+  copy(to: Showable, from: Showable, ...names: [Name, ...Name[]]) {
     names.forEach((name) => {
       const [sourceName, destinationName] =
         typeof name === "string" ? [name, name] : name;
