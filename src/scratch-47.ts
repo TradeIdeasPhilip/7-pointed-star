@@ -79,3 +79,20 @@ async function scratch47Sounds(scene: Showable, force: boolean) {
   return lines;
 }
 soundButtons({ video: "shorts", chapter: "Scratch 47" }, scratch47Sounds);
+
+// Grab all symmetric items and list them here.
+
+// Grab the next one and do an 8 pack
+// woodblock and marimba.
+// and *sprinkle* at the end.
+
+// 3 at once.
+// The bottom two that are very symmetric
+// and the next normal symmetric .
+// One instrument at a time.
+// One step from the first simple one, 
+//   then one step from the normal one,
+//   then one step from the other simple one,
+//   then another step from the normal one.
+// Repeat until done.
+
