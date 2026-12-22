@@ -577,7 +577,7 @@ export class ToCommit {
           `${to.userEditableDescription ?? to.description} does not have a ${destinationName} property.`,
         );
       }
-      this.#changes.push({ keyframes: source, schedule: destination });
+      this.#changes.push({ keyframes: [...source], schedule: destination });
     });
     return this;
   }

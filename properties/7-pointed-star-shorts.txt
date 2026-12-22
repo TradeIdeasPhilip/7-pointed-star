@@ -3857,3 +3857,143 @@ Current:    [{"source":"local:7-pointed-star-shorts 2026-12-21 21-43-59.793.wav"
   startStartStart3.referenceLineWidthSchedule.set(0);
   startStartStart3.userEditableDescription = "start start start";
   scratch49.replaceableComponents!.push(startStartStart3);
+→ Scratch 50
+→ → Min Duration
+TypeScript: 5000
+Current:    72000
+→ → Background
+  [deleted]
+→ → Freaky Dots
+  [added]
+  const freakyDots7 = new FreakyDots({ description: "Freaky Dots" });
+  freakyDots7.centerSchedule.set([{"time":0,"value":{"x":9,"y":16}},{"time":72000,"value":{"x":9,"y":0}}]);
+  freakyDots7.densitySchedule.set(3);
+  freakyDots7.dotSizeSchedule.set(0.1);
+  freakyDots7.seedSchedule.set("Freaky Dots");
+  scratch50.replaceableComponents!.push(freakyDots7);
+→ → end end end
+  [added]
+  const endEndEnd4 = new LazyStarCircuit({ description: "end end end" });
+  endEndEnd4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  endEndEnd4.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":3,"height":3});
+  endEndEnd4.zoomSchedule.set([{"time":51305.3892215569,"value":4.5,"easeAfter":"ease"},{"time":53245.50898203594,"value":1}]);
+  endEndEnd4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  endEndEnd4.termGroupsSchedule.set(", , , 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, 1, 2, 3");
+  endEndEnd4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  endEndEnd4.thinStarColorSchedule.set("transparent");
+  endEndEnd4.fatStarColorSchedule.set("#00d8d8");
+  endEndEnd4.fourierLineWidthSchedule.set(0.06);
+  endEndEnd4.referenceLineWidthSchedule.set(0);
+  endEndEnd4.userEditableDescription = "end end end";
+  endEndEnd4.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 50 end end end.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds end end end"}];
+  scratch50.replaceableComponents!.push(endEndEnd4);
+→ → start end end
+  [added]
+  const startEndEnd4 = new LazyStarCircuit({ description: "start end end" });
+  startEndEnd4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  startEndEnd4.fourierRectSchedule.set({"x":4.5,"y":0.5,"width":3,"height":3});
+  startEndEnd4.zoomSchedule.set([{"time":51582.54918733962,"value":4.5,"easeAfter":"ease"},{"time":53522.66894781866,"value":1}]);
+  startEndEnd4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  startEndEnd4.termGroupsSchedule.set("1, , , 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, , 2, 3");
+  startEndEnd4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  startEndEnd4.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndEnd4.thinStarColorSchedule.set("transparent");
+  startEndEnd4.fatStarColorSchedule.set("#00d8d8");
+  startEndEnd4.fourierLineWidthSchedule.set(0.06);
+  startEndEnd4.referenceLineWidthSchedule.set(0);
+  startEndEnd4.userEditableDescription = "start end end";
+  scratch50.replaceableComponents!.push(startEndEnd4);
+→ → end start end
+  [added]
+  const endStartEnd4 = new LazyStarCircuit({ description: "end start end" });
+  endStartEnd4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  endStartEnd4.fourierRectSchedule.set({"x":1.5,"y":4.5,"width":3,"height":3});
+  endStartEnd4.zoomSchedule.set([{"time":51859.70915312234,"value":4.5,"easeAfter":"ease"},{"time":53799.828913601385,"value":1}]);
+  endStartEnd4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  endStartEnd4.termGroupsSchedule.set(", 2, , 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, 1, , 3");
+  endStartEnd4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  endStartEnd4.thinStarColorSchedule.set("transparent");
+  endStartEnd4.fillColorSchedule.set("rgb(100% 100% 0% / 33%)");
+  endStartEnd4.fourierLineWidthSchedule.set(0.06);
+  endStartEnd4.referenceLineWidthSchedule.set(0);
+  endStartEnd4.userEditableDescription = "end start end";
+  scratch50.replaceableComponents!.push(endStartEnd4);
+→ → start start end
+  [added]
+  const startStartEnd4 = new LazyStarCircuit({ description: "start start end" });
+  startStartEnd4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  startStartEnd4.fourierRectSchedule.set({"x":5.5,"y":4.5,"width":3,"height":3});
+  startStartEnd4.zoomSchedule.set([{"time":52136.86911890506,"value":4.5,"easeAfter":"ease"},{"time":54076.9888793841,"value":1}]);
+  startStartEnd4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  startStartEnd4.termGroupsSchedule.set("1, 2, , 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, , , 3");
+  startStartEnd4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  startStartEnd4.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartEnd4.thinStarColorSchedule.set("transparent");
+  startStartEnd4.fillColorSchedule.set("rgb(100% 100% 0% / 33%)");
+  startStartEnd4.fourierLineWidthSchedule.set(0.06);
+  startStartEnd4.referenceLineWidthSchedule.set(0);
+  startStartEnd4.userEditableDescription = "start start end";
+  scratch50.replaceableComponents!.push(startStartEnd4);
+→ → end end start
+  [added]
+  const endEndStart4 = new LazyStarCircuit({ description: "end end start" });
+  endEndStart4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  endEndStart4.fourierRectSchedule.set({"x":0.5,"y":8.5,"width":3,"height":3});
+  endEndStart4.zoomSchedule.set([{"time":52414.02908468778,"value":4.5,"easeAfter":"ease"},{"time":54354.14884516683,"value":1}]);
+  endEndStart4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  endEndStart4.termGroupsSchedule.set(", , 3, 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, 1, 2,");
+  endEndStart4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  endEndStart4.thinStarColorSchedule.set("transparent");
+  endEndStart4.fatStarColorSchedule.set("#00d8d8");
+  endEndStart4.fourierLineWidthSchedule.set(0.06);
+  endEndStart4.referenceLineWidthSchedule.set(0);
+  endEndStart4.userEditableDescription = "end end start";
+  scratch50.replaceableComponents!.push(endEndStart4);
+→ → start end start
+  [added]
+  const startEndStart4 = new LazyStarCircuit({ description: "start end start" });
+  startEndStart4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  startEndStart4.fourierRectSchedule.set({"x":4.5,"y":8.5,"width":3,"height":3});
+  startEndStart4.zoomSchedule.set([{"time":52691.1890504705,"value":4.5,"easeAfter":"ease"},{"time":54631.308810949544,"value":1}]);
+  startEndStart4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  startEndStart4.termGroupsSchedule.set("1, , 3, 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, , 2,");
+  startEndStart4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  startEndStart4.circleColorSchedule.set("rgb(255, 128, 0)");
+  startEndStart4.thinStarColorSchedule.set("transparent");
+  startEndStart4.fatStarColorSchedule.set("#00d8d8");
+  startEndStart4.fourierLineWidthSchedule.set(0.06);
+  startEndStart4.referenceLineWidthSchedule.set(0);
+  startEndStart4.userEditableDescription = "start end start";
+  scratch50.replaceableComponents!.push(startEndStart4);
+→ → end start start
+  [added]
+  const endStartStart4 = new LazyStarCircuit({ description: "end start start" });
+  endStartStart4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  endStartStart4.fourierRectSchedule.set({"x":1.5,"y":12.5,"width":3,"height":3});
+  endStartStart4.zoomSchedule.set([{"time":52968.349016253225,"value":4.5,"easeAfter":"ease"},{"time":54908.46877673227,"value":1}]);
+  endStartStart4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  endStartStart4.termGroupsSchedule.set(", 2, 3, 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, 1, ,");
+  endStartStart4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  endStartStart4.thinStarColorSchedule.set("transparent");
+  endStartStart4.fillColorSchedule.set("rgb(100% 100% 0% / 33%)");
+  endStartStart4.fourierLineWidthSchedule.set(0.06);
+  endStartStart4.referenceLineWidthSchedule.set(0);
+  endStartStart4.userEditableDescription = "end start start";
+  scratch50.replaceableComponents!.push(endStartStart4);
+→ → start start start
+  [added]
+  const startStartStart4 = new LazyStarCircuit({ description: "start start start" });
+  startStartStart4.circuitSchedule.set("0,1,2,4,5,6,1,3,4,6,0,2,3,5,0");
+  startStartStart4.fourierRectSchedule.set({"x":5.5,"y":12.5,"width":3,"height":3});
+  startStartStart4.zoomSchedule.set([{"time":53245.50898203594,"value":4.5,"easeAfter":"ease"},{"time":55185.628742514986,"value":1}]);
+  startStartStart4.referenceRectSchedule.set({"x":20,"y":20,"height":1,"width":1});
+  startStartStart4.termGroupsSchedule.set("1, 2, 3, 4, 5 6, 7 8, 9 10, 11-13, 14-16, 17-23, 24-40, 41-, 0, , ,");
+  startStartStart4.stepSchedule.set([{"time":0,"value":0},{"time":3880.239520958084,"value":1},{"time":4311.377245508982,"value":1},{"time":8191.616766467067,"value":2},{"time":8622.754491017964,"value":2},{"time":12502.994011976049,"value":3},{"time":12934.131736526946,"value":3},{"time":16814.37125748503,"value":4},{"time":17245.508982035928,"value":4},{"time":21125.74850299401,"value":5},{"time":21556.88622754491,"value":5},{"time":25437.125748502993,"value":6},{"time":25868.263473053892,"value":6},{"time":29748.502994011975,"value":7},{"time":30179.640718562874,"value":7},{"time":34059.88023952096,"value":8},{"time":34491.017964071856,"value":8},{"time":38371.25748502994,"value":9},{"time":38802.39520958084,"value":9},{"time":42682.63473053893,"value":10},{"time":43113.77245508983,"value":10},{"time":46994.011976047914,"value":11},{"time":47425.14970059881,"value":11},{"time":51305.3892215569,"value":12},{"time":55185.628742514986,"value":12},{"time":59065.86826347307,"value":13},{"time":59497.00598802397,"value":13},{"time":63377.24550898206,"value":14},{"time":63808.38323353296,"value":14},{"time":67688.62275449104,"value":15},{"time":68119.76047904193,"value":15},{"time":72000.00000000001,"value":16}]);
+  startStartStart4.circleColorSchedule.set("rgb(255, 128, 0)");
+  startStartStart4.thinStarColorSchedule.set("transparent");
+  startStartStart4.fillColorSchedule.set("rgb(100% 100% 0% / 33%)");
+  startStartStart4.fourierLineWidthSchedule.set(0.06);
+  startStartStart4.referenceLineWidthSchedule.set(0);
+  startStartStart4.userEditableDescription = "start start start";
+  startStartStart4.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 50 start start start.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds start start start"}];
+  scratch50.replaceableComponents!.push(startStartStart4);

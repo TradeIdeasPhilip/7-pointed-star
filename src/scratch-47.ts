@@ -82,9 +82,10 @@ soundButtons({ video: "shorts", chapter: "Scratch 47" }, scratch47Sounds);
 
 // Grab all symmetric items and list them to /data/lazy-circuit-bilateral.txt.
 
-// Grab the next one and do an 8 pack
-// woodblock and marimba.
-// and *sprinkle* at the end.
+// Find the one with a really big term with frequency 1 and do an 8 pack
+// Defer that one big step as long as possible
+// Zoom in because the shapes will be small.
+// Zoom out when we display the big term.
 
 // 3 at once.
 // The bottom two that are very symmetric
