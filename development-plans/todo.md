@@ -1,8 +1,12 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-19.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-21.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-21
+
+- `following(voice)` in `fourier-sounds.ts`, the arithmetic in `motion-curve.ts`:  the small terms as the picture moves, a background and an accent on each spike.  Scratch 48.
 
 ## Done 2026-12-19
 
@@ -58,7 +62,7 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 ## Small
 
-- Sound for the small terms ([small-terms-sound.md](small-terms-sound.md)):  `noiseBins()` sounded like static, `sprinkle()` dropped to slow rhythms.  `capped()` is in Scratch 45.  Listen and tune.
+- Sound for the small terms ([small-terms-sound.md](small-terms-sound.md)):  `noiseBins()` sounded like static, `sprinkle()` dropped to slow rhythms, `capped()` worked in №45.  `following()` is in Scratch 48.  Listen and tune.
 - `scratch39Sounds()` in `scratch-39.ts` (2026-12-14):  it searches for "Top Fourier", "Middle Fourier" and "Bottom Fourier" as `StarCircuit`, but `scratch39()` works on Lazy Star Circuits.
   If they all have the default name, as in Scratch 37, the search throws.  Name them, or do as `scratch37Sounds()` does:  find all three, and give each sound a `name`.
   Its 250 ms comment about Top's woodblock is left over from Scratch 36.

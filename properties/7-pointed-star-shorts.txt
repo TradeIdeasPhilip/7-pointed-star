@@ -3601,7 +3601,7 @@ Current:    75000
 → Scratch 48
 → → Min Duration
 TypeScript: 5000
-Current:    103500
+Current:    107750
 → → Background
   [deleted]
 → → Night Sky
@@ -3619,8 +3619,8 @@ Current:    103500
   topFourier13.circuitSchedule.set("0,2,6,4,0,5,1,6,3,5,2,4,1,3,0");
   topFourier13.fourierRectSchedule.set({"x":0.5,"y":0.5,"width":5,"height":5});
   topFourier13.referenceRectSchedule.set({"x":6.3,"y":2.8,"width":2,"height":2});
-  topFourier13.termGroupsSchedule.set("0,  ,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68, 69-1023");
-  topFourier13.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
+  topFourier13.termGroupsSchedule.set("0,  ,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68,,, 69-1023,,");
+  topFourier13.stepSchedule.set([{"time":0,"value":0},{"time":3500,"value":1},{"time":3500,"value":1},{"time":7000,"value":2},{"time":7000,"value":2},{"time":10500,"value":3},{"time":11375,"value":3},{"time":14875,"value":4},{"time":15750,"value":4},{"time":19250,"value":5},{"time":20125,"value":5},{"time":23625,"value":6},{"time":24500,"value":6},{"time":28000,"value":7},{"time":28875,"value":7},{"time":32375,"value":8},{"time":33250,"value":8},{"time":36750,"value":9},{"time":37625,"value":9},{"time":41125,"value":10},{"time":42000,"value":10},{"time":45500,"value":11},{"time":46375,"value":11},{"time":49875,"value":12},{"time":50750,"value":12},{"time":54250,"value":13},{"time":55125,"value":13},{"time":58625,"value":14},{"time":59500,"value":14},{"time":63000,"value":15},{"time":63875,"value":15},{"time":67375,"value":16},{"time":68250,"value":16},{"time":71750,"value":17},{"time":72625,"value":17},{"time":76125,"value":18},{"time":77000,"value":18},{"time":80500,"value":19},{"time":81375,"value":19},{"time":84875,"value":20},{"time":85750,"value":20},{"time":89250,"value":21},{"time":90125,"value":21},{"time":93625,"value":22},{"time":94500,"value":22},{"time":98000,"value":23},{"time":98875,"value":23},{"time":102375,"value":24},{"time":103250,"value":24},{"time":106750,"value":25}]);
   topFourier13.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
   topFourier13.circleColorSchedule.set("rgb(12.55% 25.1% 100% / 0%)");
   topFourier13.thinStarColorSchedule.set("#0e0");
@@ -3637,8 +3637,8 @@ Current:    103500
   middleFourier12.circuitSchedule.set("0,1,2,6,0,4,1,5,6,3,4,5,2,3,0");
   middleFourier12.fourierRectSchedule.set({"x":3.5,"y":5.5,"width":5,"height":5});
   middleFourier12.referenceRectSchedule.set({"x":0.8,"y":8.1,"width":2,"height":2});
-  middleFourier12.termGroupsSchedule.set(" , 0,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, 46-69, 70-1023");
-  middleFourier12.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
+  middleFourier12.termGroupsSchedule.set(" , 0,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, ,46-69,, ,70-1023,");
+  middleFourier12.stepSchedule.set([{"time":0,"value":0},{"time":3500,"value":1},{"time":3500,"value":1},{"time":7000,"value":2},{"time":7000,"value":2},{"time":10500,"value":3},{"time":11375,"value":3},{"time":14875,"value":4},{"time":15750,"value":4},{"time":19250,"value":5},{"time":20125,"value":5},{"time":23625,"value":6},{"time":24500,"value":6},{"time":28000,"value":7},{"time":28875,"value":7},{"time":32375,"value":8},{"time":33250,"value":8},{"time":36750,"value":9},{"time":37625,"value":9},{"time":41125,"value":10},{"time":42000,"value":10},{"time":45500,"value":11},{"time":46375,"value":11},{"time":49875,"value":12},{"time":50750,"value":12},{"time":54250,"value":13},{"time":55125,"value":13},{"time":58625,"value":14},{"time":59500,"value":14},{"time":63000,"value":15},{"time":63875,"value":15},{"time":67375,"value":16},{"time":68250,"value":16},{"time":71750,"value":17},{"time":72625,"value":17},{"time":76125,"value":18},{"time":77000,"value":18},{"time":80500,"value":19},{"time":81375,"value":19},{"time":84875,"value":20},{"time":85750,"value":20},{"time":89250,"value":21},{"time":90125,"value":21},{"time":93625,"value":22},{"time":94500,"value":22},{"time":98000,"value":23},{"time":98875,"value":23},{"time":102375,"value":24},{"time":103250,"value":24},{"time":106750,"value":25}]);
   middleFourier12.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
   middleFourier12.circleColorSchedule.set("rgb(255, 0, 255)");
   middleFourier12.thinStarColorSchedule.set("#00d8d8");
@@ -3655,8 +3655,8 @@ Current:    103500
   bottomFourier13.circuitSchedule.set("0,1,2,0,6,1,3,2,4,6,5,3,4,5,0");
   bottomFourier13.fourierRectSchedule.set({"x":0.5,"y":10.5,"width":5,"height":5});
   bottomFourier13.referenceRectSchedule.set({"x":6.3,"y":13.3,"width":2,"height":2});
-  bottomFourier13.termGroupsSchedule.set(" ,  , 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, 43-64, 65-1023");
-  bottomFourier13.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":4000,"value":1},{"time":8000,"value":2},{"time":8000,"value":2},{"time":12000,"value":3},{"time":13000,"value":3},{"time":17000,"value":4},{"time":18000,"value":4},{"time":22000,"value":5},{"time":23000,"value":5},{"time":27000,"value":6},{"time":28000,"value":6},{"time":32000,"value":7},{"time":33000,"value":7},{"time":37000,"value":8},{"time":38000,"value":8},{"time":42000,"value":9},{"time":43000,"value":9},{"time":47000,"value":10},{"time":48000,"value":10},{"time":52000,"value":11},{"time":53000,"value":11},{"time":57000,"value":12},{"time":58000,"value":12},{"time":62000,"value":13},{"time":63000,"value":13},{"time":67000,"value":14},{"time":68000,"value":14},{"time":72000,"value":15},{"time":73000,"value":15},{"time":77000,"value":16},{"time":78000,"value":16},{"time":82000,"value":17},{"time":83000,"value":17},{"time":87000,"value":18},{"time":88000,"value":18},{"time":92000,"value":19},{"time":93000,"value":19},{"time":97000,"value":20},{"time":98000,"value":20},{"time":102000,"value":21}]);
+  bottomFourier13.termGroupsSchedule.set(" ,  , 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, ,,43-64, ,,65-1023");
+  bottomFourier13.stepSchedule.set([{"time":0,"value":0},{"time":3500,"value":1},{"time":3500,"value":1},{"time":7000,"value":2},{"time":7000,"value":2},{"time":10500,"value":3},{"time":11375,"value":3},{"time":14875,"value":4},{"time":15750,"value":4},{"time":19250,"value":5},{"time":20125,"value":5},{"time":23625,"value":6},{"time":24500,"value":6},{"time":28000,"value":7},{"time":28875,"value":7},{"time":32375,"value":8},{"time":33250,"value":8},{"time":36750,"value":9},{"time":37625,"value":9},{"time":41125,"value":10},{"time":42000,"value":10},{"time":45500,"value":11},{"time":46375,"value":11},{"time":49875,"value":12},{"time":50750,"value":12},{"time":54250,"value":13},{"time":55125,"value":13},{"time":58625,"value":14},{"time":59500,"value":14},{"time":63000,"value":15},{"time":63875,"value":15},{"time":67375,"value":16},{"time":68250,"value":16},{"time":71750,"value":17},{"time":72625,"value":17},{"time":76125,"value":18},{"time":77000,"value":18},{"time":80500,"value":19},{"time":81375,"value":19},{"time":84875,"value":20},{"time":85750,"value":20},{"time":89250,"value":21},{"time":90125,"value":21},{"time":93625,"value":22},{"time":94500,"value":22},{"time":98000,"value":23},{"time":98875,"value":23},{"time":102375,"value":24},{"time":103250,"value":24},{"time":106750,"value":25}]);
   bottomFourier13.cornerSizeSchedule.set([{"time":14000,"value":0},{"time":20000,"value":0.4}]);
   bottomFourier13.circleColorSchedule.set("rgb(255, 128, 0)");
   bottomFourier13.thinStarColorSchedule.set("rgb(100% 50.2% 0% / 0%)");
@@ -3664,7 +3664,7 @@ Current:    103500
   bottomFourier13.fourierLineWidthSchedule.set(0.075);
   bottomFourier13.referenceLineWidthSchedule.set(0.04);
   bottomFourier13.userEditableDescription = "Bottom Fourier";
-  bottomFourier13.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 48 Bottom Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom Fourier"}];
+  bottomFourier13.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 48 Bottom Fourier.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds Bottom Fourier","lengthMs":107749.9}];
   scratch48.replaceableComponents!.push(bottomFourier13);
 → → Top Label
   [added]
@@ -3683,7 +3683,7 @@ Current:    103500
   textSpan42.styleSchedule.set("2x");
   topLabel4.replaceableComponents!.push(textSpan42);
   const handwritingEffect23 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
-  handwritingEffect23.progressSchedule.set([{"time":500,"value":0},{"time":3500,"value":1}]);
+  handwritingEffect23.progressSchedule.set([{"time":500,"value":0},{"time":3000,"value":1}]);
   topLabel4.replaceableComponents!.push(handwritingEffect23);
   scratch48.replaceableComponents!.push(topLabel4);
 → → Middle Label
@@ -3704,7 +3704,7 @@ Current:    103500
   textSpan43.styleSchedule.set("3x");
   middleLabel4.replaceableComponents!.push(textSpan43);
   const handwritingEffect24 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
-  handwritingEffect24.progressSchedule.set([{"time":4500,"value":0},{"time":7500,"value":1}]);
+  handwritingEffect24.progressSchedule.set([{"time":4000,"value":0},{"time":6500,"value":1}]);
   middleLabel4.replaceableComponents!.push(handwritingEffect24);
   scratch48.replaceableComponents!.push(middleLabel4);
 → → Bottom Label
@@ -3724,6 +3724,6 @@ Current:    103500
   textSpan44.styleSchedule.set("7x");
   bottomLabel4.replaceableComponents!.push(textSpan44);
   const handwritingEffect25 = new HandwritingEffectComponent({ description: "Handwriting Effect" });
-  handwritingEffect25.progressSchedule.set([{"time":8500,"value":0},{"time":11500,"value":1}]);
+  handwritingEffect25.progressSchedule.set([{"time":7500,"value":0},{"time":10000,"value":1}]);
   bottomLabel4.replaceableComponents!.push(handwritingEffect25);
   scratch48.replaceableComponents!.push(bottomLabel4);

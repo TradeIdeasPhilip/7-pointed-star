@@ -51,6 +51,40 @@ Checked in Node on Scratch 45's real terms (the table is in the conversation of 
 - Two low terms mixed with 300 high ones:  the low ones play as they are, and the high ones become four voices from 16 to 22 turns.
 Not heard yet when written.  Knobs:  `maxTurnsPerSecond`, `bandFrom`, `maxVoices`.
 
+The author's verdict, №45:  "That worked exactly as described.  It was nice."
+
+## Status, 2026-12-21:  `following()`, the fourth try
+
+The author went back to `sprinkle()` for №47 and Scratch 48:  "interesting, especially in 47 where I was already working with several different instruments."
+But "it makes some obvious discrete sounds, and they seem to come at randomish times."  The question:  can the sound be more *accurate*, and match what the eye sees?
+
+The author's idea (2026-12-19):  late in a star's animation most of the path stays still, and specific parts, the corners, change a lot.
+Like a beat, but with hundreds of frequencies:  many terms in phase at a corner, cancelling everywhere else.
+Compute the size of the new terms' sum (the complex magnitude, so no direction is favored), smooth it, and use it as the loudness.
+Whole notes, one volume each, so no 250 ms sample gets chopped.  And catch the big spikes with a second sound on top.
+
+Measured on Scratch 45, then 48 (lazy circuits, 14 corners each, a corner every 260 ms in a 4 s step):
+- The last step's motion spikes at the corners, 2 to 5 times the median, mostly 20 to 75 ms wide at half height.
+  Steps before that move more evenly.
+- Sampling once at the start of each note would land in a spike's top half only 15 to 35% of the time.  But the render is offline:  the whole step is known first.
+- The smoothing is the animation's own.  The sweep changes a band of `t`, ±r around its center, with the library's `ease()`, so the motion at a moment is |Δ| averaged over that band.
+
+So `following(voice)`, a residue.  The arithmetic is `motionCurve()` and `planMotion()` in `src/motion-curve.ts`, pure, so Node can check it.
+- The motion curve is the small terms' only.  The big terms are the instrument's, as before, and so are the steps without small terms.
+- Background:  6 notes a second on the step's clock, each as loud as one term moving as much as the median over 1 s.  A term's share is how far it moves, and it plays at √share, so one term is unchanged.
+- Accents:  one more note on each peak that's the largest within 120 ms on each side and at least twice that median.  As loud as the peak above the median.
+  The background note nearest an accent joins it, shares added, so they don't flam.
+- A voice, not an instrument:  each note has its own volume.  `accent` can be another voice.  `backgroundLevel` and `accentLevel` scale each.
+- `TermEvent` has `sweepHalfWidth`, the r, for this.  A residue may return a few words, which go in the console line:  "step 20:  12 notes + 12 accents".
+
+Checked in Node on Scratch 48's real terms:
+- The last step:  34 of the 42 corners get an accent, and 1 accent lands elsewhere.  The weakest corners stand only 1.3 to 1.5 times above the median.
+- A 0.5 s neighborhood often held two corners, which raised the median.  Prominence 2.5 or 3 missed half the corners.
+- Accents from every term of the step, not just the small ones, were tried first:  in Top step 19, where 19 big terms play as themselves, they were louder than any of them.
+- Much quieter than `sprinkle()` in the last step (gains about 0.02 to 0.045, against 0.05 to 0.067):  many small terms mostly cancel, so they move the picture less than their shares add up to.
+  About as loud as the big terms' hits in step 19.  Use the levels if it's too quiet.
+Not heard yet when written.  Knobs:  `notesPerSecond`, `prominence`, `neighborhoodSeconds`, `accentSpacingSeconds`, `accent`, `backgroundLevel`, `accentLevel`.
+
 
 ## The problem
 

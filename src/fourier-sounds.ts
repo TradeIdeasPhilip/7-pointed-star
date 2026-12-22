@@ -59,6 +59,12 @@ import { addLocalFile } from "canvas-recorder-lib/src/local-files";
 import { philDebug } from "canvas-recorder-lib/src/utility";
 import { initializedArray, sum } from "phil-lib/misc";
 import { type CapOptions, planCapped } from "./capped-terms";
+import {
+  type MotionNote,
+  type MotionOptions,
+  motionCurve,
+  planMotion,
+} from "./motion-curve";
 import { root, saveOutsideChanges } from "./console-support";
 import { addButtons, type Target, videoKey } from "./quick-and-dirty-support";
 import { StarCircuit } from "./star-circuit";
@@ -131,6 +137,11 @@ export type TermEvent = {
    * 0 is the start of its first turn, and {@link turns} is the end of its last.  Fractions work.
    */
   msAtTurn(x: number): number;
+  /**
+   * `getFrameRules()`'s r, the same for every term of a step:  how much of `t` changes at once, on each side of the center of the change.
+   * The center goes from -r to 1 + r.  It's at `t` = `x / turns` when the term is `x` turns in.
+   */
+  readonly sweepHalfWidth: number;
 };
 
 /**
@@ -228,6 +239,7 @@ export function termEvents(circuit: StarCircuit): TermEvent[] {
           const progress = (x / turns + r) / (1 + 2 * r);
           return whenStepReaches(stepSchedule, step + progress) ?? stepEndMs;
         },
+        sweepHalfWidth: r,
       });
     }
   }
@@ -1159,11 +1171,12 @@ export function louder(factor: number, instrument: Instrument): Instrument {
  * What the small terms do, together:  every term under {@link settings}`.minShare` in one step, at least one.
  * An {@link Instrument} hears one term at a time.  A residue hears a whole step's small terms at once, so it can add them up.
  * Pass one to {@link fourierSounds} as `residue`.  See `development-plans/small-terms-sound.md`.
+ * @returns Optionally, a few words about the step for the console, like "14 accents".
  */
 export type Residue = (
   events: readonly TermEvent[],
   target: RenderTarget,
-) => void | Promise<void>;
+) => void | string | Promise<void | string>;
 
 /** A number from 0 to 1 for a string, the same every time.  FNV-1a. */
 function hashToFraction(text: string): number {
@@ -1302,6 +1315,7 @@ function standIn(
     stepStartMs: first.stepStartMs,
     stepEndMs: first.stepEndMs,
     msAtTurn: (x) => first.msAtTurn((first.turns * x) / turns),
+    sweepHalfWidth: first.sweepHalfWidth,
   };
 }
 
@@ -1383,6 +1397,95 @@ export function sprinkle(
         pitch: target.pitch * 2 ** (semitone / 12),
       });
     }
+  };
+}
+
+/**
+ * The small terms as the picture moves.  The third try at a residue (2026-12-21), for Scratch 48.  The arithmetic is in `motion-curve.ts`.
+ * {@link sprinkle} played made-up rhythms, at times that had nothing to do with the picture.  This follows where the path is changing, and how much.
+ * - The motion is the small terms' only:  how far they move the picture, moment by moment.  The big terms are the instrument's, and so are the steps without small terms.
+ * - Background:  `voice` at a steady `notesPerSecond`, on the step's own clock.
+ *   Each note is as loud as one term that moves as much as the small terms do around then, the median over `neighborhoodSeconds`.
+ * - Accents:  one more note wherever the motion spikes, at least `prominence` times that median.  As loud as the spike above the median.
+ *   On a star, the corners, in the last step.  Offline, so each one lands on its peak.
+ *   The background note nearest an accent joins it, so the two don't flam.
+ * @param voice One sound per note, like `drum()` or `sample(SAMPLES.marimba)`.  A voice, not an instrument:  each note has its own volume.
+ */
+export function following(
+  voice: Voice,
+  {
+    accent = voice,
+    backgroundLevel = 1,
+    accentLevel = 1,
+    ...options
+  }: MotionOptions & {
+    /** The accents' sound.  By default the same voice. */
+    accent?: Voice;
+    /** Multiplies the background's volume.  0 for accents only. */
+    backgroundLevel?: number;
+    /** Multiplies the accents' volume.  0 for no accents. */
+    accentLevel?: number;
+  } = {},
+): Residue {
+  return async (events, target) => {
+    const first = events[0];
+    if (!first) {
+      return;
+    }
+    const r = first.sweepHalfWidth;
+    const curve = motionCurve(events, r);
+    // When the center of the change gets to each point.  msAtTurn() bisects Step, so only every 64th point, and straight lines between.
+    // Kept just inside -r to 1 + r, where Step is strictly between this step and the next.
+    const { centers } = curve;
+    const last = centers.length - 1;
+    const inside = (c: number) =>
+      Math.min(1 + r - 1e-9, Math.max(-r + 1e-9, c));
+    const secondsAt = (i: number) =>
+      first.msAtTurn(inside(centers[i]) * first.turns) / 1000;
+    const seconds = new Float64Array(centers.length);
+    for (let from = 0; from < last; from += 64) {
+      const to = Math.min(last, from + 64);
+      const a = secondsAt(from);
+      const b = secondsAt(to);
+      for (let i = from; i <= to; i++) {
+        seconds[i] = a + ((b - a) * (i - from)) / (to - from);
+      }
+    }
+    const { background, accents } = planMotion(curve, seconds, options);
+    // ↕ voices go the way most of the share turns.
+    const downShare = sum(
+      events.filter((event) => event.down).map((event) => event.share),
+    );
+    const down = downShare > sum(events.map((event) => event.share)) / 2;
+    const play = async (
+      notes: readonly MotionNote[],
+      sound: Voice,
+      level: number,
+    ) => {
+      for (const [index, note] of notes.entries()) {
+        const next = notes[index + 1];
+        await sound({
+          context: target.context,
+          out: target.out,
+          at: (fraction) =>
+            note.fromSeconds + fraction * (note.seconds - note.fromSeconds),
+          gain:
+            settings.masterGain * Math.sqrt(note.share) * target.volume * level,
+          decay: next
+            ? (next.seconds - note.seconds) * settings.decayShare
+            : Infinity,
+          pitch: target.pitch,
+          down,
+        });
+      }
+    };
+    if (backgroundLevel > 0) {
+      await play(background, voice, backgroundLevel);
+    }
+    if (accentLevel > 0) {
+      await play(accents, accent, accentLevel);
+    }
+    return `step ${first.step}:  ${background.length} notes + ${accents.length} accents`;
   };
 }
 
@@ -1558,6 +1661,8 @@ export async function fourierSounds(
     Math.max(...playing.map((event) => event.stepEndMs)) + settings.tailMs;
   /** How many voices the ensemble played. */
   let voiceCount = 0;
+  /** What the residue said about each step. */
+  const residueNotes: string[] = [];
   const { url, made } = await soundFile(fileName, force, () =>
     render(fileName, lengthMs, async (context, out) => {
       const target: RenderTarget = {
@@ -1577,7 +1682,10 @@ export async function fourierSounds(
         await perTerm(event, target);
       }
       for (const small of smallBySteps.values()) {
-        await options.residue?.(small, target);
+        const said = await options.residue?.(small, target);
+        if (said) {
+          residueNotes.push(said);
+        }
       }
     }),
   );
@@ -1590,7 +1698,7 @@ export async function fourierSounds(
   });
   const residue =
     smallCount > 0
-      ? ` + ${smallCount} small terms in ${smallBySteps.size} steps (${[...smallBySteps.keys()].join(", ")})`
+      ? ` + ${smallCount} small terms in ${smallBySteps.size} steps (${residueNotes.length > 0 ? residueNotes.join("; ") : [...smallBySteps.keys()].join(", ")})`
       : "";
   const terms = ensemble
     ? `${all.length} terms as ${voiceCount} voices in ${ensembleSteps.size} steps`
@@ -1713,6 +1821,7 @@ philDebug.qd_sounds = {
   residues: {
     noiseBins,
     sprinkle,
+    following,
   },
   ensembles: {
     capped,

@@ -33642,7 +33642,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 103500
+            "value": 107750
           }
         ],
         "components": [
@@ -33751,7 +33751,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": "0,  ,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68, 69-1023"
+                "value": "0,  ,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-19, 20-24, 25-32, 33-45, 46-68,,, 69-1023,,"
               },
               {
                 "description": "Step",
@@ -33762,168 +33762,200 @@
                     "value": 0
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 12000,
+                    "time": 10500,
                     "value": 3
                   },
                   {
-                    "time": 13000,
+                    "time": 11375,
                     "value": 3
                   },
                   {
-                    "time": 17000,
+                    "time": 14875,
                     "value": 4
                   },
                   {
-                    "time": 18000,
+                    "time": 15750,
                     "value": 4
                   },
                   {
-                    "time": 22000,
+                    "time": 19250,
                     "value": 5
                   },
                   {
-                    "time": 23000,
+                    "time": 20125,
                     "value": 5
                   },
                   {
-                    "time": 27000,
+                    "time": 23625,
+                    "value": 6
+                  },
+                  {
+                    "time": 24500,
                     "value": 6
                   },
                   {
                     "time": 28000,
-                    "value": 6
-                  },
-                  {
-                    "time": 32000,
                     "value": 7
                   },
                   {
-                    "time": 33000,
+                    "time": 28875,
                     "value": 7
                   },
                   {
-                    "time": 37000,
+                    "time": 32375,
                     "value": 8
                   },
                   {
-                    "time": 38000,
+                    "time": 33250,
                     "value": 8
+                  },
+                  {
+                    "time": 36750,
+                    "value": 9
+                  },
+                  {
+                    "time": 37625,
+                    "value": 9
+                  },
+                  {
+                    "time": 41125,
+                    "value": 10
                   },
                   {
                     "time": 42000,
-                    "value": 9
-                  },
-                  {
-                    "time": 43000,
-                    "value": 9
-                  },
-                  {
-                    "time": 47000,
                     "value": 10
                   },
                   {
-                    "time": 48000,
-                    "value": 10
-                  },
-                  {
-                    "time": 52000,
+                    "time": 45500,
                     "value": 11
                   },
                   {
-                    "time": 53000,
+                    "time": 46375,
                     "value": 11
                   },
                   {
-                    "time": 57000,
+                    "time": 49875,
                     "value": 12
                   },
                   {
-                    "time": 58000,
+                    "time": 50750,
                     "value": 12
                   },
                   {
-                    "time": 62000,
+                    "time": 54250,
                     "value": 13
+                  },
+                  {
+                    "time": 55125,
+                    "value": 13
+                  },
+                  {
+                    "time": 58625,
+                    "value": 14
+                  },
+                  {
+                    "time": 59500,
+                    "value": 14
                   },
                   {
                     "time": 63000,
-                    "value": 13
-                  },
-                  {
-                    "time": 67000,
-                    "value": 14
-                  },
-                  {
-                    "time": 68000,
-                    "value": 14
-                  },
-                  {
-                    "time": 72000,
                     "value": 15
                   },
                   {
-                    "time": 73000,
+                    "time": 63875,
                     "value": 15
+                  },
+                  {
+                    "time": 67375,
+                    "value": 16
+                  },
+                  {
+                    "time": 68250,
+                    "value": 16
+                  },
+                  {
+                    "time": 71750,
+                    "value": 17
+                  },
+                  {
+                    "time": 72625,
+                    "value": 17
+                  },
+                  {
+                    "time": 76125,
+                    "value": 18
                   },
                   {
                     "time": 77000,
-                    "value": 16
-                  },
-                  {
-                    "time": 78000,
-                    "value": 16
-                  },
-                  {
-                    "time": 82000,
-                    "value": 17
-                  },
-                  {
-                    "time": 83000,
-                    "value": 17
-                  },
-                  {
-                    "time": 87000,
                     "value": 18
                   },
                   {
-                    "time": 88000,
-                    "value": 18
-                  },
-                  {
-                    "time": 92000,
+                    "time": 80500,
                     "value": 19
                   },
                   {
-                    "time": 93000,
+                    "time": 81375,
                     "value": 19
                   },
                   {
-                    "time": 97000,
+                    "time": 84875,
                     "value": 20
+                  },
+                  {
+                    "time": 85750,
+                    "value": 20
+                  },
+                  {
+                    "time": 89250,
+                    "value": 21
+                  },
+                  {
+                    "time": 90125,
+                    "value": 21
+                  },
+                  {
+                    "time": 93625,
+                    "value": 22
+                  },
+                  {
+                    "time": 94500,
+                    "value": 22
                   },
                   {
                     "time": 98000,
-                    "value": 20
+                    "value": 23
                   },
                   {
-                    "time": 102000,
-                    "value": 21
+                    "time": 98875,
+                    "value": 23
+                  },
+                  {
+                    "time": 102375,
+                    "value": 24
+                  },
+                  {
+                    "time": 103250,
+                    "value": 24
+                  },
+                  {
+                    "time": 106750,
+                    "value": 25
                   }
                 ]
               },
@@ -34012,7 +34044,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": " , 0,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, 46-69, 70-1023"
+                "value": " , 0,  , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 11, 12 13, 14 15, 16-18, 19-24, 25-32, 33-45, ,46-69,, ,70-1023,"
               },
               {
                 "description": "Step",
@@ -34023,168 +34055,200 @@
                     "value": 0
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 12000,
+                    "time": 10500,
                     "value": 3
                   },
                   {
-                    "time": 13000,
+                    "time": 11375,
                     "value": 3
                   },
                   {
-                    "time": 17000,
+                    "time": 14875,
                     "value": 4
                   },
                   {
-                    "time": 18000,
+                    "time": 15750,
                     "value": 4
                   },
                   {
-                    "time": 22000,
+                    "time": 19250,
                     "value": 5
                   },
                   {
-                    "time": 23000,
+                    "time": 20125,
                     "value": 5
                   },
                   {
-                    "time": 27000,
+                    "time": 23625,
+                    "value": 6
+                  },
+                  {
+                    "time": 24500,
                     "value": 6
                   },
                   {
                     "time": 28000,
-                    "value": 6
-                  },
-                  {
-                    "time": 32000,
                     "value": 7
                   },
                   {
-                    "time": 33000,
+                    "time": 28875,
                     "value": 7
                   },
                   {
-                    "time": 37000,
+                    "time": 32375,
                     "value": 8
                   },
                   {
-                    "time": 38000,
+                    "time": 33250,
                     "value": 8
+                  },
+                  {
+                    "time": 36750,
+                    "value": 9
+                  },
+                  {
+                    "time": 37625,
+                    "value": 9
+                  },
+                  {
+                    "time": 41125,
+                    "value": 10
                   },
                   {
                     "time": 42000,
-                    "value": 9
-                  },
-                  {
-                    "time": 43000,
-                    "value": 9
-                  },
-                  {
-                    "time": 47000,
                     "value": 10
                   },
                   {
-                    "time": 48000,
-                    "value": 10
-                  },
-                  {
-                    "time": 52000,
+                    "time": 45500,
                     "value": 11
                   },
                   {
-                    "time": 53000,
+                    "time": 46375,
                     "value": 11
                   },
                   {
-                    "time": 57000,
+                    "time": 49875,
                     "value": 12
                   },
                   {
-                    "time": 58000,
+                    "time": 50750,
                     "value": 12
                   },
                   {
-                    "time": 62000,
+                    "time": 54250,
                     "value": 13
+                  },
+                  {
+                    "time": 55125,
+                    "value": 13
+                  },
+                  {
+                    "time": 58625,
+                    "value": 14
+                  },
+                  {
+                    "time": 59500,
+                    "value": 14
                   },
                   {
                     "time": 63000,
-                    "value": 13
-                  },
-                  {
-                    "time": 67000,
-                    "value": 14
-                  },
-                  {
-                    "time": 68000,
-                    "value": 14
-                  },
-                  {
-                    "time": 72000,
                     "value": 15
                   },
                   {
-                    "time": 73000,
+                    "time": 63875,
                     "value": 15
+                  },
+                  {
+                    "time": 67375,
+                    "value": 16
+                  },
+                  {
+                    "time": 68250,
+                    "value": 16
+                  },
+                  {
+                    "time": 71750,
+                    "value": 17
+                  },
+                  {
+                    "time": 72625,
+                    "value": 17
+                  },
+                  {
+                    "time": 76125,
+                    "value": 18
                   },
                   {
                     "time": 77000,
-                    "value": 16
-                  },
-                  {
-                    "time": 78000,
-                    "value": 16
-                  },
-                  {
-                    "time": 82000,
-                    "value": 17
-                  },
-                  {
-                    "time": 83000,
-                    "value": 17
-                  },
-                  {
-                    "time": 87000,
                     "value": 18
                   },
                   {
-                    "time": 88000,
-                    "value": 18
-                  },
-                  {
-                    "time": 92000,
+                    "time": 80500,
                     "value": 19
                   },
                   {
-                    "time": 93000,
+                    "time": 81375,
                     "value": 19
                   },
                   {
-                    "time": 97000,
+                    "time": 84875,
                     "value": 20
+                  },
+                  {
+                    "time": 85750,
+                    "value": 20
+                  },
+                  {
+                    "time": 89250,
+                    "value": 21
+                  },
+                  {
+                    "time": 90125,
+                    "value": 21
+                  },
+                  {
+                    "time": 93625,
+                    "value": 22
+                  },
+                  {
+                    "time": 94500,
+                    "value": 22
                   },
                   {
                     "time": 98000,
-                    "value": 20
+                    "value": 23
                   },
                   {
-                    "time": 102000,
-                    "value": 21
+                    "time": 98875,
+                    "value": 23
+                  },
+                  {
+                    "time": 102375,
+                    "value": 24
+                  },
+                  {
+                    "time": 103250,
+                    "value": 24
+                  },
+                  {
+                    "time": 106750,
+                    "value": 25
                   }
                 ]
               },
@@ -34273,7 +34337,7 @@
               {
                 "description": "Term Groups",
                 "type": "string",
-                "value": " ,  , 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, 43-64, 65-1023"
+                "value": " ,  , 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 12, 13 14, 15-17, 18-22, 23-29, 30-42, ,,43-64, ,,65-1023"
               },
               {
                 "description": "Step",
@@ -34284,168 +34348,200 @@
                     "value": 0
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 4000,
+                    "time": 3500,
                     "value": 1
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 8000,
+                    "time": 7000,
                     "value": 2
                   },
                   {
-                    "time": 12000,
+                    "time": 10500,
                     "value": 3
                   },
                   {
-                    "time": 13000,
+                    "time": 11375,
                     "value": 3
                   },
                   {
-                    "time": 17000,
+                    "time": 14875,
                     "value": 4
                   },
                   {
-                    "time": 18000,
+                    "time": 15750,
                     "value": 4
                   },
                   {
-                    "time": 22000,
+                    "time": 19250,
                     "value": 5
                   },
                   {
-                    "time": 23000,
+                    "time": 20125,
                     "value": 5
                   },
                   {
-                    "time": 27000,
+                    "time": 23625,
+                    "value": 6
+                  },
+                  {
+                    "time": 24500,
                     "value": 6
                   },
                   {
                     "time": 28000,
-                    "value": 6
-                  },
-                  {
-                    "time": 32000,
                     "value": 7
                   },
                   {
-                    "time": 33000,
+                    "time": 28875,
                     "value": 7
                   },
                   {
-                    "time": 37000,
+                    "time": 32375,
                     "value": 8
                   },
                   {
-                    "time": 38000,
+                    "time": 33250,
                     "value": 8
+                  },
+                  {
+                    "time": 36750,
+                    "value": 9
+                  },
+                  {
+                    "time": 37625,
+                    "value": 9
+                  },
+                  {
+                    "time": 41125,
+                    "value": 10
                   },
                   {
                     "time": 42000,
-                    "value": 9
-                  },
-                  {
-                    "time": 43000,
-                    "value": 9
-                  },
-                  {
-                    "time": 47000,
                     "value": 10
                   },
                   {
-                    "time": 48000,
-                    "value": 10
-                  },
-                  {
-                    "time": 52000,
+                    "time": 45500,
                     "value": 11
                   },
                   {
-                    "time": 53000,
+                    "time": 46375,
                     "value": 11
                   },
                   {
-                    "time": 57000,
+                    "time": 49875,
                     "value": 12
                   },
                   {
-                    "time": 58000,
+                    "time": 50750,
                     "value": 12
                   },
                   {
-                    "time": 62000,
+                    "time": 54250,
                     "value": 13
+                  },
+                  {
+                    "time": 55125,
+                    "value": 13
+                  },
+                  {
+                    "time": 58625,
+                    "value": 14
+                  },
+                  {
+                    "time": 59500,
+                    "value": 14
                   },
                   {
                     "time": 63000,
-                    "value": 13
-                  },
-                  {
-                    "time": 67000,
-                    "value": 14
-                  },
-                  {
-                    "time": 68000,
-                    "value": 14
-                  },
-                  {
-                    "time": 72000,
                     "value": 15
                   },
                   {
-                    "time": 73000,
+                    "time": 63875,
                     "value": 15
+                  },
+                  {
+                    "time": 67375,
+                    "value": 16
+                  },
+                  {
+                    "time": 68250,
+                    "value": 16
+                  },
+                  {
+                    "time": 71750,
+                    "value": 17
+                  },
+                  {
+                    "time": 72625,
+                    "value": 17
+                  },
+                  {
+                    "time": 76125,
+                    "value": 18
                   },
                   {
                     "time": 77000,
-                    "value": 16
-                  },
-                  {
-                    "time": 78000,
-                    "value": 16
-                  },
-                  {
-                    "time": 82000,
-                    "value": 17
-                  },
-                  {
-                    "time": 83000,
-                    "value": 17
-                  },
-                  {
-                    "time": 87000,
                     "value": 18
                   },
                   {
-                    "time": 88000,
-                    "value": 18
-                  },
-                  {
-                    "time": 92000,
+                    "time": 80500,
                     "value": 19
                   },
                   {
-                    "time": 93000,
+                    "time": 81375,
                     "value": 19
                   },
                   {
-                    "time": 97000,
+                    "time": 84875,
                     "value": 20
+                  },
+                  {
+                    "time": 85750,
+                    "value": 20
+                  },
+                  {
+                    "time": 89250,
+                    "value": 21
+                  },
+                  {
+                    "time": 90125,
+                    "value": 21
+                  },
+                  {
+                    "time": 93625,
+                    "value": 22
+                  },
+                  {
+                    "time": 94500,
+                    "value": 22
                   },
                   {
                     "time": 98000,
-                    "value": 20
+                    "value": 23
                   },
                   {
-                    "time": 102000,
-                    "value": 21
+                    "time": 98875,
+                    "value": 23
+                  },
+                  {
+                    "time": 102375,
+                    "value": 24
+                  },
+                  {
+                    "time": 103250,
+                    "value": 24
+                  },
+                  {
+                    "time": 106750,
+                    "value": 25
                   }
                 ]
               },
@@ -34494,7 +34590,8 @@
               {
                 "source": "local:7-pointed-star-shorts Scratch 48 Bottom Fourier.wav",
                 "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Bottom Fourier"
+                "notes": "♪ fourier-sounds Bottom Fourier",
+                "lengthMs": 107749.9
               }
             ]
           },
@@ -34572,7 +34669,7 @@
                         "value": 0
                       },
                       {
-                        "time": 3500,
+                        "time": 3000,
                         "value": 1
                       }
                     ]
@@ -34657,11 +34754,11 @@
                     "type": "number",
                     "keyframes": [
                       {
-                        "time": 4500,
+                        "time": 4000,
                         "value": 0
                       },
                       {
-                        "time": 7500,
+                        "time": 6500,
                         "value": 1
                       }
                     ]
@@ -34741,11 +34838,11 @@
                     "type": "number",
                     "keyframes": [
                       {
-                        "time": 8500,
+                        "time": 7500,
                         "value": 0
                       },
                       {
-                        "time": 11500,
+                        "time": 10000,
                         "value": 1
                       }
                     ]
