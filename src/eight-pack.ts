@@ -33,7 +33,7 @@ import { NightSky } from "./night-sky.ts";
 import { named } from "./scenes.ts";
 import { addScriptPanel } from "./script-panel.ts";
 import { StarCircuit, StarColors } from "./star-circuit.ts";
-import { LazyStarCircuit } from "./lazy-star-circuit.ts";
+import { LazyStarCircuit, parseLazyCircuit7 } from "./lazy-star-circuit.ts";
 
 /** Draw a term group at the start, or hold it until the end. */
 export type When = "start" | "end";
@@ -252,7 +252,10 @@ function setSteps(scene?: Showable): number {
 function setCircuit(scene: Showable | undefined, circuit: string) {
   const parsed = parseCircuit7(circuit);
   if (typeof parsed == "string") {
-    throw new Error(parsed);
+    const lazyParsed = parseLazyCircuit7(circuit);
+    if (typeof lazyParsed == "string") {
+      throw new Error(parsed);
+    }
   }
   for (const { component } of find8(scene)) {
     component.circuitSchedule.set(circuit);
@@ -347,6 +350,6 @@ philDebug.eightPack = {
   },
   addEightPackPanel() {
     debugger;
-    addEightPackPanel(root())
+    addEightPackPanel(root());
   },
 };
