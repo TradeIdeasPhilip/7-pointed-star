@@ -80,23 +80,6 @@ async function scratch47Sounds(scene: Showable, force: boolean) {
 }
 soundButtons({ video: "shorts", chapter: "Scratch 47" }, scratch47Sounds);
 
-// Grab all symmetric items and list them to /data/lazy-circuit-bilateral.txt.
-
-// Find the one with a really big term with frequency 1 and do an 8 pack
-// Defer that one big step as long as possible
-// Zoom in because the shapes will be small.
-// Zoom out when we display the big term.
-
-// 3 at once.
-// The bottom two that are very symmetric
-// and the next normal symmetric .
-// One instrument at a time.
-// One step from the first simple one, 
-//   then one step from the normal one,
-//   then one step from the other simple one,
-//   then another step from the normal one.
-// Repeat until done.
-
 // Show the changes next to the full one.
 // the changes show the same term groups but reordered.
 // Whatever step the main one is going up to

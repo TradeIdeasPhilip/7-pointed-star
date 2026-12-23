@@ -194,6 +194,9 @@ function setSchedule() {
     toCommit.add(component.stepSchedule, stepSchedule);
   });
   {
+    // The highest amplitude term in this group has more than 50% of the total amplitude.
+    // I manually moved that term to the end.
+    // I zoom way in until right before we add that one big term.
     const relevant = stepSchedule.filter(
       (keyframe) => keyframe.value == maxStep - 4,
     );
@@ -231,6 +234,8 @@ philDebug.scratch50 = {
 };
 
 // Copied from scratch-41.ts with small modifications.
+// capped() is a simple way of dealing with all of the high frequency low amplitude terms.
+// The newer options are interesting, but mostly I like capped() the best.
 async function scratch50Sounds(scene: Showable, force: boolean) {
   const lines: string[] = [];
   const circuits = dump({
@@ -242,20 +247,27 @@ async function scratch50Sounds(scene: Showable, force: boolean) {
   const runsLast = circuits[0];
   const runsFirst = circuits.at(-1)!;
   lines.push(
-    await fourierSounds(runsLast, capped(auto(onTurns(sample(SAMPLES.triangle)))), {
-      chapter: scene,
-      force,
-      offsetMs: -250,  
-      //residue: following(sample(SAMPLES.triangle)),
-    }),
+    await fourierSounds(
+      runsLast,
+      capped(auto(onTurns(sample(SAMPLES.triangle)))),
+      {
+        chapter: scene,
+        force,
+        offsetMs: -250,
+        //residue: following(sample(SAMPLES.triangle)),
+      },
+    ),
   );
   lines.push(
-    await fourierSounds(runsFirst, capped(auto(onTurns(sample(SAMPLES.bassDrum)))), {
-      chapter: scene,
-      force,
-          //  residue: following(sample(SAMPLES.bassDrum)),
-      
-    }),
+    await fourierSounds(
+      runsFirst,
+      capped(auto(onTurns(sample(SAMPLES.bassDrum)))),
+      {
+        chapter: scene,
+        force,
+        //  residue: following(sample(SAMPLES.bassDrum)),
+      },
+    ),
   );
   return lines;
 }
