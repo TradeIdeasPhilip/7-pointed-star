@@ -39591,1203 +39591,1308 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 100000
+            "value": 45000
           }
         ],
         "components": [
           {
-            "registryKey": "Night Sky",
+            "registryKey": "Freaky Dots",
             "schedules": [
               {
-                "description": "Top Color",
+                "description": "Center",
+                "type": "point",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  }
+                ]
+              },
+              {
+                "description": "Dim Dot Color",
                 "type": "color",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": "midnightblue"
-                  },
-                  {
-                    "time": 42000,
-                    "value": "black"
-                  },
-                  {
-                    "time": 84000,
-                    "value": "black"
-                  }
-                ]
+                "value": "rgb(18.82% 0% 0%)"
               },
               {
-                "description": "Bottom Color",
+                "description": "Bright Dot Color",
                 "type": "color",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": "hsl(240deg 64% 33%)"
-                  },
-                  {
-                    "time": 42000,
-                    "value": "midnightblue"
-                  },
-                  {
-                    "time": 84000,
-                    "value": "hsl(240deg 64% 13%)"
-                  }
-                ]
+                "value": "rgb(34.9% 0% 0%)"
               },
               {
-                "description": "Number of Stars",
+                "description": "Density",
                 "type": "number",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": 100
-                  },
-                  {
-                    "time": 84000,
-                    "value": 200
-                  }
-                ]
+                "value": 5
               },
               {
-                "description": "Star Size",
+                "description": "Dot Size",
                 "type": "number",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": 1
-                  },
-                  {
-                    "time": 84000,
-                    "value": 1.75
-                  }
-                ]
+                "value": 0.25
               },
               {
                 "description": "Seed",
                 "type": "string",
-                "value": "Geolocate me!"
-              }
-            ]
-          },
-          {
-            "registryKey": "Lazy Star Circuit",
-            "schedules": [
-              {
-                "description": "Circuit",
-                "type": "string",
-                "value": "0,2,6,1,5,0,4,6,3,5,2,4,1,3,0"
+                "value": "Red"
               },
               {
-                "description": "Fourier Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 0.5,
-                  "y": 1.3,
-                  "width": 5,
-                  "height": 5
-                }
-              },
-              {
-                "description": "Reference Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 6.3,
-                  "y": 2.8,
-                  "width": 2,
-                  "height": 2
-                }
-              },
-              {
-                "description": "Term Groups",
-                "type": "string",
-                "value": "0,,,,1,,,,2,,,,3 4,,,,5-7,,,,8-14,,,,15-,,,"
-              },
-              {
-                "description": "Step",
+                "description": "Sheet 2 Period",
                 "type": "number",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": 0
-                  },
-                  {
-                    "time": 3193.548387096774,
-                    "value": 1
-                  },
-                  {
-                    "time": 3548.3870967741937,
-                    "value": 1
-                  },
-                  {
-                    "time": 6741.935483870968,
-                    "value": 2
-                  },
-                  {
-                    "time": 7096.774193548387,
-                    "value": 2
-                  },
-                  {
-                    "time": 10290.322580645161,
-                    "value": 3
-                  },
-                  {
-                    "time": 10645.16129032258,
-                    "value": 3
-                  },
-                  {
-                    "time": 13838.709677419354,
-                    "value": 4
-                  },
-                  {
-                    "time": 14193.548387096773,
-                    "value": 4
-                  },
-                  {
-                    "time": 17387.096774193546,
-                    "value": 5
-                  },
-                  {
-                    "time": 17741.935483870966,
-                    "value": 5
-                  },
-                  {
-                    "time": 20935.48387096774,
-                    "value": 6
-                  },
-                  {
-                    "time": 21290.32258064516,
-                    "value": 6
-                  },
-                  {
-                    "time": 24483.870967741932,
-                    "value": 7
-                  },
-                  {
-                    "time": 24838.709677419352,
-                    "value": 7
-                  },
-                  {
-                    "time": 28032.258064516125,
-                    "value": 8
-                  },
-                  {
-                    "time": 28387.096774193546,
-                    "value": 8
-                  },
-                  {
-                    "time": 31580.64516129032,
-                    "value": 9
-                  },
-                  {
-                    "time": 31935.48387096774,
-                    "value": 9
-                  },
-                  {
-                    "time": 35129.032258064515,
-                    "value": 10
-                  },
-                  {
-                    "time": 35483.87096774193,
-                    "value": 10
-                  },
-                  {
-                    "time": 38677.419354838705,
-                    "value": 11
-                  },
-                  {
-                    "time": 39032.25806451612,
-                    "value": 11
-                  },
-                  {
-                    "time": 42225.806451612894,
-                    "value": 12
-                  },
-                  {
-                    "time": 42580.64516129031,
-                    "value": 12
-                  },
-                  {
-                    "time": 45774.193548387084,
-                    "value": 13
-                  },
-                  {
-                    "time": 46129.0322580645,
-                    "value": 13
-                  },
-                  {
-                    "time": 49322.58064516127,
-                    "value": 14
-                  },
-                  {
-                    "time": 49677.41935483869,
-                    "value": 14
-                  },
-                  {
-                    "time": 52870.96774193546,
-                    "value": 15
-                  },
-                  {
-                    "time": 53225.80645161288,
-                    "value": 15
-                  },
-                  {
-                    "time": 56419.35483870965,
-                    "value": 16
-                  },
-                  {
-                    "time": 56774.19354838707,
-                    "value": 16
-                  },
-                  {
-                    "time": 59967.74193548384,
-                    "value": 17
-                  },
-                  {
-                    "time": 60322.58064516126,
-                    "value": 17
-                  },
-                  {
-                    "time": 63516.12903225803,
-                    "value": 18
-                  },
-                  {
-                    "time": 63870.96774193545,
-                    "value": 18
-                  },
-                  {
-                    "time": 67064.51612903223,
-                    "value": 19
-                  },
-                  {
-                    "time": 67419.35483870965,
-                    "value": 19
-                  },
-                  {
-                    "time": 70612.90322580643,
-                    "value": 20
-                  },
-                  {
-                    "time": 70967.74193548385,
-                    "value": 20
-                  },
-                  {
-                    "time": 74161.29032258062,
-                    "value": 21
-                  },
-                  {
-                    "time": 74516.12903225805,
-                    "value": 21
-                  },
-                  {
-                    "time": 77709.67741935482,
-                    "value": 22
-                  },
-                  {
-                    "time": 78064.51612903224,
-                    "value": 22
-                  },
-                  {
-                    "time": 81258.06451612902,
-                    "value": 23
-                  },
-                  {
-                    "time": 81612.90322580644,
-                    "value": 23
-                  },
-                  {
-                    "time": 84806.45161290321,
-                    "value": 24
-                  },
-                  {
-                    "time": 85161.29032258064,
-                    "value": 24
-                  },
-                  {
-                    "time": 88354.83870967741,
-                    "value": 25
-                  },
-                  {
-                    "time": 88709.67741935483,
-                    "value": 25
-                  },
-                  {
-                    "time": 91903.2258064516,
-                    "value": 26
-                  },
-                  {
-                    "time": 92258.06451612903,
-                    "value": 26
-                  },
-                  {
-                    "time": 95451.6129032258,
-                    "value": 27
-                  },
-                  {
-                    "time": 95806.45161290323,
-                    "value": 27
-                  },
-                  {
-                    "time": 99000,
-                    "value": 28
-                  }
-                ]
+                "value": 7000
               },
               {
-                "description": "Corner Size",
+                "description": "Sheet 3 Period",
                 "type": "number",
-                "keyframes": [
-                  {
-                    "time": 14000,
-                    "value": 0
-                  },
-                  {
-                    "time": 20000,
-                    "value": 0.4
-                  }
-                ]
-              },
-              {
-                "description": "Circle Color",
-                "type": "color",
-                "value": "rgb(12.55% 25.1% 100% / 0%)"
-              },
-              {
-                "description": "Thin Star Color",
-                "type": "color",
-                "value": "#d8d800"
-              },
-              {
-                "description": "Fat Star Color",
-                "type": "color",
-                "value": "rgb(255, 0, 0)"
-              },
-              {
-                "description": "Fill Color",
-                "type": "color",
-                "value": "rgb(100% 50.2% 0% / 33%)"
-              },
-              {
-                "description": "Fourier Line Width",
-                "type": "number",
-                "value": 0.075
-              },
-              {
-                "description": "Reference Line Width",
-                "type": "number",
-                "value": 0.04
+                "value": 7581
               }
             ],
-            "userEditableDescription": "Top Fourier",
-            "soundClips": [
-              {
-                "source": "local:7-pointed-star-shorts Scratch 51 Top Fourier.wav",
-                "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Top Fourier"
-              }
-            ]
+            "userEditableDescription": "Red"
           },
           {
-            "registryKey": "Lazy Star Circuit",
+            "registryKey": "Freaky Dots",
             "schedules": [
               {
-                "description": "Circuit",
-                "type": "string",
-                "value": "0,2,6,4,0,5,1,6,3,1,4,2,5,3,0"
-              },
-              {
-                "description": "Fourier Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 0.5,
-                  "y": 5.5,
-                  "width": 5,
-                  "height": 5
-                }
-              },
-              {
-                "description": "Reference Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 10.8,
-                  "y": 8.1,
-                  "width": 2,
-                  "height": 2
-                }
-              },
-              {
-                "description": "Term Groups",
-                "type": "string",
-                "value": ",0,,1,,2,,3,,4,,5,,6,,7,,8-11,,12 13,,14-16,,17-22,,23-35,,36-"
-              },
-              {
-                "description": "Step",
-                "type": "number",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": 0
-                  },
-                  {
-                    "time": 3193.548387096774,
-                    "value": 1
-                  },
-                  {
-                    "time": 3548.3870967741937,
-                    "value": 1
-                  },
-                  {
-                    "time": 6741.935483870968,
-                    "value": 2
-                  },
-                  {
-                    "time": 7096.774193548387,
-                    "value": 2
-                  },
-                  {
-                    "time": 10290.322580645161,
-                    "value": 3
-                  },
-                  {
-                    "time": 10645.16129032258,
-                    "value": 3
-                  },
-                  {
-                    "time": 13838.709677419354,
-                    "value": 4
-                  },
-                  {
-                    "time": 14193.548387096773,
-                    "value": 4
-                  },
-                  {
-                    "time": 17387.096774193546,
-                    "value": 5
-                  },
-                  {
-                    "time": 17741.935483870966,
-                    "value": 5
-                  },
-                  {
-                    "time": 20935.48387096774,
-                    "value": 6
-                  },
-                  {
-                    "time": 21290.32258064516,
-                    "value": 6
-                  },
-                  {
-                    "time": 24483.870967741932,
-                    "value": 7
-                  },
-                  {
-                    "time": 24838.709677419352,
-                    "value": 7
-                  },
-                  {
-                    "time": 28032.258064516125,
-                    "value": 8
-                  },
-                  {
-                    "time": 28387.096774193546,
-                    "value": 8
-                  },
-                  {
-                    "time": 31580.64516129032,
-                    "value": 9
-                  },
-                  {
-                    "time": 31935.48387096774,
-                    "value": 9
-                  },
-                  {
-                    "time": 35129.032258064515,
-                    "value": 10
-                  },
-                  {
-                    "time": 35483.87096774193,
-                    "value": 10
-                  },
-                  {
-                    "time": 38677.419354838705,
-                    "value": 11
-                  },
-                  {
-                    "time": 39032.25806451612,
-                    "value": 11
-                  },
-                  {
-                    "time": 42225.806451612894,
-                    "value": 12
-                  },
-                  {
-                    "time": 42580.64516129031,
-                    "value": 12
-                  },
-                  {
-                    "time": 45774.193548387084,
-                    "value": 13
-                  },
-                  {
-                    "time": 46129.0322580645,
-                    "value": 13
-                  },
-                  {
-                    "time": 49322.58064516127,
-                    "value": 14
-                  },
-                  {
-                    "time": 49677.41935483869,
-                    "value": 14
-                  },
-                  {
-                    "time": 52870.96774193546,
-                    "value": 15
-                  },
-                  {
-                    "time": 53225.80645161288,
-                    "value": 15
-                  },
-                  {
-                    "time": 56419.35483870965,
-                    "value": 16
-                  },
-                  {
-                    "time": 56774.19354838707,
-                    "value": 16
-                  },
-                  {
-                    "time": 59967.74193548384,
-                    "value": 17
-                  },
-                  {
-                    "time": 60322.58064516126,
-                    "value": 17
-                  },
-                  {
-                    "time": 63516.12903225803,
-                    "value": 18
-                  },
-                  {
-                    "time": 63870.96774193545,
-                    "value": 18
-                  },
-                  {
-                    "time": 67064.51612903223,
-                    "value": 19
-                  },
-                  {
-                    "time": 67419.35483870965,
-                    "value": 19
-                  },
-                  {
-                    "time": 70612.90322580643,
-                    "value": 20
-                  },
-                  {
-                    "time": 70967.74193548385,
-                    "value": 20
-                  },
-                  {
-                    "time": 74161.29032258062,
-                    "value": 21
-                  },
-                  {
-                    "time": 74516.12903225805,
-                    "value": 21
-                  },
-                  {
-                    "time": 77709.67741935482,
-                    "value": 22
-                  },
-                  {
-                    "time": 78064.51612903224,
-                    "value": 22
-                  },
-                  {
-                    "time": 81258.06451612902,
-                    "value": 23
-                  },
-                  {
-                    "time": 81612.90322580644,
-                    "value": 23
-                  },
-                  {
-                    "time": 84806.45161290321,
-                    "value": 24
-                  },
-                  {
-                    "time": 85161.29032258064,
-                    "value": 24
-                  },
-                  {
-                    "time": 88354.83870967741,
-                    "value": 25
-                  },
-                  {
-                    "time": 88709.67741935483,
-                    "value": 25
-                  },
-                  {
-                    "time": 91903.2258064516,
-                    "value": 26
-                  },
-                  {
-                    "time": 92258.06451612903,
-                    "value": 26
-                  },
-                  {
-                    "time": 95451.6129032258,
-                    "value": 27
-                  },
-                  {
-                    "time": 95806.45161290323,
-                    "value": 27
-                  },
-                  {
-                    "time": 99000,
-                    "value": 28
-                  }
-                ]
-              },
-              {
-                "description": "Corner Size",
-                "type": "number",
-                "keyframes": [
-                  {
-                    "time": 14000,
-                    "value": 0
-                  },
-                  {
-                    "time": 20000,
-                    "value": 0.4
-                  }
-                ]
-              },
-              {
-                "description": "Circle Color",
-                "type": "color",
-                "value": "rgb(100% 0% 100% / 0%)"
-              },
-              {
-                "description": "Thin Star Color",
-                "type": "color",
-                "value": "rgb(0, 128, 255)"
-              },
-              {
-                "description": "Fat Star Color",
-                "type": "color",
-                "value": "#0e0"
-              },
-              {
-                "description": "Fill Color",
-                "type": "color",
-                "value": "rgb(0% 84.71% 84.71% / 33%)"
-              },
-              {
-                "description": "Fourier Line Width",
-                "type": "number",
-                "value": 0.075
-              },
-              {
-                "description": "Reference Line Width",
-                "type": "number",
-                "value": 0.04
-              }
-            ],
-            "userEditableDescription": "Middle Fourier",
-            "soundClips": [
-              {
-                "source": "local:7-pointed-star-shorts Scratch 51 Middle Fourier.wav",
-                "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Middle Fourier",
-                "lengthMs": 100000
-              }
-            ]
-          },
-          {
-            "registryKey": "Lazy Star Circuit",
-            "schedules": [
-              {
-                "description": "Circuit",
-                "type": "string",
-                "value": "0,2,5,0,3,5,1,3,6,1,4,6,2,4,0"
-              },
-              {
-                "description": "Fourier Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 0.5,
-                  "y": 10.5,
-                  "width": 5,
-                  "height": 5
-                }
-              },
-              {
-                "description": "Reference Rect",
-                "type": "rectangle",
-                "value": {
-                  "x": 6.3,
-                  "y": 13.3,
-                  "width": 2,
-                  "height": 2
-                }
-              },
-              {
-                "description": "Term Groups",
-                "type": "string",
-                "value": ",,0,,,,1,,,,2,,,,3 4,,,,5-7,,,,8-16,,,,17-,"
-              },
-              {
-                "description": "Step",
-                "type": "number",
-                "keyframes": [
-                  {
-                    "time": 0,
-                    "value": 0
-                  },
-                  {
-                    "time": 3193.548387096774,
-                    "value": 1
-                  },
-                  {
-                    "time": 3548.3870967741937,
-                    "value": 1
-                  },
-                  {
-                    "time": 6741.935483870968,
-                    "value": 2
-                  },
-                  {
-                    "time": 7096.774193548387,
-                    "value": 2
-                  },
-                  {
-                    "time": 10290.322580645161,
-                    "value": 3
-                  },
-                  {
-                    "time": 10645.16129032258,
-                    "value": 3
-                  },
-                  {
-                    "time": 13838.709677419354,
-                    "value": 4
-                  },
-                  {
-                    "time": 14193.548387096773,
-                    "value": 4
-                  },
-                  {
-                    "time": 17387.096774193546,
-                    "value": 5
-                  },
-                  {
-                    "time": 17741.935483870966,
-                    "value": 5
-                  },
-                  {
-                    "time": 20935.48387096774,
-                    "value": 6
-                  },
-                  {
-                    "time": 21290.32258064516,
-                    "value": 6
-                  },
-                  {
-                    "time": 24483.870967741932,
-                    "value": 7
-                  },
-                  {
-                    "time": 24838.709677419352,
-                    "value": 7
-                  },
-                  {
-                    "time": 28032.258064516125,
-                    "value": 8
-                  },
-                  {
-                    "time": 28387.096774193546,
-                    "value": 8
-                  },
-                  {
-                    "time": 31580.64516129032,
-                    "value": 9
-                  },
-                  {
-                    "time": 31935.48387096774,
-                    "value": 9
-                  },
-                  {
-                    "time": 35129.032258064515,
-                    "value": 10
-                  },
-                  {
-                    "time": 35483.87096774193,
-                    "value": 10
-                  },
-                  {
-                    "time": 38677.419354838705,
-                    "value": 11
-                  },
-                  {
-                    "time": 39032.25806451612,
-                    "value": 11
-                  },
-                  {
-                    "time": 42225.806451612894,
-                    "value": 12
-                  },
-                  {
-                    "time": 42580.64516129031,
-                    "value": 12
-                  },
-                  {
-                    "time": 45774.193548387084,
-                    "value": 13
-                  },
-                  {
-                    "time": 46129.0322580645,
-                    "value": 13
-                  },
-                  {
-                    "time": 49322.58064516127,
-                    "value": 14
-                  },
-                  {
-                    "time": 49677.41935483869,
-                    "value": 14
-                  },
-                  {
-                    "time": 52870.96774193546,
-                    "value": 15
-                  },
-                  {
-                    "time": 53225.80645161288,
-                    "value": 15
-                  },
-                  {
-                    "time": 56419.35483870965,
-                    "value": 16
-                  },
-                  {
-                    "time": 56774.19354838707,
-                    "value": 16
-                  },
-                  {
-                    "time": 59967.74193548384,
-                    "value": 17
-                  },
-                  {
-                    "time": 60322.58064516126,
-                    "value": 17
-                  },
-                  {
-                    "time": 63516.12903225803,
-                    "value": 18
-                  },
-                  {
-                    "time": 63870.96774193545,
-                    "value": 18
-                  },
-                  {
-                    "time": 67064.51612903223,
-                    "value": 19
-                  },
-                  {
-                    "time": 67419.35483870965,
-                    "value": 19
-                  },
-                  {
-                    "time": 70612.90322580643,
-                    "value": 20
-                  },
-                  {
-                    "time": 70967.74193548385,
-                    "value": 20
-                  },
-                  {
-                    "time": 74161.29032258062,
-                    "value": 21
-                  },
-                  {
-                    "time": 74516.12903225805,
-                    "value": 21
-                  },
-                  {
-                    "time": 77709.67741935482,
-                    "value": 22
-                  },
-                  {
-                    "time": 78064.51612903224,
-                    "value": 22
-                  },
-                  {
-                    "time": 81258.06451612902,
-                    "value": 23
-                  },
-                  {
-                    "time": 81612.90322580644,
-                    "value": 23
-                  },
-                  {
-                    "time": 84806.45161290321,
-                    "value": 24
-                  },
-                  {
-                    "time": 85161.29032258064,
-                    "value": 24
-                  },
-                  {
-                    "time": 88354.83870967741,
-                    "value": 25
-                  },
-                  {
-                    "time": 88709.67741935483,
-                    "value": 25
-                  },
-                  {
-                    "time": 91903.2258064516,
-                    "value": 26
-                  },
-                  {
-                    "time": 92258.06451612903,
-                    "value": 26
-                  },
-                  {
-                    "time": 95451.6129032258,
-                    "value": 27
-                  },
-                  {
-                    "time": 95806.45161290323,
-                    "value": 27
-                  },
-                  {
-                    "time": 99000,
-                    "value": 28
-                  }
-                ]
-              },
-              {
-                "description": "Corner Size",
-                "type": "number",
-                "keyframes": [
-                  {
-                    "time": 14000,
-                    "value": 0
-                  },
-                  {
-                    "time": 20000,
-                    "value": 0.4
-                  }
-                ]
-              },
-              {
-                "description": "Circle Color",
-                "type": "color",
-                "value": "rgb(100% 50.2% 0% / 0%)"
-              },
-              {
-                "description": "Thin Star Color",
-                "type": "color",
-                "value": "rgb(255, 0, 255)"
-              },
-              {
-                "description": "Fat Star Color",
-                "type": "color",
-                "value": "rgb(32, 64, 255)"
-              },
-              {
-                "description": "Fill Color",
-                "type": "color",
-                "value": "rgb(50.2% 0% 100% / 33%)"
-              },
-              {
-                "description": "Fourier Line Width",
-                "type": "number",
-                "value": 0.075
-              },
-              {
-                "description": "Reference Line Width",
-                "type": "number",
-                "value": 0.04
-              }
-            ],
-            "userEditableDescription": "Bottom Fourier",
-            "soundClips": [
-              {
-                "source": "local:7-pointed-star-shorts Scratch 51 Bottom Fourier.wav",
-                "startMsIntoScene": 0,
-                "notes": "♪ fourier-sounds Bottom Fourier"
-              }
-            ]
-          },
-          {
-            "registryKey": "Multi Text",
-            "schedules": [
-              {
-                "description": "Position",
+                "description": "Center",
                 "type": "point",
-                "value": {
-                  "x": 7.25,
-                  "y": 0.5
-                }
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  }
+                ]
               },
               {
-                "description": "Width",
-                "type": "number",
-                "value": 2.5
+                "description": "Background Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0% / 0%)"
               },
               {
-                "description": "Height",
+                "description": "Dim Dot Color",
+                "type": "color",
+                "value": "rgb(0% 18.82% 0%)"
+              },
+              {
+                "description": "Bright Dot Color",
+                "type": "color",
+                "value": "rgb(0% 34.9% 0%)"
+              },
+              {
+                "description": "Density",
                 "type": "number",
                 "value": 5
-              }
-            ],
-            "scalars": [
-              {
-                "description": "Width Mode",
-                "type": "select",
-                "value": "scale"
-              }
-            ],
-            "components": [
-              {
-                "registryKey": "Text Format",
-                "schedules": [
-                  {
-                    "description": "Color",
-                    "type": "color",
-                    "value": "#d8d800"
-                  }
-                ],
-                "scalars": [
-                  {
-                    "description": "Name",
-                    "type": "string",
-                    "value": "2x"
-                  }
-                ]
               },
               {
-                "registryKey": "Text Span",
-                "schedules": [
-                  {
-                    "description": "Content",
-                    "type": "string",
-                    "value": "Drums"
-                  },
-                  {
-                    "description": "Style",
-                    "type": "string",
-                    "value": "2x"
-                  }
-                ]
+                "description": "Dot Size",
+                "type": "number",
+                "value": 0.2
               },
               {
-                "registryKey": "Handwriting Effect",
-                "schedules": [
-                  {
-                    "description": "Progress",
-                    "type": "number",
-                    "keyframes": [
-                      {
-                        "time": 0,
-                        "value": 0
-                      },
-                      {
-                        "time": 3193.548387096774,
-                        "value": 1
-                      }
-                    ]
-                  }
-                ]
+                "description": "Seed",
+                "type": "string",
+                "value": "Green"
               }
             ],
-            "userEditableDescription": "Top Label"
+            "userEditableDescription": "Green"
           },
           {
-            "registryKey": "Multi Text",
+            "registryKey": "Freaky Dots",
             "schedules": [
               {
-                "description": "Position",
+                "description": "Center",
                 "type": "point",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 4.05
+                    },
+                    "easeAfter": "hold"
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": {
+                      "x": 4.5,
+                      "y": 11.950000000000001
+                    },
+                    "easeAfter": "hold"
+                  }
+                ]
+              },
+              {
+                "description": "Background Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0% / 0%)"
+              },
+              {
+                "description": "Dim Dot Color",
+                "type": "color",
+                "value": "hwb(240deg 0% 61%)"
+              },
+              {
+                "description": "Bright Dot Color",
+                "type": "color",
+                "value": "hwb(240deg 0% 45%)"
+              },
+              {
+                "description": "Density",
+                "type": "number",
+                "value": 5
+              },
+              {
+                "description": "Dot Size",
+                "type": "number",
+                "value": 0.15
+              },
+              {
+                "description": "Seed",
+                "type": "string",
+                "value": "Blue"
+              },
+              {
+                "description": "Sheet 3 Wiggle",
+                "type": "number",
+                "value": 1.5
+              },
+              {
+                "description": "Sheet 3 Period",
+                "type": "number",
+                "value": 4081
+              }
+            ],
+            "userEditableDescription": "Blue"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,6,5,1,4,3,0,6,2,5,4,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
                 "value": {
-                  "x": 7.25,
-                  "y": 11
+                  "x": 0.85,
+                  "y": 0.4,
+                  "width": 7.3,
+                  "height": 7.3
                 }
               },
               {
-                "description": "Width",
-                "type": "number",
-                "value": 2.5
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 108.5,
+                  "y": 1,
+                  "width": 7,
+                  "height": 7
+                }
               },
               {
-                "description": "Height",
-                "type": "number",
-                "value": 5
-              }
-            ],
-            "scalars": [
-              {
-                "description": "Width Mode",
-                "type": "select",
-                "value": "scale"
-              }
-            ],
-            "components": [
-              {
-                "registryKey": "Text Format",
-                "schedules": [
-                  {
-                    "description": "Color",
-                    "type": "color",
-                    "value": "rgb(255, 0, 255)"
-                  }
-                ],
-                "scalars": [
-                  {
-                    "description": "Name",
-                    "type": "string",
-                    "value": "7x"
-                  }
-                ]
+                "description": "Term Groups",
+                "type": "string",
+                "value": ",0,,1,,2,,3,,4 5,,6 7,,8-10,,11-14,,15-19,,20-29,,30-73,,74-1023,"
               },
               {
-                "registryKey": "Text Span",
-                "schedules": [
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
                   {
-                    "description": "Content",
-                    "type": "string",
-                    "value": "Wood-\nblock"
+                    "time": 0,
+                    "value": 0
                   },
                   {
-                    "description": "Style",
-                    "type": "string",
-                    "value": "7x"
+                    "time": 1760.0000000000005,
+                    "value": 1
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": 1
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": 2
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": 2
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": 3
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": 3
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": 4
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": 4
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": 5
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": 5
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": 6
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": 6
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": 7
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": 7
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": 8
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": 8
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": 9
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": 9
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": 10
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": 10
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": 11
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": 11
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": 12
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": 12
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": 13
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": 13
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": 14
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": 14
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": 15
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": 15
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": 16
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": 16
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": 17
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": 17
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": 18
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": 18
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": 19
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": 19
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": 20
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": 20
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": 21
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": 21
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": 22
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": 22
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": 23
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": 23
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": 24
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": 24
+                  },
+                  {
+                    "time": 44000.00000000001,
+                    "value": 25
                   }
                 ]
               },
               {
-                "registryKey": "Handwriting Effect",
-                "schedules": [
-                  {
-                    "description": "Progress",
-                    "type": "number",
-                    "keyframes": [
-                      {
-                        "time": 7096.774193548387,
-                        "value": 0
-                      },
-                      {
-                        "time": 10290.322580645161,
-                        "value": 1
-                      }
-                    ]
-                  }
-                ]
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(100% 0% 0% / 0%)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 0%)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0%)"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 33%)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.1
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
               }
             ],
-            "userEditableDescription": "Bottom Label"
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 52 Circuit 1.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Circuit 1",
+                "lengthMs": 45000
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,0,5,3,4,5,6,1,3,2,4,6,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0.85,
+                  "y": 8.3,
+                  "width": 7.3,
+                  "height": 7.3
+                }
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 800.5,
+                  "y": 1,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "0,,1,,2,,3,,4,,5,,6,,7 8,,9 10,,11-13,,14-21,,22-56,,57-1023"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": 1
+                  },
+                  {
+                    "time": 1760.0000000000005,
+                    "value": 1
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": 2
+                  },
+                  {
+                    "time": 3520.000000000001,
+                    "value": 2
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": 3
+                  },
+                  {
+                    "time": 5280.000000000002,
+                    "value": 3
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": 4
+                  },
+                  {
+                    "time": 7040.000000000002,
+                    "value": 4
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": 5
+                  },
+                  {
+                    "time": 8800.000000000002,
+                    "value": 5
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": 6
+                  },
+                  {
+                    "time": 10560.000000000002,
+                    "value": 6
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": 7
+                  },
+                  {
+                    "time": 12320.000000000002,
+                    "value": 7
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": 8
+                  },
+                  {
+                    "time": 14080.000000000002,
+                    "value": 8
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": 9
+                  },
+                  {
+                    "time": 15840.000000000002,
+                    "value": 9
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": 10
+                  },
+                  {
+                    "time": 17600.000000000004,
+                    "value": 10
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": 11
+                  },
+                  {
+                    "time": 19360.000000000004,
+                    "value": 11
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": 12
+                  },
+                  {
+                    "time": 21120.000000000004,
+                    "value": 12
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": 13
+                  },
+                  {
+                    "time": 22880.000000000004,
+                    "value": 13
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": 14
+                  },
+                  {
+                    "time": 24640.000000000004,
+                    "value": 14
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": 15
+                  },
+                  {
+                    "time": 26400.000000000004,
+                    "value": 15
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": 16
+                  },
+                  {
+                    "time": 28160.000000000004,
+                    "value": 16
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": 17
+                  },
+                  {
+                    "time": 29920.000000000004,
+                    "value": 17
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": 18
+                  },
+                  {
+                    "time": 31680.000000000004,
+                    "value": 18
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": 19
+                  },
+                  {
+                    "time": 33440.00000000001,
+                    "value": 19
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": 20
+                  },
+                  {
+                    "time": 35200.00000000001,
+                    "value": 20
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": 21
+                  },
+                  {
+                    "time": 36960.00000000001,
+                    "value": 21
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": 22
+                  },
+                  {
+                    "time": 38720.00000000001,
+                    "value": 22
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": 23
+                  },
+                  {
+                    "time": 40480.00000000001,
+                    "value": 23
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": 24
+                  },
+                  {
+                    "time": 42240.00000000001,
+                    "value": 24
+                  },
+                  {
+                    "time": 44000.00000000001,
+                    "value": 25
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0% / 0%)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(0% 0% 0%)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(0% 50.2% 100% / 0%)"
+              },
+              {
+                "description": "Fill Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 33%)"
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.1
+              },
+              {
+                "description": "Reference Line Width",
+                "type": "number",
+                "value": 0
+              }
+            ],
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts Scratch 52 Circuit 2.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds Circuit 2",
+                "lengthMs": 45000
+              }
+            ]
           }
         ]
       }
