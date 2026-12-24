@@ -28,6 +28,8 @@ import type { Soundtrack } from "canvas-recorder-lib/dev/soundtrack";
 import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
 import { scriptPanel, type ScriptPanelOptions } from "./script-panel";
+import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
+import { initializedArray } from "phil-lib/misc";
 
 // MARK: Videos
 
@@ -929,3 +931,43 @@ export function dump(filters?: DumpFilters): Showable[] {
 
 // TODO Move this into the library as philDebug.VisualEditor.dump.
 philDebug.ve_dump = dump;
+
+// MARK:  makeColorSchedules
+
+/**
+ * Create a schedule rotating the color over time.
+ * The schedule will start before 0 and end after duration, for simplicity.
+ * If you request multiple schedules, each will have the colors rotated 1/n of the way.
+ * @param settings `keyframeDuration` = how many ms per color, `count` = how many schedules, `duration` = when to end the schedules, `colors` defaults to {@link myRainbow}.
+ */
+export function makeColorSchedules(settings: {
+  keyframeDuration?: number;
+  count?: number;
+  duration?: number;
+  colors?: readonly string[];
+}) {
+  const keyframeDuration = settings.keyframeDuration ?? 3500 / 3;
+  const count = settings.count ?? 1;
+  const duration = settings.duration ?? root().duration;
+  const colors: readonly string[] = settings.colors ?? myRainbow;
+  const result: TimedKeyframe<string>[][] = initializedArray(
+    count,
+    (i): TimedKeyframe<string>[] => {
+      const phaseOffset = i / count;
+      const result: TimedKeyframe<string>[] = [];
+      /**
+       * Initially 0 or less.
+       */
+      let time = -phaseOffset * keyframeDuration * colors.length;
+      let colorIndex = 0;
+      do {
+        result.push({ time, value: colors[colorIndex] });
+        colorIndex = (colorIndex + 1) % colors.length;
+        time += keyframeDuration;
+      } while (time <= duration);
+      return result;
+    },
+  );
+  return result;
+}
+

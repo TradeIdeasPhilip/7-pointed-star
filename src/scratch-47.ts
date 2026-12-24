@@ -93,10 +93,3 @@ soundButtons({ video: "shorts", chapter: "Scratch 47" }, scratch47Sounds);
 // Aimed at the end where nothing happens for a while then a lot comes in bursts.
 // I'm not sure how to scale it.
 // There might be some small rhythm, then a few huge pops.
-
-// Top and bottom are the same, but top has no fill and bottom has no stroke.
-// Semi-transparent as always, 33% is standard.
-// It can be confusing on it's own, but together they might make sense.
-
-// Need one normal full star circuit on top and the same thing on bottom but with the fill and no stroke.
-// And then a second one where we have a lot of n way symmetry. 
