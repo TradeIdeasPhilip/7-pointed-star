@@ -194,6 +194,12 @@ export function coloredSource(circuit: Circuit): ColoredSource {
 export type Frame = {
   /** The curve.  `t` from 0 to 1 is the whole loop. */
   readonly f: ParametricFunction;
+  /**
+   * The same curve as `f`, but it remembers every point it computes, across frames.
+   * Only for values of `t` that come back every frame, or it grows forever (library-issues item 54).
+   * Missing when `f` already remembers.
+   */
+  readonly remembered?: ParametricFunction;
   /** Only `t` from 0 to `end` is drawn.  Less than 1 while the dot grows into the first curve. */
   readonly end: number;
   /**
@@ -338,9 +344,11 @@ export function getFrameRules(
             };
           }
           // Fresh functions every frame, so each frame's cache goes away with the frame.
-          // drawColoredFrame() asks for f(t * end), and end changes every frame, so every frame asks for new values of t.
+          // Anything that stops at end asks for new values of t every frame, because end changes every frame.
           // The library's cache inside each function keeps every point forever (library-issues item 54):
           // 2,500 a frame in Scratch 43 of the Shorts, until "Map maximum size exceeded".
+          // The parts that are finished growing ask for the same values of t every frame, so they use `remembered`.
+          // Without it, adding 647 terms at once took 180 ms a frame in Scratch 58.
           return {
             f: changingFunction(
               centerOfChange,
@@ -351,6 +359,7 @@ export function getFrameRules(
                 startingTermCount,
               ),
             ),
+            remembered: changingFunction(centerOfChange),
             end,
             segments: Math.max(numberOfDisplaySegments, 150),
           };
@@ -436,8 +445,8 @@ export function drawColoredFrame(
   colors: readonly [string, string, string],
   fillColor = "transparent",
 ) {
-  const { f, end, segments } = frame;
-  if (segments > 0) {
+  const { f, remembered = f, end, segments } = frame;
+  if (segments > 0 && fillColor != "transparent") {
     // The whole curve as one piece.  A dot or a straight line (segments == 0) has no inside.
     const whole = PathShape.glitchFreeParametric(
       (t) => f(t * end),
@@ -459,8 +468,10 @@ export function drawColoredFrame(
       const to = f(runEnd);
       piece = PathBuilder.M(from.x, from.y).L(to.x, to.y).pathShape;
     } else {
+      // The run that's still growing ends somewhere new every frame.  The runs before it don't change.
+      const g = run.end <= end ? remembered : f;
       piece = PathShape.glitchFreeParametric(
-        (s) => f(run.start + s * width),
+        (s) => g(run.start + s * width),
         Math.max(2, Math.ceil(segments * width)),
       );
     }

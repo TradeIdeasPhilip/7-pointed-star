@@ -158,6 +158,8 @@ Not a blocker:  the author moved on to other slides.  A good stress test to pick
    - Our copy, `getFrameRules()` in `src/colored-fourier.ts`, keeps its functions until Term Groups changes.  In Scratch 43, step 0 added 2,500 entries a frame, about 85 MB each time that step played, for each Star Circuit.
      After a few times through, the author saw "Map maximum size exceeded" (2^24 entries).
    - Fixed here (2026-12-16):  the dot's step makes fresh functions every frame, so each frame's cache goes with it.  The heap stays at 25 MB over 8 times through, and a frame is a little faster.
+     That made a big first step slow:  180 ms a frame in Scratch 58, where the bottom circuit adds 647 terms from nothing.
+     Since 2026-12-26 the color runs that are finished growing keep their points again (`remembered`), since they ask for the same `t` every frame.  Only the run still growing starts over.
    - The library's own Fourier component has the same step.  Its caches are freed when it replaces its animation cache, so it may be fine, but nothing bounds them in between.
    - Wanted:  a cache that can't grow without bound, or one that lives for one frame.  Its hits are mostly within a frame anyway, from `getDirection()`'s `t ± ε`.
 55. **Every Go To button makes a new DOM node every frame.**  `updateGoTo()` in `dev/canvas-recorder.ts` sets `goToBtn.textContent` for each keyframe row of every schedule shown, every frame, while playing.
@@ -165,6 +167,11 @@ Not a blocker:  the author moved on to other slides.  A good stress test to pick
    - In Scratch 43, with a Star Circuit selected (Zoom and Step have dozens of keyframes each), the trace's node count grew 7,000 a second, about 117 a frame.
    - Setting the existing text node's `data` instead would make no garbage.  Skipping rows that are scrolled out of view would also save the work.
    - Not proven to cause the freeze.  It's the steadiest source of new Blink objects in the trace, and the freeze was in Blink's heap.
+56. **High frequencies are drawn with too few segments.**  Found 2026-12-26.  The count is `8 * Math.min(maxFrequency, 110) + 7` in `fourier-shared.ts`, copied into our `getFrameRules()`.
+   - So 8 segments a turn up to frequency 110, then fewer:  3.8 at 232, 3 at 300, 1.7 at 512, where a circle can't look like one.
+   - Measured on one term at a time, the typical distance from the true curve, as a share of its radius:  0.2% at 110, 0.7% at 150, 4% at 232, 16% at 300.
+   - Invisible when those terms are tiny corrections to a big curve.  Plain to see when they're alone and zoomed in, like the backwards episodes (Shorts Scratch 27 and 29).
+   - Wanted:  a higher cap, or one the component can choose.  The cost is points times terms, so it's cheap with a few terms.
 
 ## Sound
 
