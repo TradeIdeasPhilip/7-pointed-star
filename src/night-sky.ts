@@ -12,6 +12,7 @@ import {
   TimedKeyframe,
   NumberScheduleInfo,
   RectangleScheduleInfo,
+  ScheduleInfo,
   Showable,
   ShowOptions,
   StringScheduleInfo,
@@ -59,7 +60,8 @@ type Star = {
  * In the component registry as "Night Sky".
  */
 export class NightSky implements Showable {
-  readonly registryKey = "Night Sky";
+  /** Typed `string`, so a subclass can have its own.  See `fourier-night-sky.ts`. */
+  readonly registryKey: string = "Night Sky";
   readonly description: string;
   readonly duration = 0;
   /** The whole canvas, by default.  Set `canvasRecorder.size` before creating one, as for `addScene()`. */
@@ -85,14 +87,14 @@ export class NightSky implements Showable {
     "Seed",
     "Second star to the right, and straight on till morning",
   );
-  readonly schedules = [
+  readonly schedules: readonly ScheduleInfo[] = [
     this.rectSchedule,
     this.topColorSchedule,
     this.bottomColorSchedule,
     this.starCountSchedule,
     this.starSizeSchedule,
     this.seedSchedule,
-  ] as const;
+  ];
   constructor(
     initialValues: {
       description?: string;
@@ -155,10 +157,20 @@ export class NightSky implements Showable {
 
   // MARK: Drawing
 
+  /** The colors of the sky at this moment.  Override this to get them from somewhere else. */
+  protected colorsAt(timeInMs: number): {
+    readonly topColor: string;
+    readonly bottomColor: string;
+  } {
+    return {
+      topColor: this.topColorSchedule.at(timeInMs),
+      bottomColor: this.bottomColorSchedule.at(timeInMs),
+    };
+  }
+
   show({ context, timeInMs }: ShowOptions) {
     const rect = this.rectSchedule.at(timeInMs);
-    const topColor = this.topColorSchedule.at(timeInMs);
-    const bottomColor = this.bottomColorSchedule.at(timeInMs);
+    const { topColor, bottomColor } = this.colorsAt(timeInMs);
     const starCount = this.starCountSchedule.at(timeInMs);
     const starSize = this.starSizeSchedule.at(timeInMs);
     /** User errors, to show on the canvas. */

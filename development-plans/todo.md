@@ -1,8 +1,13 @@
 # To do
 
-What's left that this project can finish by itself, easiest first.  **Updated 2026-12-21.**
+What's left that this project can finish by itself, easiest first.  **Updated 2026-12-25.**
 Each item is a line or two, with a link to the plan that has the details.  Check items off, or delete them, as they're done, and keep the date current.
 Library work is in [library-issues.md](library-issues.md), and in the library's own plans.
+
+## Done 2026-12-25
+
+- `fourierMotionAt()` in `fourier-motion.ts`, and the Fourier Night Sky that shows it:  a flash when a step's new terms all agree.  Scratch 57.
+- `copyChapter()` and `install()` in `quick-and-dirty-support.ts`:  start a slide from an old one, or merge two, from a script.  `setUp()` in `scratch-57.ts` is the example.
 
 ## Done 2026-12-21
 
@@ -62,7 +67,8 @@ Library work is in [library-issues.md](library-issues.md), and in the library's 
 
 ## Small
 
-- Sound for the small terms ([small-terms-sound.md](small-terms-sound.md)):  `noiseBins()` sounded like static, `sprinkle()` dropped to slow rhythms, `capped()` worked in №45.  `following()` is in Scratch 48.  Listen and tune.
+- Sound for the small terms ([small-terms-sound.md](small-terms-sound.md)):  `noiseBins()` sounded like static, `sprinkle()` dropped to slow rhythms, `capped()` worked in №45.  `following()` is in Scratch 48.
+  Next, after the visuals in Scratch 57:  one clip repeated at `capped()`'s top rate, with `fourierMotionAt()` as its envelope (the plan's 2026-12-25 status).
 - `scratch39Sounds()` in `scratch-39.ts` (2026-12-14):  it searches for "Top Fourier", "Middle Fourier" and "Bottom Fourier" as `StarCircuit`, but `scratch39()` works on Lazy Star Circuits.
   If they all have the default name, as in Scratch 37, the search throws.  Name them, or do as `scratch37Sounds()` does:  find all three, and give each sound a `name`.
   Its 250 ms comment about Top's woodblock is left over from Scratch 36.

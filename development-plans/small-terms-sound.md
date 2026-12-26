@@ -85,6 +85,26 @@ Checked in Node on Scratch 48's real terms:
   About as loud as the big terms' hits in step 19.  Use the levels if it's too quiet.
 Not heard yet when written.  Knobs:  `notesPerSecond`, `prominence`, `neighborhoodSeconds`, `accentSpacingSeconds`, `accent`, `backgroundLevel`, `accentLevel`.
 
+## Status, 2026-12-25:  pictures first, then a roll with an envelope
+
+The author's revision of the envelope idea:  "A realistic simulation would never lead to one single drum beat or cymbal crash each time the path is making a big change.
+You'd hear noise the whole time, but the noise would get louder and quieter."
+So repeat one clip over and over at `capped()`'s top rate, and use |the sum of the new terms| as its envelope, sampled about 60 times a second.
+First, show that number on the screen, in Scratch 57:  the Fourier Night Sky.  Not seen by the author yet when written.
+
+The number is ready to reuse:  `fourierMotionAt()` in `src/fourier-motion.ts`.  What it settles for the sound:
+- **The scale.**  Normal is √(the sum of the squares of the step's amplitudes), so there's nothing to measure ahead of time.
+  In Scratch 56's last step, normal frames are about 1 and the sharp corners are 3.4 to 6.6:  11 to 16 dB louder.
+- **When.**  The sweep's center is only on the curve part of the time.  Outside that, silence, or the neutral level.
+- **How often.**  60 times a second is enough, but take the largest value in each 1/60 s, not one point:  a corner's spike lasts about 9 ms.
+
+Ideas for the first try (Claude's):
+- One hit every 167 ms (6 a second) leaves gaps.  A corner between two hits would only turn up the tail of the last one.
+  Overlap 3 or 4 copies, evenly offset, so there's always something ringing.  A drum roll is the same idea.
+- Give each spike a release of 100 to 150 ms, like the sky's afterglow.  9 ms of any instrument is only a click.
+- Start with something that rings:  crash cymbal or gong.  Woodblock and marimba decay between hits.
+- An envelope with 0 or 1 new terms is flat.  Let the real instrument play those steps, as `capped()` does, and use this only for steps with many terms.
+- Corner 0 is at both ends of the curve, so it sounds twice, once at the start of the sweep and once at the end.
 
 ## The problem
 

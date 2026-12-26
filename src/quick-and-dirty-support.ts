@@ -8,6 +8,7 @@
  * * {@link fitSchedule}:  Step keyframes from 0 to a count, fit between two times, with pauses.  Pure.
  * * {@link addButtons}:  buttons, each with an optional text box, with one chapter's properties.
  * * {@link dump}:  search a chapter by level, Name and class.  `philDebug.ve_dump()` on the console.
+ * * {@link copyChapter} and {@link install}:  start a new slide from an old one.  Copy, change the copy, then put it in the chosen chapter.
  * * {@link withSchedule} and {@link dumpSchedules}:  the components {@link dump} finds that have a schedule, by its name and type.
  *
  * Small on purpose.  Grow them after real use, not before.
@@ -18,6 +19,7 @@ import {
   canSaveEasing,
   canvasRecorder,
   displayName,
+  DurationAgnosticComponent,
   easeName,
   NAMED_EASINGS,
   type ScheduleInfo,
@@ -25,6 +27,8 @@ import {
   type TimedKeyframe,
 } from "canvas-recorder-lib";
 import type { Soundtrack } from "canvas-recorder-lib/dev/soundtrack";
+import { buildComponents } from "canvas-recorder-lib/src/slide-components/serialize";
+import { serializeComponents } from "canvas-recorder-lib/src/snapshot";
 import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
 import { root, saveOutsideChanges } from "./console-support";
 import { scriptPanel, type ScriptPanelOptions } from "./script-panel";
@@ -599,8 +603,7 @@ export class ToCommit {
  * A plain number is a share of the time left over, after the fixed times.  `{ type: "ms", value }` is a fixed time.
  */
 export type SimpleRequest =
-  | number
-  | { readonly type: "ms" | "remainder"; readonly value: number };
+  number | { readonly type: "ms" | "remainder"; readonly value: number };
 
 export type FitScheduleInputs = {
   /** Where the first pause starts.  Defaults to 0. */
@@ -932,6 +935,84 @@ export function dump(filters?: DumpFilters): Showable[] {
 // TODO Move this into the library as philDebug.VisualEditor.dump.
 philDebug.ve_dump = dump;
 
+// MARK: Drafts
+
+/** A slide, or a draft of one:  what `addScene()` makes, with replaceable components, a Min Duration and maybe sound clips. */
+export type Scene = DurationAgnosticComponent &
+  Required<Pick<Showable, "replaceableComponents">> &
+  Pick<Showable, "soundClips">;
+
+function assertScene(chapter: Showable): Scene {
+  if (
+    !(chapter instanceof DurationAgnosticComponent) ||
+    !chapter.replaceableComponents
+  ) {
+    throw new Error(`"${displayName(chapter)}" isn't a scene.`);
+  }
+  return chapter as Scene;
+}
+
+/**
+ * A copy of a slide, to change and then {@link install}.  The start of most new slides.
+ *
+ * ```ts
+ * const draft = copyChapter("Scratch 14");
+ * // … any number of changes to the draft …
+ * install(draft);
+ * ```
+ *
+ * The draft isn't in the video, so nothing done to it can change the original, or anything on the screen.
+ * Search it with {@link dump}`({ from: draft, … })`, and change it directly, with `schedule.set()`.
+ * {@link commit} is only for what's already in the video.
+ *
+ * To merge slides, copy each one, and move what you want from one copy to the other.
+ * The colors come from Scratch 14 here, and the positions from Scratch 19:
+ *
+ * ```ts
+ * const draft = copyChapter("Scratch 14");
+ * const stars = dump({ from: draft, className: LazyStarCircuit, assertMin: 1 });
+ * const places = dump({ from: copyChapter("Scratch 19"), className: LazyStarCircuit, assertMin: 1 });
+ * for (const [star, place] of zip(stars, places)) {
+ *   star.fourierRectSchedule.set(place.fourierRectSchedule.schedule);
+ * }
+ * install(draft);
+ * ```
+ *
+ * It has the components, the Min Duration and the scene's own sound clips.
+ * A clip's file isn't copied:  the two slides share it.
+ * @param name As in {@link chapter}:  the name the Edit list shows, anywhere in this video.
+ */
+export function copyChapter(name: string): Scene {
+  const original = assertScene(chapter(name));
+  const draft = assertScene(new DurationAgnosticComponent(`Copy of ${name}`));
+  draft.minDurationScalar.value = original.minDurationScalar.value;
+  draft.soundClips = structuredClone(original.soundClips);
+  // The same way the library copies a component, plus structuredClone().
+  // Without that, a rectangle or a point would be the same object in both slides.
+  const saved = serializeComponents(original.replaceableComponents.get());
+  draft.replaceableComponents.replace(buildComponents(structuredClone(saved)));
+  return draft;
+}
+
+/**
+ * Replace everything in the chapter chosen in the Edit list with a draft, and save.  One undo step.
+ * The chapter keeps its name and its place in the video.
+ *
+ * This moves the components, so the draft is empty afterward.
+ * Whatever the script found in the draft is now in the video, and ready for {@link commit}.
+ * @param draft Usually from {@link copyChapter}.
+ */
+export function install(draft: Scene): void {
+  const target = assertScene(root());
+  const components = draft.replaceableComponents.get();
+  // A component can only be in one place at a time.
+  draft.replaceableComponents.replace([]);
+  target.replaceableComponents.replace(components);
+  target.minDurationScalar.value = draft.minDurationScalar.value;
+  target.soundClips = draft.soundClips ?? [];
+  philDebug.VisualEditor.refreshGUI("structure");
+}
+
 // MARK:  makeColorSchedules
 
 /**
@@ -970,4 +1051,3 @@ export function makeColorSchedules(settings: {
   );
   return result;
 }
-

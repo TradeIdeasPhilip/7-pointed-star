@@ -119,6 +119,9 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   A prototype for the library (`library-issues.md`, item 35).
   In code, pass the class, `dump({ className: StarCircuit })`, and the result is typed.  On the console, its name as a string.
   `withSchedule(name, type, filters = {})` (`philDebug.withSchedule`):  the components `dump(filters)` finds with that schedule, each with the schedule, typed by `type`.
+  `copyChapter("Scratch 56")`:  a copy of a slide that isn't in the video, a draft (2026-12-25).  Search it with `dump({ from: draft, … })`, change it with `schedule.set()`, not `commit()`.
+  `install(draft)` replaces everything in the chosen chapter, its Min Duration and own sound clips included, and saves.  Inputs, changes, output, like a commit.
+  To merge slides, copy both, and move values from one copy to the other.  It copies replaceable components only, all a scene has.  The copy is deep:  rebuilt components alone would share rectangles and points with the original.
   `dumpSchedules(filters = {})` (`philDebug.dumpSchedules`) prints a ready-to-paste `withSchedule()` line for each kind of schedule, with counts.
 - `src/fourier-sounds.ts`:  a prototype, a box of crayons (2026-12-11).  Sound for Star Circuits, added by scripts after the fact, never by the components.  `quick-and-dirty.ts` imports it.
   `termEvents(circuit)`:  each term each step adds, with `msAtTurn(x)`, the time `x` turns in.  Turn `k` ends when the sweep's front reaches `t = k/|f|` (`getFrameRules()`), found by bisecting Step, so sounds follow Step's easing.
@@ -314,6 +317,10 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
 - `src/scratch-38.ts`:  `philDebug.scratch38()`, for Scratch 38 in the Shorts:  an assembly line.  Lazy Star Circuits on a diagonal, all the same circuit, each a fixed time ahead of the next.
   A slide moves each one up a place while the last pauses, so it loops.  The first circuit is the master for Circuit and Term Groups.  It uses `ToCommit` and `fitSchedule()`.
   The model for changes `commit()` can't check (Names, Min Duration):  after `commit()`, so a throw changes nothing, then `saveOutsideChanges()`, with comments on what each one notifies.
+- `src/scratch-57.ts`:  `philDebug.scratch57`, for Scratch 57 in the Shorts:  Scratch 56 with a Fourier Night Sky.  `setUp()` once, then `updateAll()` after any change.
+  `setUp()` is the model for starting a slide from an old one:  `copyChapter("Scratch 56")`, change the draft, `install()` it.  It refuses to run on Scratch 56, and replaces everything in whatever else is chosen.
+  `updateAll()` runs the parts in order, since two of them read Full's new Step.
+  Its sound is Scratch 56's, sharing its file, until its options say otherwise (the comment there).  Scratch 56 is finished; don't change `scratch-56.ts`.
 - `src/console-support.ts`:  for console commands.  `root()`, what's chosen in the Edit list, and `saveOutsideChanges()`, which saves what a command changed.
   It saves with the library's `philDebug.VisualEditor.refreshGUI("properties")` (0.8.4), which keeps the selection, in any chapter.  `philDebug.ve_saveOutsideChanges` is the same, for old snippets.
   Before 0.8.4 the console had no way to save, so `addScene()` gave each scene an invisible root panel to borrow one.  Buttons don't need this:  they save through their own panel.
@@ -323,6 +330,16 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Copied from the hexagram videos (random-svg-tests 0707534, ✶39); the defaults are the old values, except Seed (it was "Good Night 🌛").  The default Rect is the whole canvas.
   Star i is the same whatever Number of Stars is, and a fraction fades in the next one.  `Random.fromString()` logs, so it keeps one generator per seed.
   Like Tessellating Triangles, a plain Showable with duration 0:  not on the timeline, and the same at any time.
+- `src/fourier-night-sky.ts`:  a prototype (2026-12-25), for Scratch 57 of the Shorts.  A Night Sky whose colors follow a Fourier animation beside it.  Registered as "Fourier Night Sky".
+  Night Sky's `colorsAt()` is `protected` for this, and its `registryKey` is typed `string`.  Top Color and Bottom Color are gone; Follow is new, the Name of a sibling ("Full" by default).
+  It finds the sibling with `parent` on every frame, and reads its fields, not what was drawn.  So it can be drawn first, with no parent component to coordinate.
+  The number becomes a color through `SKY`, at the top of the file, with a 150 ms afterglow for a flash.  Checks lists each step's biggest change.
+  Its brightest color stays under 10% luminance on purpose:  the last step flashes 13 times in 3.8 s, over the web's limit of 3 a second for photosensitive viewers.
+- `src/fourier-motion.ts`:  the number behind it, and no drawing.  `fourierMotionAt(component, timeInMs)`:  |the sum of the step's new terms| at the center of the sweep, compared to normal.
+  Normal is √(the sum of the squares of the amplitudes), exactly the RMS of |Δ| over the curve.  So the scale needs no script and no samples.  Over 2 is rare by chance (2%).
+  `undefined` is neutral:  0 or 1 new terms, Step holding still, or the sweep's center off the end of the curve (`0.2 / |f|` of the step's *first* term, 17 to 548 ms in Scratch 56).
+  It takes the largest value the center passes during the frame:  a corner's spike lasts about 9 ms, half a frame.
+  Not averaged over the sweep's width like `motion-curve.ts`, which flattens the spikes.  No DOM, so Node can check it.
 - `src/freaky-dots.ts`:  a background, three copies of one sheet of random dots, each turned a little around Center, so the dots swirl around it.  Registered as "Freaky Dots".
   From the hexagram videos (random-svg-tests bf4e80a, ✶36), where SVG turbulence filters made 4K slow and hot.  Here each dot is an ellipse in a Path2D, turned by the canvas transform.
   The circles (a Glass pattern) only appear because the three sheets are the same dots.  The library's abandoned try, `test-project/src/showcase/freaky-dots.ts`, used three different sets, and no `moveTo()` before each `ellipse()`.

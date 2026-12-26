@@ -15,6 +15,7 @@ import "./tunneled-fourier.ts";
 import "./tunneled-path.ts";
 import "./circuit-grid.ts";
 import "./colorful-star.ts";
+import "./fourier-night-sky.ts";
 import "./freaky-dots.ts";
 import "./lazy-star-circuit.ts";
 import "./night-sky.ts";
@@ -67,6 +68,7 @@ import "./scratch-53.ts";
 import "./scratch-54.ts";
 import "./scratch-55.ts";
 import "./scratch-56.ts";
+import "./scratch-57.ts";
 import "./temp-console.ts";
 
 // MARK: Quick and dirty

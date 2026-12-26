@@ -195,7 +195,8 @@ async function scratch56Sounds(scene: Showable, force: boolean) {
           [[1, onTurns(sample(SAMPLES.gong))]],
           onTurns(sample(SAMPLES.bassDrum)),
         ),
-      ),{name:"gong"}
+      ),
+      { name: "gong", force },
     ),
   ];
 }
