@@ -192,9 +192,14 @@ function whenStepReaches(
 /**
  * Every term the circuit's steps add, with when it turns.  In the order Step adds them.
  * Uses Circuit and Term Groups at 0 ms.  Skips frequency 0, and steps Step never takes.
+ * @param termGroups Which terms each step adds, by rank, in place of the circuit's Term Groups.
+ * Step still comes from the circuit.  A term listed in two steps plays in both.
  * @throws If the circuit doesn't parse.
  */
-export function termEvents(circuit: StarCircuit): TermEvent[] {
+export function termEvents(
+  circuit: StarCircuit,
+  termGroups?: readonly (readonly number[])[],
+): TermEvent[] {
   const terms = circuit.fourierTermsAt(0);
   if (typeof terms == "string") {
     throw new Error(`${displayName(circuit)}:  ${terms}`);
@@ -204,10 +209,18 @@ export function termEvents(circuit: StarCircuit): TermEvent[] {
     terms,
     parseTermGroups(circuit.termGroupsSchedule.at(0), terms.length).groups,
   );
+  /** The terms each step adds.  As drawn:  `orderTerms()` removed any term an earlier step added. */
+  let steps = keyframes
+    .slice(1)
+    .map((end, step) => ordered.slice(keyframes[step], end));
+  if (termGroups) {
+    // One group at a time, so a term can be in more than one step.
+    steps = termGroups.map((group) => orderTerms(terms, [group]).terms);
+  }
   const stepSchedule = circuit.stepSchedule;
   const result: TermEvent[] = [];
-  for (let step = 0; step + 1 < keyframes.length; step++) {
-    const added = ordered.slice(keyframes[step], keyframes[step + 1]);
+  for (let step = 0; step < steps.length; step++) {
+    const added = steps[step];
     if (added.length == 0) {
       continue;
     }
@@ -1600,6 +1613,12 @@ export type FourierSoundsOptions = {
    * Not with an {@link Ensemble}, which plays every term already.
    */
   readonly residue?: Residue;
+  /**
+   * Make the sound from these terms, a list of ranks for each step, in place of the circuit's Term Groups.
+   * For circuits that each show only some of one list.  Step still comes from the circuit.
+   * A file that exists is kept, so after changing this, use `force`.
+   */
+  readonly termGroups?: readonly (readonly number[])[];
 };
 
 /**
@@ -1626,7 +1645,7 @@ export async function fourierSounds(
     }
   }
   const fileName = soundFileName({ name, chapter });
-  const all = termEvents(circuit);
+  const all = termEvents(circuit, options.termGroups);
   const ensemble = typeof instrument == "function" ? undefined : instrument;
   const perTerm = typeof instrument == "function" ? instrument : silent;
   if (ensemble && options.residue) {
