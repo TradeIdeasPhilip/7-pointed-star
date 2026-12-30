@@ -72,6 +72,7 @@ import "./scratch-56.ts";
 import "./scratch-57.ts";
 import "./scratch-58.ts";
 import "./scratch-59.ts";
+import "./scratch-60.ts";
 import "./scratch-61.ts";
 import "./temp-console.ts";
 
