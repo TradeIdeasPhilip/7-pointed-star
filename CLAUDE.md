@@ -224,6 +224,8 @@ If its first line isn't the newest commit on `master`, the last deploy failed.  
   Its text box takes three shares of the total amplitude, "0.001 0.01 0.03":  the pile's largest term, the pile's total, and each build group's least (Rebuild's Minimum, 3%).  The third is optional.
   Use it, not the step panel's Rebuild Term Groups, which knows nothing of the pile:  it would make the switch at 5.5 s jump.
   Columns and Rows make a grid.  Override `makePieces()` for other shapes, like a jigsaw's.  Not based on Star Circuit, and it changes no existing class.
+- `src/wheel.ts`:  a wooden wheel:  a washer cut from `public/images/wood-grain.jpg`, an axle filling the hole, and a handle on the rim.  Registered as "Wheel".
+  Rotations are full turns, clockwise on screen, with the handle at 3 o'clock at 0.  `handleAt(timeInMs)` gives `{ x, y, r }`, the one place it's computed, so other components can attach to it.
 - `src/test-pattern.ts`:  a picture for testing, made for Puzzle Pieces.  A rainbow, white toward the top and black toward the bottom, with a circle, both diagonals and a border.  Registered as "Test Pattern".
 - `src/path-warp-effect.ts`:  a prototype.  The base class for Multi Text effects that move every point of the text by a function, `PathWarpEffect`.
   The first text effects made outside the library.  An effect is a direct child of a Multi Text, registered with `isTextEffect` and `hiddenByDefault`, as the library's Handwriting Effect is.  `registerPathWarp()` does that.

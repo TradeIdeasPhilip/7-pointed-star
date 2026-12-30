@@ -52665,6 +52665,71 @@
             "userEditableDescription": "Bottom Shadow"
           }
         ]
+      },
+      {
+        "description": "Scratch 60",
+        "components": [
+          {
+            "registryKey": "Rectangle",
+            "schedules": [
+              {
+                "description": "Color",
+                "type": "color",
+                "value": "black"
+              },
+              {
+                "description": "Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 9,
+                  "height": 16
+                }
+              }
+            ],
+            "userEditableDescription": "Background"
+          },
+          {
+            "registryKey": "Wheel",
+            "schedules": [
+              {
+                "description": "Rotations",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 5000,
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Scale",
+                "type": "number",
+                "value": 2.9
+              },
+              {
+                "description": "Y Offset",
+                "type": "number",
+                "value": 0.4
+              },
+              {
+                "description": "Axle Color",
+                "type": "color",
+                "value": "rgb(41.18% 41.18% 41.18% / 0%)"
+              },
+              {
+                "description": "Handle Color",
+                "type": "color",
+                "value": "rgb(0% 100% 0%)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "soundClips": [
