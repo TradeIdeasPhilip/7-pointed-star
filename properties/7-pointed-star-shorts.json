@@ -52672,7 +52672,7 @@
           {
             "description": "Min Duration",
             "type": "number",
-            "value": 69000
+            "value": 70000
           }
         ],
         "components": [
@@ -52889,7 +52889,7 @@
                 "description": "Reference Rect",
                 "type": "rectangle",
                 "value": {
-                  "x": 5.845535714285714,
+                  "x": 25.845535714285713,
                   "y": 12.649107142857144,
                   "width": 2.7392857142857148,
                   "height": 2.9118055555555546
@@ -53258,6 +53258,19 @@
                     "value": "cyan"
                   }
                 ]
+              },
+              {
+                "description": "Fourier Line Width",
+                "type": "number",
+                "value": 0.15
+              }
+            ],
+            "soundClips": [
+              {
+                "source": "local:7-pointed-star-shorts multiple.wav",
+                "startMsIntoScene": 0,
+                "notes": "♪ fourier-sounds multiple",
+                "lengthMs": 70000
               }
             ]
           },
@@ -53453,7 +53466,7 @@
                 "description": "Center",
                 "type": "point",
                 "value": {
-                  "x": 2,
+                  "x": 3.5,
                   "y": 14
                 }
               },
@@ -53638,7 +53651,7 @@
                 "description": "Center",
                 "type": "point",
                 "value": {
-                  "x": 5,
+                  "x": 6.5,
                   "y": 14
                 }
               },

@@ -4636,7 +4636,7 @@ Current:    undefined
 → Scratch 60
 → → Min Duration
 TypeScript: 5000
-Current:    69000
+Current:    70000
 → → Wheel #1
   [added]
   const wheel = new Wheel({ description: "Wheel" });
@@ -4654,12 +4654,14 @@ Current:    69000
   [added]
   const lazyStarCircuit12 = new LazyStarCircuit({ description: "Lazy Star Circuit" });
   lazyStarCircuit12.circuitSchedule.set("0,2,4,6,3,5,0,4,1,5,2,6,1,3,0");
-  lazyStarCircuit12.referenceRectSchedule.set({"x":5.845535714285714,"y":12.649107142857144,"width":2.7392857142857148,"height":2.9118055555555546});
+  lazyStarCircuit12.referenceRectSchedule.set({"x":25.845535714285713,"y":12.649107142857144,"width":2.7392857142857148,"height":2.9118055555555546});
   lazyStarCircuit12.termGroupsSchedule.set("3, 0, 2, 1, 4, 5 6, 7 8, 9 10, 11-13, 14-17, 18-27, 28-53, 54-201, 202-1023");
   lazyStarCircuit12.stepSchedule.set([{"time":0,"value":0},{"time":4000,"value":1},{"time":5000,"value":1},{"time":9000,"value":2},{"time":10000,"value":2},{"time":14000,"value":3},{"time":15000,"value":3},{"time":19000,"value":4},{"time":20000,"value":4},{"time":24000,"value":5},{"time":25000,"value":5},{"time":29000,"value":6},{"time":30000,"value":6},{"time":34000,"value":7},{"time":35000,"value":7},{"time":39000,"value":8},{"time":40000,"value":8},{"time":44000,"value":9},{"time":45000,"value":9},{"time":49000,"value":10},{"time":50000,"value":10},{"time":54000,"value":11},{"time":55000,"value":11},{"time":59000,"value":12},{"time":60000,"value":12},{"time":64000,"value":13},{"time":65000,"value":13},{"time":69000,"value":14}]);
   lazyStarCircuit12.circleColorSchedule.set("rgb(100% 0% 0% / 0%)");
   lazyStarCircuit12.thinStarColorSchedule.set([{"time":0,"value":"rgb(0% 100% 0%)"},{"time":4000,"value":"rgb(0% 100% 0%)"},{"time":5000,"value":"hwb(300deg 25% 0%)"},{"time":9000,"value":"hwb(300deg 25% 0%)"},{"time":10000,"value":"rgb(255, 0, 0)"},{"time":14000,"value":"rgb(255, 0, 0)"},{"time":15000,"value":"rgb(255, 128, 0)"},{"time":19000,"value":"rgb(255, 128, 0)"},{"time":20000,"value":"yellow"},{"time":24000,"value":"yellow"},{"time":25000,"value":"yellow"},{"time":29000,"value":"yellow"},{"time":30000,"value":"yellow"},{"time":34000,"value":"yellow"},{"time":35000,"value":"yellow"},{"time":39000,"value":"yellow"},{"time":40000,"value":"yellow"},{"time":44000,"value":"yellow"},{"time":45000,"value":"yellow"},{"time":49000,"value":"yellow"},{"time":50000,"value":"yellow"},{"time":54000,"value":"yellow"},{"time":55000,"value":"yellow"},{"time":59000,"value":"yellow"},{"time":60000,"value":"yellow"},{"time":64000,"value":"yellow"},{"time":65000,"value":"yellow"},{"time":69000,"value":"yellow"}]);
   lazyStarCircuit12.fatStarColorSchedule.set([{"time":0,"value":"rgb(0% 100% 0%)"},{"time":4000,"value":"rgb(0% 100% 0%)"},{"time":5000,"value":"hwb(300deg 25% 0%)"},{"time":9000,"value":"hwb(300deg 25% 0%)"},{"time":10000,"value":"rgb(255, 0, 0)"},{"time":14000,"value":"rgb(255, 0, 0)"},{"time":15000,"value":"rgb(255, 128, 0)"},{"time":19000,"value":"rgb(255, 128, 0)"},{"time":20000,"value":"yellow"},{"time":24000,"value":"yellow"},{"time":25000,"value":"yellow"},{"time":29000,"value":"yellow"},{"time":30000,"value":"yellow"},{"time":34000,"value":"yellow"},{"time":35000,"value":"cyan"},{"time":39000,"value":"cyan"},{"time":40000,"value":"cyan"},{"time":44000,"value":"cyan"},{"time":45000,"value":"cyan"},{"time":49000,"value":"cyan"},{"time":50000,"value":"cyan"},{"time":54000,"value":"cyan"},{"time":55000,"value":"cyan"},{"time":59000,"value":"cyan"},{"time":60000,"value":"cyan"},{"time":64000,"value":"cyan"},{"time":65000,"value":"cyan"},{"time":69000,"value":"cyan"}]);
+  lazyStarCircuit12.fourierLineWidthSchedule.set(0.15);
+  lazyStarCircuit12.soundClips = [{"source":"local:7-pointed-star-shorts multiple.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds multiple","lengthMs":70000}];
   scratch60.replaceableComponents!.push(lazyStarCircuit12);
 → → Wheel #2
   [added]
@@ -4678,7 +4680,7 @@ Current:    69000
 → → Wheel #3
   [added]
   const wheel3 = new Wheel({ description: "Wheel" });
-  wheel3.centerSchedule.set({"x":2,"y":14});
+  wheel3.centerSchedule.set({"x":3.5,"y":14});
   wheel3.wheelRadiusSchedule.set(0.813714125284468);
   wheel3.axleRadiusSchedule.set(0.2);
   wheel3.handleRadiusSchedule.set(0.2);
@@ -4692,7 +4694,7 @@ Current:    69000
 → → Wheel #4
   [added]
   const wheel4 = new Wheel({ description: "Wheel" });
-  wheel4.centerSchedule.set({"x":5,"y":14});
+  wheel4.centerSchedule.set({"x":6.5,"y":14});
   wheel4.wheelRadiusSchedule.set(0.9494833441691966);
   wheel4.axleRadiusSchedule.set(0.2);
   wheel4.handleRadiusSchedule.set(0.2);
