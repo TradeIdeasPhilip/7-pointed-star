@@ -56278,6 +56278,176 @@
             ]
           }
         ]
+      },
+      {
+        "description": "Scratch 62",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 40000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Tessellating Triangles",
+            "schedules": [
+              {
+                "description": "▲ Color",
+                "type": "color",
+                "value": "rgb(0% 50.2% 0%)"
+              },
+              {
+                "description": "▼ Color",
+                "type": "color",
+                "value": "hsl(180deg 100% 27%)"
+              }
+            ]
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,5,6,0,2,4,6,1,3,4,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1,
+                  "y": 0.5,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 3000000
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 88.5,
+                  "y": 8,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "1020, 1019, 1017, 0, 1, 2, 3, 4, 5, 6 7, 8-10, 11-14, 15-19, 20-26, 27-39, 40-84, 85-1021"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 40000,
+                    "value": 4
+                  }
+                ]
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 0%)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(255, 128, 0)"
+              }
+            ],
+            "userEditableDescription": "Top"
+          },
+          {
+            "registryKey": "Lazy Star Circuit",
+            "schedules": [
+              {
+                "description": "Circuit",
+                "type": "string",
+                "value": "0,1,2,3,5,6,0,2,4,6,1,3,4,5,0"
+              },
+              {
+                "description": "Fourier Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 1,
+                  "y": 8.5,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Zoom",
+                "type": "number",
+                "value": 3000000
+              },
+              {
+                "description": "Reference Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 88.5,
+                  "y": 8,
+                  "width": 7,
+                  "height": 7
+                }
+              },
+              {
+                "description": "Term Groups",
+                "type": "string",
+                "value": "1020, 1019, 1017, 0, 1, 2, 3, 4, 5, 6 7, 8-10, 11-14, 15-19, 20-26, 27-39, 40-84, 85-1021"
+              },
+              {
+                "description": "Step",
+                "type": "number",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 40000,
+                    "value": 4
+                  }
+                ]
+              },
+              {
+                "description": "Circle Color",
+                "type": "color",
+                "value": "rgb(128, 0, 255)"
+              },
+              {
+                "description": "Thin Star Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100% / 0%)"
+              },
+              {
+                "description": "Fat Star Color",
+                "type": "color",
+                "value": "rgb(255, 0, 255)"
+              }
+            ],
+            "userEditableDescription": "Bottom"
+          }
+        ],
+        "soundClips": [
+          {
+            "source": "local:7-pointed-star-shorts 2026-12-31 12-59-00.991.wav",
+            "startMsIntoScene": 0,
+            "startMsIntoClip": 438.563674,
+            "lengthMs": 39496.436326
+          }
+        ]
       }
     ],
     "soundClips": [

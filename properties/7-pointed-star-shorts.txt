@@ -4811,3 +4811,45 @@ Current:    undefined
   bottom12.userEditableDescription = "Bottom";
   bottom12.soundClips = [{"source":"local:7-pointed-star-shorts Scratch 61 bottom.wav","startMsIntoScene":0,"notes":"♪ fourier-sounds bottom","lengthMs":90000}];
   scratch61.replaceableComponents!.push(bottom12);
+→ Scratch 62
+→ → Min Duration
+TypeScript: 5000
+Current:    40000
+→ → Sound Clips
+TypeScript: undefined
+Current:    [{"source":"local:7-pointed-star-shorts 2026-12-31 12-59-00.991.wav","startMsIntoScene":0,"startMsIntoClip":438.563674,"lengthMs":39496.436326}]
+→ → Background
+  [deleted]
+→ → Tessellating Triangles
+  [added]
+  const tessellatingTriangles14 = new TessellatingTriangles({ description: "Tessellating Triangles" });
+  tessellatingTriangles14.upColorSchedule.set("rgb(0% 50.2% 0%)");
+  tessellatingTriangles14.downColorSchedule.set("hsl(180deg 100% 27%)");
+  scratch62.replaceableComponents!.push(tessellatingTriangles14);
+→ → Top
+  [added]
+  const top13 = new LazyStarCircuit({ description: "Top" });
+  top13.circuitSchedule.set("0,1,2,3,5,6,0,2,4,6,1,3,4,5,0");
+  top13.fourierRectSchedule.set({"x":1,"y":0.5,"width":7,"height":7});
+  top13.zoomSchedule.set(3000000);
+  top13.referenceRectSchedule.set({"x":88.5,"y":8,"width":7,"height":7});
+  top13.termGroupsSchedule.set("1020, 1019, 1017, 0, 1, 2, 3, 4, 5, 6 7, 8-10, 11-14, 15-19, 20-26, 27-39, 40-84, 85-1021");
+  top13.stepSchedule.set([{"time":0,"value":0},{"time":40000,"value":4}]);
+  top13.thinStarColorSchedule.set("rgb(100% 100% 100% / 0%)");
+  top13.fatStarColorSchedule.set("rgb(255, 128, 0)");
+  top13.userEditableDescription = "Top";
+  scratch62.replaceableComponents!.push(top13);
+→ → Bottom
+  [added]
+  const bottom13 = new LazyStarCircuit({ description: "Bottom" });
+  bottom13.circuitSchedule.set("0,1,2,3,5,6,0,2,4,6,1,3,4,5,0");
+  bottom13.fourierRectSchedule.set({"x":1,"y":8.5,"width":7,"height":7});
+  bottom13.zoomSchedule.set(3000000);
+  bottom13.referenceRectSchedule.set({"x":88.5,"y":8,"width":7,"height":7});
+  bottom13.termGroupsSchedule.set("1020, 1019, 1017, 0, 1, 2, 3, 4, 5, 6 7, 8-10, 11-14, 15-19, 20-26, 27-39, 40-84, 85-1021");
+  bottom13.stepSchedule.set([{"time":0,"value":0},{"time":40000,"value":4}]);
+  bottom13.circleColorSchedule.set("rgb(128, 0, 255)");
+  bottom13.thinStarColorSchedule.set("rgb(100% 100% 100% / 0%)");
+  bottom13.fatStarColorSchedule.set("rgb(255, 0, 255)");
+  bottom13.userEditableDescription = "Bottom";
+  scratch62.replaceableComponents!.push(bottom13);
