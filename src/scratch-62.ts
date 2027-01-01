@@ -4,6 +4,13 @@ import { dump } from "./quick-and-dirty-support";
 import { allEqual } from "./utility";
 import { philDebug } from "phil-lib/misc";
 
+// Note:  The original version of this looked different when I posted it.
+// https://youtube.com/shorts/dwfPw0m-NY0?feature=share
+// We did not have enough segments to display the first circle properly.
+// I raised the frequency cutoff from 110 (which was arbitrarily chosen)
+// to 344, the largest used in the 3 steps used in this video.
+// Now the circle looks like a circle.
+
 function termsInOrder() {
   const timeInMs = 0;
   const circuits = dump({ className: LazyStarCircuit, assertMin: 1 });

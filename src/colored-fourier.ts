@@ -244,10 +244,22 @@ export function getFrameRules(
     Math.max(
       ...terms.slice(0, numberOfTerms).map((term) => Math.abs(term.frequency)),
     );
+    /**
+     * 
+     * @param numberOfTerms How many terms we are going to display, starting from the first one.
+     * We base the result on the largest frequency in that set.
+     * 
+     * Warning:  There is a somewhat arbitrary hard limit on the max frequency that we care about.
+     * If you are drawing a few small terms first,
+     * especially if you are zooming in,
+     * you might have to raise this limit.
+     * Or, if you are adding the largest terms first, like normal, then this value might be higher than it needs to be.
+     * @returns 
+     */
   const recommendedNumberOfSegments = (numberOfTerms: number) =>
     numberOfTerms == 0
       ? 8
-      : 8 * Math.min(getMaxFrequency(numberOfTerms), 110) + 7;
+      : 8 * Math.min(getMaxFrequency(numberOfTerms), 344) + 7;
   return initializedArray(keyframes.length - 1, (index) => {
     const startingTermCount = keyframes[index];
     const endingTermCount = keyframes[index + 1];
