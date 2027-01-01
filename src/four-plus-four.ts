@@ -10,7 +10,7 @@
  */
 
 import { Showable } from "canvas-recorder-lib";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
 import { NightSky } from "./night-sky";
 import { addScriptPanel } from "./script-panel";

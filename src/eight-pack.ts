@@ -25,7 +25,7 @@ import {
   Showable,
 } from "canvas-recorder-lib";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support.ts";
 import { parseCircuit7 } from "./euler-circuits.ts";
 import { groupCount } from "./fourier-panel.ts";

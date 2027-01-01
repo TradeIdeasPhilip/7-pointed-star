@@ -25,7 +25,7 @@ import {
   TimedKeyframe,
 } from "canvas-recorder-lib";
 import type { FourierTerm } from "canvas-recorder-lib/src/peano-fourier/fourier-shared";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import {
   assertClass,
   initializedArray,

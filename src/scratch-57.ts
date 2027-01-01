@@ -38,7 +38,7 @@ import {
 } from "./quick-and-dirty-support";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { only } from "phil-lib/misc";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root } from "./console-support";
 import {
   fourierSounds,

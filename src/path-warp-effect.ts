@@ -47,7 +47,7 @@ import {
   type Point,
 } from "canvas-recorder-lib/src/glib/path-shape";
 import { showError } from "canvas-recorder-lib/src/slide-components/show-error";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support.ts";
 import { EditorMessage, HasEditorMessages } from "./editor-messages.ts";
 import type { PointFunction } from "./warped-path.ts";

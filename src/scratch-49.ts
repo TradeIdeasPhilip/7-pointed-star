@@ -2,7 +2,7 @@ import { only } from "phil-lib/misc";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { interpolateColor, parseTermGroups } from "canvas-recorder-lib";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { find8 } from "./eight-pack";
 import { root } from "./console-support";
 import { allEqual } from "./utility";

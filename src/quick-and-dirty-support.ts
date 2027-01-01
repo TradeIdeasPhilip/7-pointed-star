@@ -29,7 +29,7 @@ import {
 import type { Soundtrack } from "canvas-recorder-lib/dev/soundtrack";
 import { buildComponents } from "canvas-recorder-lib/src/slide-components/serialize";
 import { serializeComponents } from "canvas-recorder-lib/src/snapshot";
-import { ArrayMap, philDebug } from "canvas-recorder-lib/src/utility";
+import { ArrayMap, philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
 import { scriptPanel, type ScriptPanelOptions } from "./script-panel";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";

@@ -2,7 +2,7 @@ import { canvasRecorder, DurationAgnosticComponent } from "canvas-recorder-lib";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { groupCount } from "./fourier-panel";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
 import { assertClass } from "phil-lib/misc";
 

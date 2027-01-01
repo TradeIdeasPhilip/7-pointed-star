@@ -1,4 +1,4 @@
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { coloredSource } from "./colored-fourier";
 import { LazyStarCircuit, parseLazyCircuit7 } from "./lazy-star-circuit";
 import { find8 } from "./eight-pack";

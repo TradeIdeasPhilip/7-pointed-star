@@ -17,7 +17,7 @@ import {
 } from "canvas-recorder-lib";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { zipper } from "canvas-recorder-lib/src/zipper";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { allEqual } from "./utility";
 import { groupCount } from "./fourier-panel";
 import { HalftoneShadowComponent } from "canvas-recorder-lib/src/slide-components/halftone-shadow";

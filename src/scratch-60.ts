@@ -14,7 +14,7 @@ import {
 import { Wheel } from "./wheel";
 import { saveOutsideChanges } from "./console-support";
 import { zipper } from "canvas-recorder-lib/src/zipper";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { FULL_CIRCLE, only } from "phil-lib/misc";
 import { StarCircuit } from "./star-circuit";
 import { fourierSounds, capped, byFrequency, onTurns, sample, SAMPLES, kit, soundButtons } from "./fourier-sounds";

@@ -3,7 +3,7 @@ import { root } from "./console-support";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { allEqual } from "./utility";
 import { StarCircuit } from "./star-circuit";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import {
   byFrequency,
   capped,

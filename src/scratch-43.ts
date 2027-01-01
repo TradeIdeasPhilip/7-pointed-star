@@ -3,7 +3,7 @@ import { groupCount } from "./fourier-panel";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { zipper } from "canvas-recorder-lib/src/zipper";
 import { BinarySearcher } from "canvas-recorder-lib/src/binary-search";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { StarCircuit } from "./star-circuit";
 import { allEqual } from "./utility";
 

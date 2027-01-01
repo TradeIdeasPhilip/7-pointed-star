@@ -1,13 +1,13 @@
-import { positiveModulo, sum } from "phil-lib/misc";
+import { only, positiveModulo, sum } from "phil-lib/misc";
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { dump } from "./quick-and-dirty-support";
 import { allEqual } from "./utility";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 function termsInOrder() {
   const timeInMs = 0;
   const circuits = dump({ className: LazyStarCircuit, assertMin: 1 });
-  allEqual(circuits.map((circuit) => circuit.circuitAt(timeInMs)));
+  allEqual(circuits.map((circuit) => only(circuit.circuitSchedule.schedule).value));
   const terms = circuits[0].fourierTermsAt(timeInMs);
   if (typeof terms == "string") {
     // A string is the reason there are no terms.

@@ -7,7 +7,7 @@
  */
 
 import { type Showable } from "canvas-recorder-lib";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 /**
  * The Visual Editor's root:  what's chosen in the Edit list.

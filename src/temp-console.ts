@@ -4,7 +4,7 @@ import { NumberScheduleInfo, Showable } from "canvas-recorder-lib";
 
 import { only } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 
 function spreadIt(component: Showable | undefined) {

@@ -9,7 +9,7 @@ import { LazyStarCircuit } from "./lazy-star-circuit";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { allEqual } from "./utility";
 import { root } from "./console-support";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import {
   fourierSounds,
   capped,

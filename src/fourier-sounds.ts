@@ -56,7 +56,7 @@ import {
   rememberedFolder,
 } from "canvas-recorder-lib/dev/voice/folder";
 import { addLocalFile } from "canvas-recorder-lib/src/local-files";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { initializedArray, sum } from "phil-lib/misc";
 import { type CapOptions, planCapped } from "./capped-terms";
 import {

@@ -4,7 +4,7 @@ import { LazyStarCircuit } from "./lazy-star-circuit";
 import { fourierSounds, kit, soundButtons, sprinkle } from "./fourier-sounds";
 import { root } from "./console-support";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { allEqual } from "./utility";
 import { groupCount } from "./fourier-panel";
 

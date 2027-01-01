@@ -11,7 +11,7 @@ import {
   NumberScheduleInfo,
   Showable,
 } from "canvas-recorder-lib";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { root, saveOutsideChanges } from "./console-support";
 import { groupCount } from "./fourier-panel";
 import {

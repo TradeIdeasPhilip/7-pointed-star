@@ -10,7 +10,7 @@ import {
   type TimedKeyframe,
 } from "canvas-recorder-lib";
 import { myRainbow } from "canvas-recorder-lib/src/glib/my-rainbow";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { sum } from "phil-lib/misc";
 import { groupCount } from "./fourier-panel";
 import { LazyStarCircuit } from "./lazy-star-circuit";

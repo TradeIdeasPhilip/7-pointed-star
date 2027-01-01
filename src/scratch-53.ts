@@ -13,7 +13,7 @@
 // The sounds expect exactly three circuits.
 
 import { hold, Showable } from "canvas-recorder-lib";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import { only } from "phil-lib/misc";
 import { root } from "./console-support";
 import { FreakyDots } from "./freaky-dots";

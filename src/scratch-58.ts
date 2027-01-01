@@ -7,7 +7,7 @@
 // Overwrites:
 //   * Nothing.  It prints a table.
 
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 import {
   assertClass,
   assertNonNullable,

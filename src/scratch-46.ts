@@ -11,7 +11,7 @@ import { HalftoneShadowComponent } from "canvas-recorder-lib/src/slide-component
 import { zipper } from "canvas-recorder-lib/src/zipper";
 import { allEqual } from "./utility";
 import { LazyStarCircuit } from "./lazy-star-circuit";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 function scratch46() {
   const rootComponent = root();

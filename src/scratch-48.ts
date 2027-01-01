@@ -13,7 +13,7 @@ import {
 import { LazyStarCircuit } from "./lazy-star-circuit";
 import { dump, fitSchedule, ToCommit } from "./quick-and-dirty-support";
 import { allEqual } from "./utility";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 // Layout and sound functions copied from scratch 45
 // This video shows one of each of the three types of lazy star.

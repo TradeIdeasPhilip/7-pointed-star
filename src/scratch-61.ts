@@ -3,7 +3,7 @@ import { capped, fourierSounds, kit, soundButtons } from "./fourier-sounds";
 import { LazyStarCircuit, parseLazyCircuit7 } from "./lazy-star-circuit";
 import { dump, ToCommit } from "./quick-and-dirty-support";
 import { positiveModulo } from "phil-lib/misc";
-import { philDebug } from "canvas-recorder-lib/src/utility";
+import { philDebug } from "phil-lib/misc";
 
 // Copied heavily from 53 in the Visual Editor
 
