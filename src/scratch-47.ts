@@ -79,17 +79,3 @@ async function scratch47Sounds(scene: Showable, force: boolean) {
   return lines;
 }
 soundButtons({ video: "shorts", chapter: "Scratch 47" }, scratch47Sounds);
-
-// Show the changes next to the full one.
-// the changes show the same term groups but reordered.
-// Whatever step the main one is going up to
-// the other one should go from 0 terms to exactly the terms in that group.
-// I'm not sure if we need to zoom.
-// Mostly I want to show the places where something big changed.
-
-// Maybe a line graph showing the same thing, just not wound up in a circle.
-
-// Can I make the background color flash with the size of the change in progress?
-// Aimed at the end where nothing happens for a while then a lot comes in bursts.
-// I'm not sure how to scale it.
-// There might be some small rhythm, then a few huge pops.
