@@ -76,6 +76,7 @@ import "./scratch-60.ts";
 import "./scratch-61.ts";
 import "./scratch-62.ts";
 import "./scratch-63.ts";
+import "./scratch-66.ts";
 import "./temp-console.ts";
 
 // MARK: Quick and dirty

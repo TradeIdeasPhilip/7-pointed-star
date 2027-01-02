@@ -59845,6 +59845,2165 @@
             ]
           }
         ]
+      },
+      {
+        "description": "Scratch 66",
+        "scalars": [
+          {
+            "description": "Min Duration",
+            "type": "number",
+            "value": 60000
+          }
+        ],
+        "components": [
+          {
+            "registryKey": "Rectangle",
+            "schedules": [
+              {
+                "description": "Color",
+                "type": "color",
+                "value": "rgb(100% 100% 100%)"
+              },
+              {
+                "description": "Rect",
+                "type": "rectangle",
+                "value": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 9,
+                  "height": 16
+                }
+              }
+            ]
+          },
+          {
+            "registryKey": "Halftone Shadow",
+            "schedules": [
+              {
+                "description": "Dot Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 1250,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 2500,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 3750,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 5000,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 6250,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 7500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 8750,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 10000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 11250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 12500,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 13750,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 15000,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 16250,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 17500,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 18750,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 20000,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 21250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 22500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 23750,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 25000,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 26250,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 27500,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 28750,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 30000,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 31250,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 32500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 33750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 35000,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 36250,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 37500,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 38750,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 40000,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 41250,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 42500,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 43750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 45000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 46250,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 47500,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 48750,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 50000,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 51250,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 52500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 53750,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 55000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 56250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 57500,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 58750,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 60000,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  }
+                ]
+              },
+              {
+                "description": "Period",
+                "type": "number",
+                "value": 0.15
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Lazy Star Circuit",
+                "schedules": [
+                  {
+                    "description": "Circuit",
+                    "type": "string",
+                    "value": "0,2,4,0,5,1,3,5,2,6,1,4,6,3,0"
+                  },
+                  {
+                    "description": "Fourier Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "x": 0.5,
+                      "y": 0.25,
+                      "width": 5,
+                      "height": 5
+                    }
+                  },
+                  {
+                    "description": "Reference Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "height": 1,
+                      "width": 1,
+                      "x": 20,
+                      "y": 20
+                    }
+                  },
+                  {
+                    "description": "Term Groups",
+                    "type": "string",
+                    "value": "0,\n,\n,\n\n4, 5, 6, 3, 7-9, 10 11, 12-14, 15-25, 26-1019,\n\n0, 1, 2"
+                  },
+                  {
+                    "description": "Step",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 3216.2162162162163,
+                        "value": 1
+                      },
+                      {
+                        "time": 4020.2702702702704,
+                        "value": 1
+                      },
+                      {
+                        "time": 7236.486486486487,
+                        "value": 2
+                      },
+                      {
+                        "time": 8040.540540540541,
+                        "value": 2
+                      },
+                      {
+                        "time": 11256.756756756757,
+                        "value": 3
+                      },
+                      {
+                        "time": 12060.81081081081,
+                        "value": 3
+                      },
+                      {
+                        "time": 15277.027027027027,
+                        "value": 4
+                      },
+                      {
+                        "time": 16081.08108108108,
+                        "value": 4
+                      },
+                      {
+                        "time": 19297.297297297297,
+                        "value": 5
+                      },
+                      {
+                        "time": 20101.35135135135,
+                        "value": 5
+                      },
+                      {
+                        "time": 23317.567567567567,
+                        "value": 6
+                      },
+                      {
+                        "time": 24121.62162162162,
+                        "value": 6
+                      },
+                      {
+                        "time": 27337.837837837837,
+                        "value": 7
+                      },
+                      {
+                        "time": 28141.89189189189,
+                        "value": 7
+                      },
+                      {
+                        "time": 31358.108108108107,
+                        "value": 8
+                      },
+                      {
+                        "time": 32162.16216216216,
+                        "value": 8
+                      },
+                      {
+                        "time": 35378.37837837837,
+                        "value": 9
+                      },
+                      {
+                        "time": 36182.432432432426,
+                        "value": 9
+                      },
+                      {
+                        "time": 39398.64864864864,
+                        "value": 10
+                      },
+                      {
+                        "time": 40202.70270270269,
+                        "value": 10
+                      },
+                      {
+                        "time": 43418.918918918906,
+                        "value": 11
+                      },
+                      {
+                        "time": 44222.97297297296,
+                        "value": 11
+                      },
+                      {
+                        "time": 47439.18918918917,
+                        "value": 12
+                      },
+                      {
+                        "time": 48243.243243243225,
+                        "value": 12
+                      },
+                      {
+                        "time": 51459.45945945944,
+                        "value": 13
+                      },
+                      {
+                        "time": 52263.51351351349,
+                        "value": 13
+                      },
+                      {
+                        "time": 55479.729729729705,
+                        "value": 14
+                      },
+                      {
+                        "time": 56283.78378378376,
+                        "value": 14
+                      },
+                      {
+                        "time": 59499.99999999997,
+                        "value": 15
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Corner Size",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 14000,
+                        "value": 0
+                      },
+                      {
+                        "time": 20000,
+                        "value": 0.4
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Circle Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Thin Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fat Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fill Color",
+                    "type": "color",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 1250,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 2500,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 3750,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 5000,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 6250,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 7500,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 8750,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 10000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 11250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 12500,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 13750,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 15000,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 16250,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 17500,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 18750,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 20000,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 21250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 22500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 23750,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 25000,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 26250,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 27500,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 28750,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 30000,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 31250,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 32500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 33750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 35000,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 36250,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 37500,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 38750,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 40000,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 41250,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 42500,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 43750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 45000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 46250,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 47500,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 48750,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 50000,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 51250,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 52500,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 53750,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 55000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 56250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 57500,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 58750,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 60000,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Fourier Line Width",
+                    "type": "number",
+                    "value": 0.1
+                  },
+                  {
+                    "description": "Reference Line Width",
+                    "type": "number",
+                    "value": 0.04
+                  }
+                ],
+                "userEditableDescription": "Top Fourier",
+                "soundClips": [
+                  {
+                    "source": "local:7-pointed-star-shorts Scratch 66 multiple.wav",
+                    "startMsIntoScene": 0,
+                    "notes": "♪ fourier-sounds multiple",
+                    "lengthMs": 60000
+                  }
+                ]
+              }
+            ],
+            "userEditableDescription": "Top Shadow"
+          },
+          {
+            "registryKey": "Halftone Shadow",
+            "schedules": [
+              {
+                "description": "Dot Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": -3749.9999999999995,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": -2499.9999999999995,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": -1249.9999999999995,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 4.547473508864641e-13,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 1250.0000000000005,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 2500.0000000000005,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 3750.0000000000005,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 5000,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 6250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 7500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 8750,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 10000,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 11250,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 12500,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 13750,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 15000,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 16250,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 17500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 18750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 20000,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 21250,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 22500,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 23750,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 25000,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 26250,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 27500,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 28750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 30000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 31250,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 32500,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 33750,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 35000,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 36250,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 37500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 38750,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 40000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 41250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 42500,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 43750,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 45000,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 46250,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 47500,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 48750,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 50000,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 51250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 52500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 53750,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 55000,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 56250,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 57500,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 58750,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 60000,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  }
+                ]
+              },
+              {
+                "description": "Period",
+                "type": "number",
+                "value": 0.15
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Lazy Star Circuit",
+                "schedules": [
+                  {
+                    "description": "Circuit",
+                    "type": "string",
+                    "value": "0,2,4,0,5,1,3,5,2,6,1,4,6,3,0"
+                  },
+                  {
+                    "description": "Fourier Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "x": 3.5,
+                      "y": 5.25,
+                      "width": 5,
+                      "height": 5
+                    }
+                  },
+                  {
+                    "description": "Reference Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "height": 1,
+                      "width": 1,
+                      "x": 20,
+                      "y": 20
+                    }
+                  },
+                  {
+                    "description": "Term Groups",
+                    "type": "string",
+                    "value": ",\n1,\n,\n\n4, 5, 6, 3, 7-9, 10 11, 12-14, 15-25, 26-1019,\n\n0, 1, 2"
+                  },
+                  {
+                    "description": "Step",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 3216.2162162162163,
+                        "value": 1
+                      },
+                      {
+                        "time": 4020.2702702702704,
+                        "value": 1
+                      },
+                      {
+                        "time": 7236.486486486487,
+                        "value": 2
+                      },
+                      {
+                        "time": 8040.540540540541,
+                        "value": 2
+                      },
+                      {
+                        "time": 11256.756756756757,
+                        "value": 3
+                      },
+                      {
+                        "time": 12060.81081081081,
+                        "value": 3
+                      },
+                      {
+                        "time": 15277.027027027027,
+                        "value": 4
+                      },
+                      {
+                        "time": 16081.08108108108,
+                        "value": 4
+                      },
+                      {
+                        "time": 19297.297297297297,
+                        "value": 5
+                      },
+                      {
+                        "time": 20101.35135135135,
+                        "value": 5
+                      },
+                      {
+                        "time": 23317.567567567567,
+                        "value": 6
+                      },
+                      {
+                        "time": 24121.62162162162,
+                        "value": 6
+                      },
+                      {
+                        "time": 27337.837837837837,
+                        "value": 7
+                      },
+                      {
+                        "time": 28141.89189189189,
+                        "value": 7
+                      },
+                      {
+                        "time": 31358.108108108107,
+                        "value": 8
+                      },
+                      {
+                        "time": 32162.16216216216,
+                        "value": 8
+                      },
+                      {
+                        "time": 35378.37837837837,
+                        "value": 9
+                      },
+                      {
+                        "time": 36182.432432432426,
+                        "value": 9
+                      },
+                      {
+                        "time": 39398.64864864864,
+                        "value": 10
+                      },
+                      {
+                        "time": 40202.70270270269,
+                        "value": 10
+                      },
+                      {
+                        "time": 43418.918918918906,
+                        "value": 11
+                      },
+                      {
+                        "time": 44222.97297297296,
+                        "value": 11
+                      },
+                      {
+                        "time": 47439.18918918917,
+                        "value": 12
+                      },
+                      {
+                        "time": 48243.243243243225,
+                        "value": 12
+                      },
+                      {
+                        "time": 51459.45945945944,
+                        "value": 13
+                      },
+                      {
+                        "time": 52263.51351351349,
+                        "value": 13
+                      },
+                      {
+                        "time": 55479.729729729705,
+                        "value": 14
+                      },
+                      {
+                        "time": 56283.78378378376,
+                        "value": 14
+                      },
+                      {
+                        "time": 59499.99999999997,
+                        "value": 15
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Corner Size",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 14000,
+                        "value": 0
+                      },
+                      {
+                        "time": 20000,
+                        "value": 0.4
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Circle Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Thin Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fat Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fill Color",
+                    "type": "color",
+                    "keyframes": [
+                      {
+                        "time": -3749.9999999999995,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -2499.9999999999995,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -1249.9999999999995,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 4.547473508864641e-13,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 1250.0000000000005,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 2500.0000000000005,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 3750.0000000000005,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 5000,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 6250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 7500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 8750,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 10000,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 11250,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 12500,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 13750,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 15000,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 16250,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 17500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 18750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 20000,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 21250,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 22500,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 23750,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 25000,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 26250,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 27500,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 28750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 30000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 31250,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 32500,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 33750,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 35000,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 36250,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 37500,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 38750,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 40000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 41250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 42500,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 43750,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 45000,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 46250,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 47500,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 48750,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 50000,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 51250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 52500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 53750,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 55000,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 56250,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 57500,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 58750,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 60000,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Fourier Line Width",
+                    "type": "number",
+                    "value": 0.1
+                  },
+                  {
+                    "description": "Reference Line Width",
+                    "type": "number",
+                    "value": 0.04
+                  }
+                ],
+                "userEditableDescription": "Middle Fourier"
+              }
+            ],
+            "userEditableDescription": "Middle Shadow"
+          },
+          {
+            "registryKey": "Halftone Shadow",
+            "schedules": [
+              {
+                "description": "Dot Color",
+                "type": "color",
+                "keyframes": [
+                  {
+                    "time": -7499.999999999999,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": -6249.999999999999,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": -4999.999999999999,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": -3749.999999999999,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": -2499.999999999999,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": -1249.999999999999,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 9.094947017729282e-13,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 1250.000000000001,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 2500.000000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 3750.000000000001,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 5000.000000000001,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 6250.000000000001,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 7500.000000000001,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 8750,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 10000,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 11250,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 12500,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 13750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 15000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 16250,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 17500,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 18750,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 20000,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 21250,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 22500,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 23750,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 25000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 26250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 27500,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 28750,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 30000,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 31250,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 32500,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 33750,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 35000,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 36250,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 37500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 38750,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 40000,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 41250,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 42500,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 43750,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 45000,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 46250,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 47500,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 48750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  },
+                  {
+                    "time": 50000,
+                    "value": "color-mix(in srgb, rgb(255, 128, 0) 60%, black)"
+                  },
+                  {
+                    "time": 51250,
+                    "value": "color-mix(in srgb, #d8d800 60%, black)"
+                  },
+                  {
+                    "time": 52500,
+                    "value": "color-mix(in srgb, #0e0 60%, black)"
+                  },
+                  {
+                    "time": 53750,
+                    "value": "color-mix(in srgb, #00d8d8 60%, black)"
+                  },
+                  {
+                    "time": 55000,
+                    "value": "color-mix(in srgb, rgb(0, 128, 255) 60%, black)"
+                  },
+                  {
+                    "time": 56250,
+                    "value": "color-mix(in srgb, rgb(32, 64, 255) 60%, black)"
+                  },
+                  {
+                    "time": 57500,
+                    "value": "color-mix(in srgb, rgb(128, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 58750,
+                    "value": "color-mix(in srgb, rgb(255, 0, 255) 60%, black)"
+                  },
+                  {
+                    "time": 60000,
+                    "value": "color-mix(in srgb, rgb(255, 0, 0) 60%, black)"
+                  }
+                ]
+              },
+              {
+                "description": "Period",
+                "type": "number",
+                "value": 0.15
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Lazy Star Circuit",
+                "schedules": [
+                  {
+                    "description": "Circuit",
+                    "type": "string",
+                    "value": "0,2,4,0,5,1,3,5,2,6,1,4,6,3,0"
+                  },
+                  {
+                    "description": "Fourier Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "x": 0.5,
+                      "y": 10.25,
+                      "width": 5,
+                      "height": 5
+                    }
+                  },
+                  {
+                    "description": "Reference Rect",
+                    "type": "rectangle",
+                    "value": {
+                      "height": 1,
+                      "width": 1,
+                      "x": 20,
+                      "y": 20
+                    }
+                  },
+                  {
+                    "description": "Term Groups",
+                    "type": "string",
+                    "value": ",\n,\n2,\n\n4, 5, 6, 3, 7-9, 10 11, 12-14, 15-25, 26-1019,\n\n0, 1, 2"
+                  },
+                  {
+                    "description": "Step",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 3216.2162162162163,
+                        "value": 1
+                      },
+                      {
+                        "time": 4020.2702702702704,
+                        "value": 1
+                      },
+                      {
+                        "time": 7236.486486486487,
+                        "value": 2
+                      },
+                      {
+                        "time": 8040.540540540541,
+                        "value": 2
+                      },
+                      {
+                        "time": 11256.756756756757,
+                        "value": 3
+                      },
+                      {
+                        "time": 12060.81081081081,
+                        "value": 3
+                      },
+                      {
+                        "time": 15277.027027027027,
+                        "value": 4
+                      },
+                      {
+                        "time": 16081.08108108108,
+                        "value": 4
+                      },
+                      {
+                        "time": 19297.297297297297,
+                        "value": 5
+                      },
+                      {
+                        "time": 20101.35135135135,
+                        "value": 5
+                      },
+                      {
+                        "time": 23317.567567567567,
+                        "value": 6
+                      },
+                      {
+                        "time": 24121.62162162162,
+                        "value": 6
+                      },
+                      {
+                        "time": 27337.837837837837,
+                        "value": 7
+                      },
+                      {
+                        "time": 28141.89189189189,
+                        "value": 7
+                      },
+                      {
+                        "time": 31358.108108108107,
+                        "value": 8
+                      },
+                      {
+                        "time": 32162.16216216216,
+                        "value": 8
+                      },
+                      {
+                        "time": 35378.37837837837,
+                        "value": 9
+                      },
+                      {
+                        "time": 36182.432432432426,
+                        "value": 9
+                      },
+                      {
+                        "time": 39398.64864864864,
+                        "value": 10
+                      },
+                      {
+                        "time": 40202.70270270269,
+                        "value": 10
+                      },
+                      {
+                        "time": 43418.918918918906,
+                        "value": 11
+                      },
+                      {
+                        "time": 44222.97297297296,
+                        "value": 11
+                      },
+                      {
+                        "time": 47439.18918918917,
+                        "value": 12
+                      },
+                      {
+                        "time": 48243.243243243225,
+                        "value": 12
+                      },
+                      {
+                        "time": 51459.45945945944,
+                        "value": 13
+                      },
+                      {
+                        "time": 52263.51351351349,
+                        "value": 13
+                      },
+                      {
+                        "time": 55479.729729729705,
+                        "value": 14
+                      },
+                      {
+                        "time": 56283.78378378376,
+                        "value": 14
+                      },
+                      {
+                        "time": 59499.99999999997,
+                        "value": 15
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Corner Size",
+                    "type": "number",
+                    "keyframes": [
+                      {
+                        "time": 14000,
+                        "value": 0
+                      },
+                      {
+                        "time": 20000,
+                        "value": 0.4
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Circle Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Thin Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fat Star Color",
+                    "type": "color",
+                    "value": "transparent"
+                  },
+                  {
+                    "description": "Fill Color",
+                    "type": "color",
+                    "keyframes": [
+                      {
+                        "time": -7499.999999999999,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -6249.999999999999,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -4999.999999999999,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -3749.999999999999,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -2499.999999999999,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": -1249.999999999999,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 9.094947017729282e-13,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 1250.000000000001,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 2500.000000000001,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 3750.000000000001,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 5000.000000000001,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 6250.000000000001,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 7500.000000000001,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 8750,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 10000,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 11250,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 12500,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 13750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 15000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 16250,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 17500,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 18750,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 20000,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 21250,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 22500,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 23750,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 25000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 26250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 27500,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 28750,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 30000,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 31250,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 32500,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 33750,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 35000,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 36250,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 37500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 38750,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 40000,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 41250,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 42500,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 43750,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 45000,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 46250,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 47500,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 48750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 50000,
+                        "value": "color-mix(in srgb, rgb(255, 128, 0) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 51250,
+                        "value": "color-mix(in srgb, #d8d800 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 52500,
+                        "value": "color-mix(in srgb, #0e0 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 53750,
+                        "value": "color-mix(in srgb, #00d8d8 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 55000,
+                        "value": "color-mix(in srgb, rgb(0, 128, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 56250,
+                        "value": "color-mix(in srgb, rgb(32, 64, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 57500,
+                        "value": "color-mix(in srgb, rgb(128, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 58750,
+                        "value": "color-mix(in srgb, rgb(255, 0, 255) 33.33333333333333%, transparent)"
+                      },
+                      {
+                        "time": 60000,
+                        "value": "color-mix(in srgb, rgb(255, 0, 0) 33.33333333333333%, transparent)"
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Fourier Line Width",
+                    "type": "number",
+                    "value": 0.1
+                  },
+                  {
+                    "description": "Reference Line Width",
+                    "type": "number",
+                    "value": 0.04
+                  }
+                ],
+                "userEditableDescription": "Bottom Fourier"
+              }
+            ],
+            "userEditableDescription": "Bottom Shadow"
+          },
+          {
+            "registryKey": "Multi Text 2",
+            "schedules": [
+              {
+                "description": "Position",
+                "type": "point",
+                "value": {
+                  "x": 7.1832509,
+                  "y": 2.820959601
+                }
+              },
+              {
+                "description": "Baseline",
+                "type": "select",
+                "value": "middle"
+              },
+              {
+                "description": "Width",
+                "type": "number",
+                "value": 3.3688260008783852
+              },
+              {
+                "description": "Height",
+                "type": "number",
+                "value": 4.511667764647754
+              }
+            ],
+            "scalars": [
+              {
+                "description": "Height Mode",
+                "type": "select",
+                "value": "shrink font"
+              }
+            ],
+            "components": [
+              {
+                "registryKey": "Text Format",
+                "schedules": [
+                  {
+                    "description": "Color",
+                    "type": "color",
+                    "value": "rgb(0% 0% 0%)"
+                  }
+                ],
+                "scalars": [
+                  {
+                    "description": "Name",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "default"
+              },
+              {
+                "registryKey": "Text Span",
+                "schedules": [
+                  {
+                    "description": "Content",
+                    "type": "string",
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": "6"
+                      },
+                      {
+                        "time": 3216.2162162162163,
+                        "value": "6"
+                      },
+                      {
+                        "time": 4020.2702702702704,
+                        "value": "3"
+                      },
+                      {
+                        "time": 7236.486486486487,
+                        "value": "3"
+                      },
+                      {
+                        "time": 8040.540540540541,
+                        "value": "-5"
+                      },
+                      {
+                        "time": 11256.756756756757,
+                        "value": "-5"
+                      },
+                      {
+                        "time": 12060.81081081081,
+                        "value": "-2"
+                      },
+                      {
+                        "time": 15277.027027027027,
+                        "value": "-2"
+                      },
+                      {
+                        "time": 16081.08108108108,
+                        "value": "5"
+                      },
+                      {
+                        "time": 19297.297297297297,
+                        "value": "5"
+                      },
+                      {
+                        "time": 20101.35135135135,
+                        "value": "-3"
+                      },
+                      {
+                        "time": 23317.567567567567,
+                        "value": "-3"
+                      },
+                      {
+                        "time": 24121.62162162162,
+                        "value": "-8"
+                      },
+                      {
+                        "time": 27337.837837837837,
+                        "value": "-8"
+                      },
+                      {
+                        "time": 28141.89189189189,
+                        "value": "2, 4, -4"
+                      },
+                      {
+                        "time": 31358.108108108107,
+                        "value": "2, 4, -4"
+                      },
+                      {
+                        "time": 32162.16216216216,
+                        "value": "-11, 7"
+                      },
+                      {
+                        "time": 35378.37837837837,
+                        "value": "-11, 7"
+                      },
+                      {
+                        "time": 36182.432432432426,
+                        "value": "-6, 9, 20"
+                      },
+                      {
+                        "time": 39398.64864864864,
+                        "value": "-6, 9, 20"
+                      },
+                      {
+                        "time": 40202.70270270269,
+                        "value": "-7, -19, -22, 11, 1, -13, 15, 19, -16, -15, ..."
+                      },
+                      {
+                        "time": 43418.918918918906,
+                        "value": "-7, -19, -22, 11, 1, -13, 15, 19, -16, -15, ..."
+                      },
+                      {
+                        "time": 44222.97297297296,
+                        "value": "13, 21, -29, -20, -10, -17, -25, 16, 34, -43, ..."
+                      },
+                      {
+                        "time": 47439.18918918917,
+                        "value": "13, 21, -29, -20, -10, -17, -25, 16, 34, -43, ..."
+                      },
+                      {
+                        "time": 48243.243243243225,
+                        "value": "6"
+                      },
+                      {
+                        "time": 51459.45945945944,
+                        "value": "6"
+                      },
+                      {
+                        "time": 52263.51351351349,
+                        "value": "3"
+                      },
+                      {
+                        "time": 55479.729729729705,
+                        "value": "3"
+                      },
+                      {
+                        "time": 56283.78378378376,
+                        "value": "-5"
+                      },
+                      {
+                        "time": 59499.99999999997,
+                        "value": "-5"
+                      }
+                    ]
+                  },
+                  {
+                    "description": "Style",
+                    "type": "string",
+                    "value": "default"
+                  }
+                ],
+                "userEditableDescription": "Frequencies"
+              }
+            ],
+            "userEditableDescription": "Frequencies"
+          }
+        ]
       }
     ],
     "soundClips": [
